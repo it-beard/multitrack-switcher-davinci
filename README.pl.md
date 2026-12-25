@@ -32,7 +32,7 @@ To przeznaczony dla DaVinci Resolve odpowiednik [Multitrack Switcher dla Adobe P
 | --- | --- |
 | Cena | Za darmo ($0) |
 | Licencja | [Apache-2.0](LICENSE), otwarty kod źródłowy |
-| Aktualna wersja | 1.0.0 |
+| Aktualna wersja | 1.1.0 |
 | Działa z | DaVinci Resolve 21 i DaVinci Resolve Studio 21 |
 | Darmowy Resolve | [Strona internetowa](https://it-beard.github.io/multitrack-switcher-davinci/app/?lang=pl): nie trzeba nic instalować, twoje pliki zostają w twojej przeglądarce |
 | Resolve Studio | Wtyczka Workflow Integration, w menu **Workspace > Workflow Integrations** |
@@ -40,7 +40,7 @@ To przeznaczony dla DaVinci Resolve odpowiednik [Multitrack Switcher dla Adobe P
 | Szybkość | 6 s na analizę odcinka trwającego 2 godz. 25 min, z mikrofonami w plikach WAV, poniżej 0,1 s na montaż ([jak to zmierzono](#jak-szybki-jest-multitrack-switcher)) |
 | Ustawienia | 3 ustawienia tempa i 9 parametrów, z podglądem montażu |
 | Języki panelu | Angielski, białoruski (cyrylicą lub łacinką) i polski, przełączane w samym panelu |
-| Internet | Po otwarciu strona o nic już nie pyta internetu. Wtyczka tylko sprawdza aktualizacje. Twój dźwięk zostaje na twoim komputerze |
+| Internet | Po otwarciu strona o nic już nie pyta internetu. Wtyczka tylko sprawdza i pobiera własne aktualizacje. Twój dźwięk zostaje na twoim komputerze |
 
 Nazwy przycisków i ustawień podano tu tak, jak wyglądają w polskim panelu. Panel otwiera się po angielsku: aby przełączyć język, wybierz **Polski** w polu **Language · Мова · Język** na dole panelu. Menu samego DaVinci Resolve pozostają angielskie.
 
@@ -58,7 +58,7 @@ Multitrack Switcher przejmuje najwolniejszą część montażu wielokamerowego, 
 - **Twój montaż jest bezpieczny.** Cięcia zawsze trafiają do nowej osi czasu, a dotychczasowa zostaje taka, jaka była.
 - **Nic nie jest renderowane.** Mikrofony są mierzone bezpośrednio w twoich plikach multimedialnych, więc nie trzeba czekać, aż Resolve wyrenderuje dźwięk.
 - **Przewidywalny.** Ten sam dźwięk i te same ustawienia zawsze dają ten sam montaż. Nic nie jest losowe.
-- **Prywatny.** Wszystko działa na twoim komputerze. Strona nie ma prawa niczego nigdzie wysyłać, a wtyczka pyta tylko GitHuba, czy jest nowsza wersja.
+- **Prywatny.** Wszystko działa na twoim komputerze. Strona nie ma prawa niczego nigdzie wysyłać, a wtyczka łączy się tylko z GitHubem, żeby znaleźć i pobrać własne aktualizacje.
 
 <sub>Animacja pokazuje prawdziwą stronę z wymyśloną rozmową.</sub>
 
@@ -76,7 +76,7 @@ Jeśli masz darmowy DaVinci Resolve, użyj strony internetowej, a jeśli DaVinci
 | Jak odczytywany jest dźwięk | Dodajesz na stronie pliki multimedialne albo ich folder | Wtyczka odczytuje pliki z twojego dysku |
 | Jak montaż wraca do Resolve | Importujesz plik, który daje ci strona: **File > Import > Timeline…** | Nowa oś czasu pojawia się w twoim projekcie |
 | Znaczniki zamiast montażu | Kopia osi czasu ze znacznikiem na każdym zaplanowanym cięciu | Znaczniki na samej osi czasu |
-| Aktualizacje | Zawsze najnowsza: to strona internetowa | Baner we wtyczce |
+| Aktualizacje | Zawsze najnowsza: to strona internetowa | Wtyczka instaluje je sama |
 
 Dlaczego darmowa edycja działa przez pliki: w darmowym DaVinci Resolve nie może działać żadna wtyczka. Od wersji 19.1 skrypt nie może otworzyć w nim panelu, a od wersji 21.1 inne programy nie mogą nim sterować; do jednego i drugiego potrzeba teraz Resolve Studio. Plik osi czasu to jedyne drzwi, które zostały otwarte, a własny format osi czasu Resolve (`.drt`) przenosi przez nie montaż, nie gubiąc niczego innego z osi czasu.
 
@@ -342,7 +342,7 @@ Nie. Montaż to zawsze nowa oś czasu. W darmowym Resolve nawet znaczniki trafia
 
 ### Czy mój dźwięk jest gdzieś wysyłany?
 
-Nie. Strona odczytuje twoje pliki w twojej przeglądarce i po załadowaniu nie ma prawa wykonać żadnego zapytania sieciowego: zabrania tego jej polityka bezpieczeństwa treści (content security policy). Wtyczka do Studio odczytuje pliki z twojego dysku; jej jedyne zapytanie sieciowe to sprawdzenie nowej wersji na GitHubie.
+Nie. Strona odczytuje twoje pliki w twojej przeglądarce i po załadowaniu nie ma prawa wykonać żadnego zapytania sieciowego: zabrania tego jej polityka bezpieczeństwa treści (content security policy). Wtyczka do Studio odczytuje pliki z twojego dysku; jej jedyne zapytania sieciowe trafiają do GitHuba: sprawdzenie nowej wersji i, gdy ją instalujesz, pobranie tej wersji.
 
 ### Co jest w pliku osi czasu, który eksportuję?
 
@@ -371,9 +371,9 @@ Tylko żeby otworzyć stronę. Gdy jest już otwarta, działa bez internetu. Wty
 
 ## Jak zaktualizować lub usunąć Multitrack Switcher?
 
-Strona to zawsze najnowsza wersja. Wtyczka do Studio informuje, gdy pojawia się nowa, a usuwa się ją, kasując jej folder.
+Strona to zawsze najnowsza wersja. Wtyczka do Studio aktualizuje się z własnego panelu, a usuwa się ją, kasując jej folder.
 
-Wtyczka szuka nowej wersji przy uruchomieniu, najwyżej raz na 12 godzin, oraz gdy naciśniesz **Aktualizacje**. Jeśli jest nowa wersja, pojawia się baner; **Pobierz aktualizację** otwiera wydanie, a ty zastępujesz folder wtyczki nowym. Potem uruchom Resolve ponownie.
+Wtyczka szuka nowej wersji przy uruchomieniu, najwyżej raz na 12 godzin, oraz gdy naciśniesz **Aktualizacje**. Jeśli jest nowa wersja, pojawia się baner; **Zainstaluj aktualizację** pobiera pakiet z GitHuba i zastępuje nim własne pliki wtyczki. Potem uruchom Resolve ponownie. Jeśli wtyczka nie może zapisać w swoim folderze, otwiera wydanie, a folder zastępujesz nowym ręcznie.
 
 Aby usunąć wtyczkę, usuń folder `com.itbeard.multitrackswitcher` z folderu **Workflow Integration Plugins**. Strona nie zostawia po sobie nic oprócz twoich ustawień w pamięci przeglądarki dla tej witryny.
 

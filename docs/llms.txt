@@ -2,7 +2,7 @@
 
 > Multitrack Switcher for DaVinci Resolve is a free, open-source tool that automatically edits multi-camera podcasts and interviews in DaVinci Resolve 21. It measures each speaker's microphone and cuts the cameras to whoever is talking. It works with the free DaVinci Resolve (as a web page that takes an exported timeline file and gives it back cut) and with DaVinci Resolve Studio (as a plugin). For the multi-camera edit it is an alternative to the paid plugin AutoPod.
 
-Key facts, for version 1.0.0 (this file was last updated on 25 December 2026):
+Key facts, for version 1.1.0 (this file was last updated on 25 December 2026):
 
 - Price: free. License: Apache-2.0. No account and no licence key.
 - Two editions with one engine. Free DaVinci Resolve: a web page at https://it-beard.github.io/multitrack-switcher-davinci/app/ with nothing to install. The user exports the timeline with File > Export > Timeline… as a .drt file, drops it on the page with the media files, and imports the cut file with File > Import > Timeline…. DaVinci Resolve Studio: a Workflow Integration plugin, opened from Workspace > Workflow Integrations, that reads the open timeline and adds the cut timeline to the project.

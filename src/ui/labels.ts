@@ -17,7 +17,7 @@ export function labels(m: Messages): Record<string, string> {
   return {
     guide: m.guide,
     "check-update": m.updates,
-    "update-get": m.getUpdate,
+    "update-install": m.installUpdate,
     "update-notes": m.whatIsNew,
 
     "t-timeline": m.timeline,

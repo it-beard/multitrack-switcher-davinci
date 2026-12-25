@@ -30,7 +30,7 @@ export const pl: Messages = {
   guide: "Pomoc",
   updates: "Aktualizacje",
   updatesTitle: "Sprawdź aktualizacje",
-  getUpdate: "Pobierz aktualizację",
+  installUpdate: "Zainstaluj aktualizację",
   whatIsNew: "Co nowego",
 
   timeline: "Oś czasu",
@@ -210,6 +210,11 @@ export const pl: Messages = {
   updateCheckFailed: (why) => `Sprawdzanie aktualizacji nie powiodło się: ${why}`,
   releaseNotes: (version, notes) => `Co nowego w ${version}:\n${notes || "(bez opisu)"}`,
   gitHubStatus: (status) => `GitHub odpowiedział statusem ${status}.`,
+  downloading: (version) => `Pobieranie wersji ${version}…`,
+  downloadFailed: (status) => `Pobieranie nie powiodło się: status ${status}.`,
+  notAPackage: "Pobrany plik nie jest pakietem wtyczki.",
+  updateInstalled: (version) => `Wersja ${version} jest zainstalowana. Uruchom DaVinci Resolve ponownie, aby z niej korzystać.`,
+  installFailed: (why) => `Nie udało się zainstalować aktualizacji (${why}). Zamiast tego otwarto stronę pobierania; zastąp folder wtyczki nowym.`,
   notAVersion: (value) => `To nie jest wersja: ${value}`,
 
   /* ----------------------------------- language ----------------------------------- */

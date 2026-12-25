@@ -32,7 +32,7 @@ It is the DaVinci Resolve counterpart of [Multitrack Switcher for Adobe Premiere
 | --- | --- |
 | Price | Free ($0) |
 | License | [Apache-2.0](LICENSE), open source |
-| Current version | 1.0.0 |
+| Current version | 1.1.0 |
 | Works with | DaVinci Resolve 21 and DaVinci Resolve Studio 21 |
 | Free Resolve | A [web page](https://it-beard.github.io/multitrack-switcher-davinci/app/): nothing to install, your files stay in your browser |
 | Resolve Studio | A Workflow Integration plugin, under **Workspace > Workflow Integrations** |
@@ -40,7 +40,7 @@ It is the DaVinci Resolve counterpart of [Multitrack Switcher for Adobe Premiere
 | Speed | 6 s to analyse a 2 h 25 min episode from WAV microphones, under 0.1 s to cut it ([measured](#how-fast-is-multitrack-switcher)) |
 | Controls | 3 pace presets and 9 settings, with a preview of the cut |
 | Languages | English, Belarusian (Cyrillic or Latin script) and Polish, switched inside the panel |
-| Internet | The page asks the internet for nothing once it is open. The plugin only checks for updates. Your audio stays on your computer |
+| Internet | The page asks the internet for nothing once it is open. The plugin only checks for its updates and downloads them. Your audio stays on your computer |
 
 ## Why use Multitrack Switcher?
 
@@ -56,7 +56,7 @@ Multitrack Switcher takes over the slowest part of a multi-camera edit, switchin
 - **Your edit stays safe.** The cut always arrives as a new timeline, and the one you had stays as it was.
 - **Nothing is rendered.** The microphones are measured straight in your media files, so there is no waiting for Resolve to render audio.
 - **Predictable.** The same audio and settings always give the same cut. Nothing is random.
-- **Private.** Everything runs on your computer. The page is not allowed to send anything anywhere, and the plugin only asks GitHub whether there is a newer version.
+- **Private.** Everything runs on your computer. The page is not allowed to send anything anywhere, and the plugin talks only to GitHub, to find and download its own updates.
 
 <sub>The animation shows the real page with a made-up conversation.</sub>
 
@@ -74,7 +74,7 @@ Use the web page if you have the free DaVinci Resolve, and the plugin if you hav
 | How the audio is read | You add the media files, or their folder, to the page | The plugin reads the files from your disk |
 | How the cut gets back | You import the file the page gives you: **File > Import > Timeline…** | The new timeline appears in your project |
 | Markers instead of a cut | A copy of the timeline with a marker on every planned cut | Markers on the timeline itself |
-| Updates | Always the newest: it is a web page | A banner in the plugin |
+| Updates | Always the newest: it is a web page | The plugin installs them itself |
 
 Why the free edition works through files: no plugin can run in the free DaVinci Resolve. Since version 19.1 a script cannot open a panel there, and since version 21.1 other programs cannot control it; both need Resolve Studio now. A timeline file is the one door that is open, and Resolve's own timeline format (`.drt`) carries the cut through it without losing anything else on the timeline.
 
@@ -340,7 +340,7 @@ No. The cut is always a new timeline. In the free Resolve even the markers arriv
 
 ### Is my audio uploaded anywhere?
 
-No. The page reads your files inside your browser and is not allowed to make any network request once it has loaded: its content security policy forbids it. The Studio plugin reads the files from your disk; its only network request is the check for a new version on GitHub.
+No. The page reads your files inside your browser and is not allowed to make any network request once it has loaded: its content security policy forbids it. The Studio plugin reads the files from your disk; its only network requests go to GitHub: the check for a new version and, when you install it, the download of that version.
 
 ### What is inside the timeline file I export?
 
@@ -369,9 +369,9 @@ Only to open the page. Once it is open it works offline. The Studio plugin works
 
 ## How do I update or remove Multitrack Switcher?
 
-The page is always the newest version. The Studio plugin tells you when there is a new one, and is removed by deleting its folder.
+The page is always the newest version. The Studio plugin updates from inside its own panel, and is removed by deleting its folder.
 
-The plugin looks for a new version when it starts, at most every 12 hours, and when you press **Updates**. If there is one, a banner appears; **Get the update** opens the release, and you replace the plugin's folder with the new one. Restart Resolve afterwards.
+The plugin looks for a new version when it starts, at most every 12 hours, and when you press **Updates**. If there is one, a banner appears; **Install update** downloads the package from GitHub and replaces the plugin's own files with it. Restart Resolve afterwards. If the plugin cannot write to its folder, it opens the release instead, and you replace the folder with the new one by hand.
 
 To remove the plugin, delete the folder `com.itbeard.multitrackswitcher` from **Workflow Integration Plugins**. The page leaves nothing behind but your settings in the browser's storage for that site.
 

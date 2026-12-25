@@ -76,6 +76,8 @@ export interface Page {
   /** Errors and failed loads the page has reported. */
   errors: string[];
   send(method: string, params?: Record<string, unknown>): Promise<Record<string, unknown>>;
+  /** Answers the page's requests to addresses that start with `prefix` with this JSON, so that a test needs no network. */
+  answer(prefix: string, json: unknown): Promise<void>;
 }
 
 export interface Browser {
@@ -162,8 +164,19 @@ async function connect(child: ChildProcess, endpoint: string, cleanUp: () => voi
       const call = (method: string, params: Record<string, unknown> = {}) => send(method, params, sessionId);
       const requests: string[] = [];
       const errors: string[] = [];
+      const answers: Array<{ prefix: string; json: unknown }> = [];
       listeners.push((session, method, params) => {
         if (session !== sessionId) return;
+        if (method === "Fetch.requestPaused") {
+          const { requestId, request } = params as { requestId: string; request: { url: string } };
+          const found = answers.find((entry) => request.url.startsWith(entry.prefix));
+          if (!found) return void call("Fetch.continueRequest", { requestId }).catch(() => undefined);
+          const headers = [
+            { name: "Content-Type", value: "application/json; charset=utf-8" },
+            { name: "Access-Control-Allow-Origin", value: "*" },
+          ];
+          return void call("Fetch.fulfillRequest", { requestId, responseCode: 200, responseHeaders: headers, body: Buffer.from(JSON.stringify(found.json)).toString("base64") }).catch(() => undefined);
+        }
         if (method === "Network.requestWillBeSent") requests.push((params.request as { url: string }).url);
         if (method === "Network.loadingFailed" && !(params as { canceled?: boolean }).canceled) errors.push(`load failed: ${String(params.errorText)}`);
         if (method === "Runtime.exceptionThrown") errors.push(JSON.stringify((params.exceptionDetails as { exception?: { description?: string }; text?: string }).exception?.description ?? params.exceptionDetails));
@@ -193,6 +206,10 @@ async function connect(child: ChildProcess, endpoint: string, cleanUp: () => voi
         requests,
         errors,
         send: call,
+        async answer(prefix, json) {
+          answers.push({ prefix, json });
+          await call("Fetch.enable", { patterns: answers.map((entry) => ({ urlPattern: `${entry.prefix}*` })) });
+        },
         async goto(url) {
           await call("Page.navigate", { url });
           await waitFor("document.readyState === 'complete'");

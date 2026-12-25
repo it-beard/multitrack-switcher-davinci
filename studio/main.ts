@@ -4,7 +4,8 @@
  * Resolve Studio starts a Workflow Integration plugin as a small Electron
  * application. This file is that application: it opens the window with the
  * panel in it and does, on the panel's request, the things a web page may
- * not do: talk to Resolve and read and write files.
+ * not do: talk to Resolve, read and write files, and install an update of
+ * the plugin (install.ts).
  *
  * Resolve is reached through Blackmagic's own `WorkflowIntegration.node`.
  * That file is theirs and is not shipped with the plugin: it is taken from
@@ -18,6 +19,7 @@ import { basename, join } from "node:path";
 
 import { PLUGIN_ID } from "../src/config.ts";
 import { channel, type Bridge, type Failure } from "../src/host/bridge.ts";
+import { download, DownloadError, installedVersion, isOwnDownload, PackageError, packageFiles, writeFiles } from "./install.ts";
 
 /* ------------------------------ Resolve ------------------------------ */
 
@@ -212,6 +214,27 @@ const requests: Bridge = {
   async copy(text) {
     clipboard.writeText(text);
   },
+
+  async update(url, version) {
+    try {
+      let bytes: Uint8Array;
+      if (process.env.MTS_UPDATE_FILE) {
+        // For tests, which have no release to download from; never set inside Resolve.
+        bytes = new Uint8Array(await fs.readFile(process.env.MTS_UPDATE_FILE));
+      } else {
+        if (!isOwnDownload(url)) throw new PackageError("the address is not a release of this plugin");
+        bytes = await download(url);
+      }
+      // The folder this file runs from is the plugin's folder.
+      const files = packageFiles(bytes, version, await installedVersion(__dirname));
+      await writeFiles(__dirname, files);
+      return { files: files.size };
+    } catch (error) {
+      if (error instanceof DownloadError) throw new Trouble("downloadFailed", String(error.status));
+      if (error instanceof PackageError) throw new Trouble("notAPackage", error.message);
+      throw error;
+    }
+  },
 };
 
 /** Problems travel back as values: an error thrown across to the window would lose everything but its text. */
@@ -220,7 +243,7 @@ function failure(error: unknown): Failure {
   return { problem: "other", detail: error instanceof Error ? error.message : String(error) };
 }
 
-const ANSWERS_WITH_FAILURE: Array<keyof Bridge> = ["about", "timeline", "importTimeline", "markers"];
+const ANSWERS_WITH_FAILURE: Array<keyof Bridge> = ["about", "timeline", "importTimeline", "markers", "update"];
 
 function register(): void {
   for (const name of Object.keys(requests) as Array<keyof Bridge>) {

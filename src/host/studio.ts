@@ -19,6 +19,8 @@ function sentence(failure: Failure): string {
   if (failure.problem === "notImported") return msg.notImported;
   if (failure.problem === "timelineChanged") return msg.timelineChanged;
   if (failure.problem === "markersRejected") return msg.markersRejected;
+  if (failure.problem === "downloadFailed") return msg.downloadFailed(Number(failure.detail));
+  if (failure.problem === "notAPackage") return failure.detail ? `${msg.notAPackage.replace(/\.$/, "")}: ${failure.detail}.` : msg.notAPackage;
   return failure.detail || failure.problem;
 }
 
@@ -58,6 +60,9 @@ export function studioHost(version: string): Host {
       const response = await fetch(`https://api.github.com/repos/${UPDATE_REPOSITORY}/releases?per_page=20`, { headers: { Accept: "application/vnd.github+json" } });
       if (!response.ok) throw new Error(msg.gitHubStatus(response.status));
       return (await response.json()) as Release[];
+    },
+    installUpdate: async (update) => {
+      good(await bridge.update(update.downloadUrl, update.version));
     },
 
     saveFile: (name, bytes) => bridge.save(name, bytes),

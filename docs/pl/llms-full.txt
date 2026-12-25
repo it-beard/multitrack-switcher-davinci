@@ -4,7 +4,7 @@
 
 Multitrack Switcher automatycznie montuje wielokamerowe podcasty dla DaVinci Resolve, także dla darmowej edycji. **Słucha każdego mikrofonu** i **przełącza kamery na tego, kto mówi**. Bez subskrypcji, bez klucza licencji, a każdą decyzję możesz dostroić.
 
-Wersja 1.0.0 · Za darmo · Apache-2.0 · DaVinci Resolve 21 i DaVinci Resolve Studio 21
+Wersja 1.1.0 · Za darmo · Apache-2.0 · DaVinci Resolve 21 i DaVinci Resolve Studio 21
 
 - **6 s** na analizę osi czasu z dwóch kamer trwającej 2 godz. 25 min, z mikrofonami w plikach WAV
 - **< 0,1 s** na wykonanie na niej 966 cięć; Resolve importuje wynik w około sekundę
@@ -24,7 +24,7 @@ Wykonuje to samo podstawowe zadanie co płatna wtyczka AutoPod, czyli montaż wi
 | --- | --- |
 | Cena | Za darmo ($0) |
 | Licencja | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0), otwarty kod źródłowy |
-| Aktualna wersja | 1.0.0 |
+| Aktualna wersja | 1.1.0 |
 | Działa z | DaVinci Resolve 21 i DaVinci Resolve Studio 21 |
 | Darmowy Resolve | [Strona internetowa](https://it-beard.github.io/multitrack-switcher-davinci/app/?lang=pl): nie trzeba nic instalować |
 | Resolve Studio | Wtyczka Workflow Integration |
@@ -32,7 +32,7 @@ Wykonuje to samo podstawowe zadanie co płatna wtyczka AutoPod, czyli montaż wi
 | Szybkość | 6 s na analizę osi czasu trwającej 2 godz. 25 min, z mikrofonami w plikach WAV |
 | Ustawienia | 3 ustawienia tempa i 9 parametrów |
 | Języki panelu | Angielski, białoruski (cyrylicą lub łacinką) i polski, przełączane w samym panelu |
-| Internet | Po otwarciu strona o nic już nie pyta internetu; wtyczka tylko sprawdza aktualizacje. Dźwięk zostaje na twoim komputerze |
+| Internet | Po otwarciu strona o nic już nie pyta internetu; wtyczka tylko sprawdza i pobiera własne aktualizacje. Dźwięk zostaje na twoim komputerze |
 
 ## Dlaczego warto używać Multitrack Switcher?
 
@@ -57,7 +57,7 @@ Jeśli masz darmowy DaVinci Resolve, użyj strony internetowej, a jeśli DaVinci
 | Jak odczytywany jest dźwięk | Dodajesz na stronie pliki multimedialne albo ich folder | Wtyczka odczytuje pliki z twojego dysku |
 | Jak montaż wraca do Resolve | Importujesz plik, który daje ci strona: `File > Import > Timeline…` | Nowa oś czasu pojawia się w twoim projekcie |
 | Znaczniki zamiast montażu | Kopia osi czasu ze znacznikiem na każdym zaplanowanym cięciu | Znaczniki na samej osi czasu |
-| Aktualizacje | Zawsze najnowsza: to strona internetowa | Baner we wtyczce |
+| Aktualizacje | Zawsze najnowsza: to strona internetowa | Wtyczka instaluje je sama |
 
 Dlaczego darmowa edycja działa przez pliki: w darmowym DaVinci Resolve nie może działać żadna wtyczka. Od wersji 19.1 skrypt nie może otworzyć w nim panelu, a od wersji 21.1 inne programy nie mogą nim sterować; do jednego i drugiego potrzeba teraz Resolve Studio. Plik osi czasu to jedyne drzwi, które zostały otwarte, a własny format osi czasu Resolve (`.drt`) przenosi przez nie montaż, nie gubiąc niczego innego z osi czasu.
 
@@ -157,7 +157,7 @@ W darmowym DaVinci Resolve nie trzeba nic instalować: otwórz stronę. W DaVinc
 
 ### DaVinci Resolve Studio
 
-- **Pobierz wtyczkę.** Pobierz `multitrack-switcher-resolve-studio-1.0.0.zip` z [najnowszego wydania](https://github.com/it-beard/multitrack-switcher-davinci/releases/latest) na GitHubie i rozpakuj go.
+- **Pobierz wtyczkę.** Pobierz `multitrack-switcher-resolve-studio-1.1.0.zip` z [najnowszego wydania](https://github.com/it-beard/multitrack-switcher-davinci/releases/latest) na GitHubie i rozpakuj go.
 - **Skopiuj jeden folder.** Przenieś `com.itbeard.multitrackswitcher` do folderu **Workflow Integration Plugins** w Resolve i uruchom Resolve ponownie. Gdzie jest ten folder, mówi [README](https://github.com/it-beard/multitrack-switcher-davinci/blob/main/README.pl.md#davinci-resolve-studio).
 - **Otwórz panel.** W Resolve Studio wybierz `Workspace > Workflow Integrations > Multitrack Switcher`.
 
@@ -235,7 +235,7 @@ Nie. Multitrack Switcher mierzy, jak głośny jest każdy mikrofon, i stosuje re
 
 ### Czy mój dźwięk jest gdzieś wysyłany?
 
-Nie. Strona odczytuje twoje pliki w twojej przeglądarce i po załadowaniu nie ma prawa wykonać żadnego zapytania sieciowego. Wtyczka do Studio odczytuje pliki z twojego dysku; jej jedyne zapytanie sieciowe to sprawdzenie nowej wersji na GitHubie.
+Nie. Strona odczytuje twoje pliki w twojej przeglądarce i po załadowaniu nie ma prawa wykonać żadnego zapytania sieciowego. Wtyczka do Studio odczytuje pliki z twojego dysku; jej jedyne zapytania sieciowe trafiają do GitHuba: sprawdzenie nowej wersji i, gdy ją instalujesz, pobranie tej wersji.
 
 ### Czy Multitrack Switcher zmienia moją oryginalną oś czasu?
 
@@ -243,10 +243,10 @@ Nie. Montaż to zawsze nowa oś czasu. W darmowym Resolve nawet znaczniki trafia
 
 ### Jak zaktualizować lub usunąć Multitrack Switcher?
 
-Strona to zawsze najnowsza wersja. Wtyczka do Studio przy uruchomieniu sprawdza na GitHubie, czy jest nowa wersja, i pokazuje baner; zastępujesz jej folder nowym. Aby usunąć wtyczkę, usuń folder com.itbeard.multitrackswitcher z folderu Workflow Integration Plugins.
+Strona to zawsze najnowsza wersja. Wtyczka do Studio przy uruchomieniu sprawdza na GitHubie, czy jest nowa wersja, i proponuje jej instalację; potem uruchom Resolve ponownie. Aby usunąć wtyczkę, usuń folder com.itbeard.multitrackswitcher z folderu Workflow Integration Plugins.
 
 Multitrack Switcher to projekt open source na [licencji Apache-2.0](https://github.com/it-beard/multitrack-switcher-davinci/blob/main/LICENSE). [Kod źródłowy](https://github.com/it-beard/multitrack-switcher-davinci) · [Wydania](https://github.com/it-beard/multitrack-switcher-davinci/releases) · [Zgłoszenia](https://github.com/it-beard/multitrack-switcher-davinci/issues) · [Dla Premiere Pro](https://it-beard.github.io/multitrack-switcher/pl/) · [llms.txt](https://it-beard.github.io/multitrack-switcher-davinci/llms.txt) · [English](https://it-beard.github.io/multitrack-switcher-davinci/) · [Беларуская](https://it-beard.github.io/multitrack-switcher-davinci/be/) · [Łacinka](https://it-beard.github.io/multitrack-switcher-davinci/be-latn/)
 
-Ta strona opisuje wersję 1.0.0 i była ostatnio aktualizowana 25 grudnia 2026.
+Ta strona opisuje wersję 1.1.0 i była ostatnio aktualizowana 25 grudnia 2026.
 
 DaVinci Resolve i Blackmagic Design są znakami towarowymi Blackmagic Design Pty. Ltd. Adobe i Premiere Pro są znakami towarowymi Adobe Inc. AutoPod jest znakiem towarowym swojego właściciela. Ten projekt nie jest z nimi powiązany, nie jest przez nie sponsorowany ani zatwierdzony.

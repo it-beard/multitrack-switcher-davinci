@@ -42,9 +42,9 @@ The Studio edition is the free edition with the manual steps automated, which is
 - **Both layouts of the Premiere version.** Cameras stacked on video tracks, and cameras as one multicam clip whose angle is switched.
 - **Markers in the free edition are a copy of the timeline.** Resolve 21.2 has no command that imports markers from an EDL, so the markers travel inside a timeline file.
 - **Blackmagic's `WorkflowIntegration.node` is not shipped.** The plugin loads it from the user's Resolve installation.
-- **The plugin finds its updates but does not install them.** The Premiere panel hands a downloaded package to Adobe's installer, which asks the user. Resolve has no installer for plugins, and a plugin that rewrites its own folder from the network would have nobody asking. So the banner opens the release page, and the user copies the new folder as they did the first one.
+- **The plugin installs its own updates.** The Premiere panel hands a downloaded package to Adobe's installer. Resolve has no installer for plugins, so the plugin does the work itself when the user presses **Install update**: its main process downloads the package of the release, checks it and writes the files over its own folder, and the panel asks for a restart of Resolve. The check is strict because nobody else looks at the package: it must come from a release of this repository on github.com, carry this plugin's id and exactly the offered version, be newer than what is installed, and hold nothing but plain files of the kinds the plugin is made of (no programs, no subfolders). When anything fails, the old version stays whole, the release page opens, and the user replaces the folder by hand.
 
-Apart from that, the panel has every control of the Premiere panel: 78 elements are the same, and the rest are the ones that differ by nature (a timeline file and media files instead of a sequence, one "Result" field instead of "work on a copy").
+The panel has every control of the Premiere panel: 78 elements are the same, and the rest are the ones that differ by nature (a timeline file and media files instead of a sequence, one "Result" field instead of "work on a copy").
 
 ## Done
 
@@ -54,6 +54,7 @@ All on 25 December 2026.
 - Measuring microphones straight from media files.
 - Reading and cutting timeline files, tracks and multicam clips, and writing markers into them.
 - The panel, the page for the free Resolve and the plugin for Resolve Studio, with packaging, an install script and a release script.
+- Updates of the plugin installed from its own panel.
 - Tests: unit tests, the page in headless Chrome, the plugin in Electron against a stand-in for Resolve.
 - Checks in the real free Resolve; see "What has been verified" in [development.md](development.md#what-has-been-verified).
 - READMEs in English, Belarusian (both alphabets) and Polish, with pictures made from the real page.
@@ -64,7 +65,7 @@ All on 25 December 2026.
 By the owner, by hand:
 
 1. Upload `docs/images/social-preview.png` under **Settings > General > Social preview** of the repository. GitHub has no API for it.
-2. Register the site with search engines; see [development.md](development.md#search-engines).
+2. Register the site with Google: add it as a property in Google Search Console and submit `sitemap.xml` there. The proof of ownership is already in `docs/`; see [development.md](development.md#search-engines). Bing, Yandex and the other engines behind IndexNow need no registration: they are told with one request after a change of the pages, shown in the same section.
 
 The repository name, `it-beard/multitrack-switcher-davinci`, is written into the READMEs, the website, the update check and `package.json`. Renaming the repository means replacing it everywhere outside `node_modules`, then `npm run build` and `npm run site:sync`.
 

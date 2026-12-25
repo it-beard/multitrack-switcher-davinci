@@ -30,7 +30,7 @@ export const be: Messages = {
   guide: "Даведка",
   updates: "Абнаўленні",
   updatesTitle: "Праверыць абнаўленні",
-  getUpdate: "Спампаваць абнаўленне",
+  installUpdate: "Усталяваць абнаўленне",
   whatIsNew: "Што новага",
 
   timeline: "Таймлайн",
@@ -210,6 +210,11 @@ export const be: Messages = {
   updateCheckFailed: (why) => `Праверка абнаўленняў не ўдалася: ${why}`,
   releaseNotes: (version, notes) => `Што новага ў ${version}:\n${notes || "(без апісання)"}`,
   gitHubStatus: (status) => `GitHub адказаў са статусам ${status}.`,
+  downloading: (version) => `Спампоўванне версіі ${version}…`,
+  downloadFailed: (status) => `Спампоўванне не ўдалося: статус ${status}.`,
+  notAPackage: "Спампаваны файл не з'яўляецца пакетам плагіна.",
+  updateInstalled: (version) => `Версія ${version} усталявана. Перазапусціце DaVinci Resolve, каб яна запрацавала.`,
+  installFailed: (why) => `Не ўдалося ўсталяваць абнаўленне (${why}). Замест гэтага адкрыта старонка спампоўвання; замяніце папку плагіна новай.`,
   notAVersion: (value) => `Гэта не версія: ${value}`,
 
   /* ----------------------------------- language ----------------------------------- */

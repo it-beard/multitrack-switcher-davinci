@@ -33,7 +33,7 @@ Heta adpaviednik [Multitrack Switcher dla Adobe Premiere Pro](https://github.com
 | --- | --- |
 | Cana | Biaspłatna ($0) |
 | Licenzija | [Apache-2.0](LICENSE), adkryty zychodny kod |
-| Biahučaja viersija | 1.0.0 |
+| Biahučaja viersija | 1.1.0 |
 | Pracuje z | DaVinci Resolve 21 i DaVinci Resolve Studio 21 |
 | Biaspłatny Resolve | [Veb-staronka](https://it-beard.github.io/multitrack-switcher-davinci/app/?lang=be-Latn): ničoha nie treba ŭstaloŭvać, vašy fajły zastajucca ŭ braŭziery |
 | Resolve Studio | Płahin Workflow Integration, u mieniu **Workspace > Workflow Integrations** |
@@ -41,7 +41,7 @@ Heta adpaviednik [Multitrack Switcher dla Adobe Premiere Pro](https://github.com
 | Chutkaść | 6 s na analiz vypusku praciahłaściu 2 h 25 chv ź mikrafonami ŭ WAV, mienš za 0,1 s na mantaž ([jak vymiarałasia](#nakolki-chutki-multitrack-switcher)) |
 | Nałady | 3 presiety tempu i 9 naład, z papiarednim prahladam mantažu |
 | Movy paneli | Anhlijskaja, biełaruskaja (kirylicaj abo łacinkaj) i polskaja, pieraklučajucca ŭ samoj paneli |
-| Internet | Adkrytaja staronka bolš ničoha nie prosić u internecie. Płahin tolki praviaraje abnaŭleńni. Vaš huk zastajecca na vašym kampjutary |
+| Internet | Adkrytaja staronka bolš ničoha nie prosić u internecie. Płahin tolki praviaraje i spampoŭvaje svaje abnaŭleńni. Vaš huk zastajecca na vašym kampjutary |
 
 Nazvy knopak i naład padadzieny tut tak, jak jany napisany ŭ biełaruskaj paneli. Panel adkryvajecca pa-anhlijsku: kab pieraklučyć movu, vybierycie **Łacinka** ŭ poli **Language · Мова · Język** unizie paneli. Mieniu samoha DaVinci Resolve zastajucca anhlijskimi.
 
@@ -59,7 +59,7 @@ Multitrack Switcher biare na siabie samuju marudnuju častku šmatkamiernaha man
 - **Vaš mantaž u biaśpiecy.** Vynik zaŭsiody źjaŭlajecca jak novy tajmłajn, a toj, što byŭ, zastajecca takim, jak byŭ.
 - **Ničoha nie renderycca.** Mikrafony vymiarajucca prosta ŭ vašych miedyjafajłach, tamu nie treba čakać, pakul Resolve adrenderyć huk.
 - **Pradkazalna.** Toj samy huk i tyja samyja nałady zaŭsiody dajuć adnolkavy mantaž. Ničoha vypadkovaha.
-- **Pryvatna.** Usio pracuje na vašym kampjutary. Staroncy zabaroniena što-niebudź kudy-niebudź adpraŭlać, a płahin tolki pytajecca ŭ GitHub, ci jość naviejšaja viersija.
+- **Pryvatna.** Usio pracuje na vašym kampjutary. Staroncy zabaroniena što-niebudź kudy-niebudź adpraŭlać, a płahin źviartajecca tolki da GitHub, kab znajści i spampavać svaje abnaŭleńni.
 
 <sub>Animacyja pakazvaje sapraŭdnuju staronku z vydumanaj razmovaj.</sub>
 
@@ -77,7 +77,7 @@ Kali ŭ vas biaspłatny DaVinci Resolve, karystajciesia veb-staronkaj, a kali Da
 | Jak čytajecca huk | Vy dadajacie na staronku miedyjafajły abo ich papku | Płahin čytaje fajły z vašaha dyska |
 | Jak viartajecca mantaž | Vy impartujecie fajł, jaki daje staronka: **File > Import > Timeline…** | Novy tajmłajn źjaŭlajecca ŭ vašym prajekcie |
 | Markiery zamiest mantažu | Kopija tajmłajna z markieram na kožnaj zapłanavanaj sklejcy | Markiery na samim tajmłajnie |
-| Abnaŭleńni | Zaŭsiody najnoŭšaja viersija: heta veb-staronka | Banier u płahinie |
+| Abnaŭleńni | Zaŭsiody najnoŭšaja viersija: heta veb-staronka | Płahin ustaloŭvaje ich sam |
 
 Čamu varyjant dla biaspłatnaha Resolve pracuje praz fajły: u biaspłatnym DaVinci Resolve nie moža pracavać nijaki płahin. Pačynajučy ź viersii 19.1 skrypt nie moža adkryć tam panel, a pačynajučy ź viersii 21.1 inšyja prahramy nie mohuć im kiravać; ciapier dla abodvuch patrebny Resolve Studio. Fajł tajmłajna — adzinyja dźviery, jakija zastalisia adčynienymi, i ŭłasny farmat tajmłajnaŭ Resolve (`.drt`) pranosić praź ich mantaž, nie hublajučy ničoha z taho, što jašče jość na tajmłajnie.
 
@@ -343,7 +343,7 @@ Nie. Mantaž — heta zaŭsiody novy tajmłajn. U biaspłatnym Resolve navat mar
 
 ### Ci zahružajecca moj huk kudyści?
 
-Nie. Staronka čytaje vašy fajły ŭnutry braŭziera, i paśla zahruzki joj nie dazvoleny nivodzin sietkavy zapyt: heta zabaraniaje jaje palityka biaśpieki źmieściva (content security policy). Płahin dla Studio čytaje fajły z vašaha dyska; jaho adziny sietkavy zapyt — pravierka novaj viersii na GitHub.
+Nie. Staronka čytaje vašy fajły ŭnutry braŭziera, i paśla zahruzki joj nie dazvoleny nivodzin sietkavy zapyt: heta zabaraniaje jaje palityka biaśpieki źmieściva (content security policy). Płahin dla Studio čytaje fajły z vašaha dyska; jaho adzinyja sietkavyja zapyty iduć na GitHub: pravierka novaj viersii i, kali vy jaje ŭstaloŭvajecie, spampoŭvańnie hetaj viersii.
 
 ### Što ŭnutry fajła tajmłajna, jaki ja ekspartuju?
 
@@ -372,9 +372,9 @@ Tolki kab adkryć staronku. Adkrytaja staronka pracuje bieź internetu. Płahin 
 
 ## Jak abnavić abo vydalić Multitrack Switcher?
 
-Staronka — heta zaŭsiody najnoŭšaja viersija. Płahin dla Studio sam paviedamlaje pra novuju viersiju, a kab jaho vydalić, dastatkova vydalić jaho papku.
+Staronka — heta zaŭsiody najnoŭšaja viersija. Płahin dla Studio abnaŭlajecca sa svajoj ža paneli, a kab jaho vydalić, dastatkova vydalić jaho papku.
 
-Płahin šukaje novuju viersiju pry zapusku, nie čaściej čym raz na 12 hadzin, i kali vy naciskajecie **Abnaŭleńni**. Kali novaja viersija jość, źjaŭlajecca banier; **Spampavać abnaŭleńnie** adkryvaje reliz, i vy zamianiajecie papku płahina novaj. Paśla hetaha pierazapuścicie Resolve.
+Płahin šukaje novuju viersiju pry zapusku, nie čaściej čym raz na 12 hadzin, i kali vy naciskajecie **Abnaŭleńni**. Kali novaja viersija jość, źjaŭlajecca banier; **Ustalavać abnaŭleńnie** spampoŭvaje pakiet z GitHub i zamianiaje im ułasnyja fajły płahina. Paśla hetaha pierazapuścicie Resolve. Kali płahin nie moža zapisać u svaju papku, jon adkryvaje reliz, i vy sami zamianiajecie papku novaj.
 
 Kab vydalić płahin, vydalicie papku `com.itbeard.multitrackswitcher` z **Workflow Integration Plugins**. Staronka nie pakidaje paśla siabie ničoha, aproč vašych naład u schoviščy braŭziera dla hetaha sajta.
 

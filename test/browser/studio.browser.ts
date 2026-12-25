@@ -13,7 +13,7 @@
  */
 
 import assert from "node:assert/strict";
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { after, before, test } from "node:test";
@@ -22,8 +22,9 @@ import { fileURLToPath } from "node:url";
 import { strFromU8, strToU8, unzipSync, zipSync } from "fflate";
 
 import { electronPath, launchElectron, type Page } from "../../scripts/browser.ts";
-import { buildStudio } from "../../scripts/build.ts";
-import { PLUGIN_ID } from "../../src/config.ts";
+import { buildStudio, version } from "../../scripts/build.ts";
+import { packageFiles, packageName } from "../../scripts/package.ts";
+import { PLUGIN_ID, UPDATE_REPOSITORY } from "../../src/config.ts";
 import { readDrt } from "../../src/resolve/drt.ts";
 import { encodeWav, synthMicrophones } from "../synth.ts";
 
@@ -76,14 +77,14 @@ after(() => {
   if (work) rmSync(work, { recursive: true, force: true, maxRetries: 5 });
 });
 
-/** Starts the plugin against a Resolve in the given state. */
-async function start(name: string, state: Partial<StandIn>) {
+/** Starts the plugin against a Resolve in the given state. `from` is the plugin's folder, `env` what else its process is told. */
+async function start(name: string, state: Partial<StandIn>, from: string = plugin, env: Record<string, string> = {}) {
   const folder = mkdtempSync(join(work, `${name}-`));
   const file = join(folder, "resolve.json");
   mkdirSync(join(folder, "imports"));
   mkdirSync(join(folder, "saved"));
   writeFileSync(file, JSON.stringify({ project: true, current: null, timelines: [], imports: join(folder, "imports"), calls: [], ...state }));
-  const app = await launchElectron(electron!, plugin, { MTS_INTEGRATION: join(root, "test", "browser", "resolve-stand-in.cjs"), MTS_STAND_IN: file, MTS_SAVE_FOLDER: join(folder, "saved") });
+  const app = await launchElectron(electron!, from, { MTS_INTEGRATION: join(root, "test", "browser", "resolve-stand-in.cjs"), MTS_STAND_IN: file, MTS_SAVE_FOLDER: join(folder, "saved"), ...env });
   const page = await app.window();
   await page.waitFor("document.readyState === 'complete'");
   return {
@@ -228,5 +229,56 @@ test("says what is missing: a project, a timeline, a media file", { skip }, asyn
     assert.deepEqual(page.errors, []);
   } finally {
     await app.close();
+  }
+});
+
+test("installs a newer version over itself and asks for a restart", { skip }, async () => {
+  // A folder of its own: the update rewrites the plugin it runs from.
+  const own = join(mkdtempSync(join(work, "installed-")), PLUGIN_ID);
+  cpSync(plugin, own, { recursive: true });
+  writeFileSync(join(own, "WorkflowIntegration.node"), "Blackmagic's own");
+
+  // The next version, packed as a release carries it.
+  const next = "9.9.9";
+  const files = packageFiles(plugin);
+  const inside = (name: string) => `${PLUGIN_ID}/${name}`;
+  files[inside("manifest.xml")] = strToU8(strFromU8(files[inside("manifest.xml")]).replace(/<Version>[^<]*<\/Version>/, `<Version>${next}</Version>`));
+  files[inside("index.js")] = strToU8(`${strFromU8(files[inside("index.js")])}\n// ${next}\n`);
+  const zip = join(work, packageName(next));
+  writeFileSync(zip, zipSync(files));
+
+  const session = await start("update", {}, own, { MTS_UPDATE_FILE: zip });
+  try {
+    const { page } = session;
+    // GitHub's list of releases, as the panel asks for it.
+    await page.answer("https://api.github.com/", [
+      {
+        tag_name: `v${next}`,
+        body: "What changed",
+        html_url: `https://github.com/${UPDATE_REPOSITORY}/releases/tag/v${next}`,
+        assets: [{ name: packageName(next), browser_download_url: `https://github.com/${UPDATE_REPOSITORY}/releases/download/v${next}/${packageName(next)}`, size: 1 }],
+      },
+    ]);
+    await finished(page);
+    await click(page, "check-update");
+    await page.waitFor(shown("update-banner"));
+    assert.equal(await text(page, "update-text"), `Version ${next} is available (you have ${version}).`);
+    assert.equal(await text(page, "update-install"), "Install update");
+
+    await click(page, "update-install");
+    // "Downloading…" comes first; the action is over when the buttons are free again.
+    await finished(page);
+    assert.equal(await text(page, "status"), `Version ${next} is installed. Restart DaVinci Resolve to use it.`);
+    assert.equal(await page.evaluate(shown("update-banner")), false, "nothing left to offer");
+
+    // The folder is the new version now, and what the package did not bring is still there.
+    assert.match(readFileSync(join(own, "manifest.xml"), "utf8"), new RegExp(`<Version>${next}</Version>`));
+    assert.ok(readFileSync(join(own, "index.js"), "utf8").endsWith(`// ${next}\n`));
+    assert.equal(readFileSync(join(own, "WorkflowIntegration.node"), "utf8"), "Blackmagic's own");
+    assert.deepEqual(readdirSync(own).filter((name) => name.endsWith(".new")), []);
+    assert.deepEqual(readdirSync(own).sort(), [...readdirSync(plugin), "WorkflowIntegration.node"].sort());
+    assert.deepEqual(page.errors, []);
+  } finally {
+    await session.close();
   }
 });

@@ -47,7 +47,7 @@
   "applicationSubCategory": "Інструмент для відэамантажу",
   "operatingSystem": "macOS (праверана), Windows (яшчэ не праверана)",
   "softwareRequirements": "DaVinci Resolve 21 або DaVinci Resolve Studio 21; для бясплатнага Resolve — сучасны вэб-браўзер",
-  "softwareVersion": "1.0.0",
+  "softwareVersion": "1.1.0",
   "datePublished": "2026-12-25",
   "dateModified": "2026-12-25",
   "license": "https://www.apache.org/licenses/LICENSE-2.0",
@@ -274,7 +274,7 @@
       "name": "Ці загружаецца мой гук кудысьці?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Не. Старонка чытае вашы файлы ўнутры браўзера, і пасля загрузкі ёй не дазволены ніводзін сеткавы запыт. Плагін для Studio чытае файлы з вашага дыска; яго адзіны сеткавы запыт — праверка новай версіі на GitHub."
+        "text": "Не. Старонка чытае вашы файлы ўнутры браўзера, і пасля загрузкі ёй не дазволены ніводзін сеткавы запыт. Плагін для Studio чытае файлы з вашага дыска; яго адзіныя сеткавыя запыты ідуць на GitHub: праверка новай версіі і, калі вы яе ўсталёўваеце, спампоўванне гэтай версіі."
       }
     },
     {
@@ -290,7 +290,7 @@
       "name": "Як абнавіць або выдаліць Multitrack Switcher?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Старонка — гэта заўсёды найноўшая версія. Плагін для Studio пры запуску правярае на GitHub, ці ёсць новая версія, і паказвае банер; вы замяняеце яго папку новай. Каб выдаліць плагін, выдаліце папку com.itbeard.multitrackswitcher з Workflow Integration Plugins."
+        "text": "Старонка — гэта заўсёды найноўшая версія. Плагін для Studio пры запуску правярае на GitHub, ці ёсць новая версія, і прапануе яе ўсталяваць; пасля гэтага перазапусціце Resolve. Каб выдаліць плагін, выдаліце папку com.itbeard.multitrackswitcher з Workflow Integration Plugins."
       }
     }
   ]
@@ -339,7 +339,7 @@
         <a class="btn primary" href="../app/?lang=be">Адкрыць для бясплатнага Resolve</a>
         <a class="btn ghost" id="download" href="https://github.com/it-beard/multitrack-switcher-davinci/releases/latest">Спампаваць плагін для Studio</a>
       </div>
-      <p class="fine">Версія <span data-version>1.0.0</span> · Бясплатна · Apache-2.0 · DaVinci Resolve 21 і DaVinci Resolve Studio 21</p>
+      <p class="fine">Версія <span data-version>1.1.0</span> · Бясплатна · Apache-2.0 · DaVinci Resolve 21 і DaVinci Resolve Studio 21</p>
     </div>
     <figure class="shot">
       <img src="../images/panel-demo.be.gif" width="645" height="1500" fetchpriority="high" alt="Панэль Multitrack Switcher у працы: чытанне файла таймлайна, вымярэнне мікрафонаў і прымерка стыляў «Ураўнаважаны», «Жвавы» і «Спакойны» да плана мантажу">
@@ -372,7 +372,7 @@
           <tbody>
             <tr><th scope="row">Цана</th><td>Бясплатна ($0)</td></tr>
             <tr><th scope="row">Ліцэнзія</th><td><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>, адкрыты зыходны код</td></tr>
-            <tr><th scope="row">Бягучая версія</th><td><span data-version>1.0.0</span></td></tr>
+            <tr><th scope="row">Бягучая версія</th><td><span data-version>1.1.0</span></td></tr>
             <tr><th scope="row">Працуе з</th><td>DaVinci Resolve 21 і DaVinci Resolve Studio 21</td></tr>
             <tr><th scope="row">Бясплатны Resolve</th><td><a href="../app/?lang=be">Вэб-старонка</a>: нічога не трэба ўсталёўваць</td></tr>
             <tr><th scope="row">Resolve Studio</th><td>Плагін Workflow Integration</td></tr>
@@ -380,7 +380,7 @@
             <tr><th scope="row">Хуткасць</th><td>6 с на аналіз таймлайна працягласцю 2 г 25 хв з мікрафонамі ў WAV</td></tr>
             <tr><th scope="row">Налады</th><td>3 прэсеты тэмпу і 9 налад</td></tr>
             <tr><th scope="row">Мовы панэлі</th><td>Англійская, беларуская (кірыліцай або лацінкай) і польская, пераключаюцца ў самой панэлі</td></tr>
-            <tr><th scope="row">Інтэрнэт</th><td>Адкрытая старонка больш нічога не просіць у інтэрнэце; плагін толькі правярае абнаўленні. Гук застаецца на вашым камп'ютары</td></tr>
+            <tr><th scope="row">Інтэрнэт</th><td>Адкрытая старонка больш нічога не просіць у інтэрнэце; плагін толькі правярае і спампоўвае свае абнаўленні. Гук застаецца на вашым камп'ютары</td></tr>
           </tbody>
         </table>
       </div>
@@ -419,7 +419,7 @@
           <tr><th scope="row">Як чытаецца гук</th><td class="free" data-label="Бясплатны DaVinci Resolve">Вы дадаяце на старонку медыяфайлы або іх папку</td><td class="studio" data-label="DaVinci Resolve Studio">Плагін чытае файлы з вашага дыска</td></tr>
           <tr><th scope="row">Як вяртаецца мантаж</th><td class="free" data-label="Бясплатны DaVinci Resolve">Вы імпартуеце файл, які дае старонка: <kbd>File &gt; Import &gt; Timeline…</kbd></td><td class="studio" data-label="DaVinci Resolve Studio">Новы таймлайн з'яўляецца ў вашым праекце</td></tr>
           <tr><th scope="row">Маркеры замест мантажу</th><td class="free" data-label="Бясплатны DaVinci Resolve">Копія таймлайна з маркерам на кожнай запланаванай склейцы</td><td class="studio" data-label="DaVinci Resolve Studio">Маркеры на самім таймлайне</td></tr>
-          <tr><th scope="row">Абнаўленні</th><td class="free" data-label="Бясплатны DaVinci Resolve">Заўсёды найноўшая версія: гэта вэб-старонка</td><td class="studio" data-label="DaVinci Resolve Studio">Банер у плагіне</td></tr>
+          <tr><th scope="row">Абнаўленні</th><td class="free" data-label="Бясплатны DaVinci Resolve">Заўсёды найноўшая версія: гэта вэб-старонка</td><td class="studio" data-label="DaVinci Resolve Studio">Плагін усталёўвае іх сам</td></tr>
         </tbody>
       </table>
     </div>
@@ -560,7 +560,7 @@
     </div>
     <h3 class="group">DaVinci Resolve Studio</h3>
     <div class="install">
-      <div class="card"><div class="n">КРОК 1</div><h3>Спампуйце плагін</h3><p>Вазьміце <code>multitrack-switcher-resolve-studio-<span data-version>1.0.0</span>.zip</code> з <a href="https://github.com/it-beard/multitrack-switcher-davinci/releases/latest">апошняга рэліза</a> на GitHub і распакуйце архіў.</p></div>
+      <div class="card"><div class="n">КРОК 1</div><h3>Спампуйце плагін</h3><p>Вазьміце <code>multitrack-switcher-resolve-studio-<span data-version>1.1.0</span>.zip</code> з <a href="https://github.com/it-beard/multitrack-switcher-davinci/releases/latest">апошняга рэліза</a> на GitHub і распакуйце архіў.</p></div>
       <div class="card"><div class="n">КРОК 2</div><h3>Скапіруйце адну папку</h3><p>Перанясіце <code>com.itbeard.multitrackswitcher</code> у папку <b>Workflow Integration Plugins</b> у Resolve і перазапусціце Resolve. Дзе гэтая папка, напісана ў <a href="https://github.com/it-beard/multitrack-switcher-davinci/blob/main/README.be.md#davinci-resolve-studio">README</a>.</p></div>
       <div class="card"><div class="n">КРОК 3</div><h3>Адкрыйце панэль</h3><p>У Resolve Studio выберыце <kbd>Workspace &gt; Workflow Integrations &gt; Multitrack Switcher</kbd>.</p></div>
     </div>
@@ -590,9 +590,9 @@
       <details><summary>Ці патрэбны асобны мікрафон кожнаму чалавеку?</summary><p>Так. Multitrack Switcher прымае рашэнні, параўноўваючы мікрафоны, таму людзей, якія гавораць у адзін мікрафон, або адну зведзеную дарожку ён адрозніць не можа. Калі мікрафоны чуюць галасы адзін аднаго, гэта не перашкода.</p></details>
       <details><summary>Ці працуе Multitrack Switcher з дыстанцыйнымі запісамі?</summary><p>Так, калі кожны ўдзельнік — гэта асобная відэа- і аўдыядарожка ў вашым таймлайне. Multitrack Switcher патрабуе па адной дарожцы мікрафона на чалавека.</p></details>
       <details><summary>Ці выкарыстоўвае Multitrack Switcher ШІ або воблачны сэрвіс?</summary><p>Не. Multitrack Switcher вымярае гучнасць кожнага мікрафона і ўжывае мантажныя правілы — усё на вашым камп'ютары. Ён працуе без інтэрнэту і кожны раз дае аднолькавы мантаж.</p></details>
-      <details><summary>Ці загружаецца мой гук кудысьці?</summary><p>Не. Старонка чытае вашы файлы ўнутры браўзера, і пасля загрузкі ёй не дазволены ніводзін сеткавы запыт. Плагін для Studio чытае файлы з вашага дыска; яго адзіны сеткавы запыт — праверка новай версіі на GitHub.</p></details>
+      <details><summary>Ці загружаецца мой гук кудысьці?</summary><p>Не. Старонка чытае вашы файлы ўнутры браўзера, і пасля загрузкі ёй не дазволены ніводзін сеткавы запыт. Плагін для Studio чытае файлы з вашага дыска; яго адзіныя сеткавыя запыты ідуць на GitHub: праверка новай версіі і, калі вы яе ўсталёўваеце, спампоўванне гэтай версіі.</p></details>
       <details><summary>Ці змяняе Multitrack Switcher мой зыходны таймлайн?</summary><p>Не. Мантаж — гэта заўсёды новы таймлайн. У бясплатным Resolve нават маркеры прыходзяць на копіі; у Resolve Studio кнопка Толькі маркеры дадае іх у той таймлайн, які аналізаваўся.</p></details>
-      <details><summary>Як абнавіць або выдаліць Multitrack Switcher?</summary><p>Старонка — гэта заўсёды найноўшая версія. Плагін для Studio пры запуску правярае на GitHub, ці ёсць новая версія, і паказвае банер; вы замяняеце яго папку новай. Каб выдаліць плагін, выдаліце папку com.itbeard.multitrackswitcher з Workflow Integration Plugins.</p></details>
+      <details><summary>Як абнавіць або выдаліць Multitrack Switcher?</summary><p>Старонка — гэта заўсёды найноўшая версія. Плагін для Studio пры запуску правярае на GitHub, ці ёсць новая версія, і прапануе яе ўсталяваць; пасля гэтага перазапусціце Resolve. Каб выдаліць плагін, выдаліце папку com.itbeard.multitrackswitcher з Workflow Integration Plugins.</p></details>
     </div>
   </div>
 </section>
@@ -613,7 +613,7 @@
 <footer>
   <div class="wrap">
     <p>Multitrack Switcher — праект з адкрытым зыходным кодам пад <a href="https://github.com/it-beard/multitrack-switcher-davinci/blob/main/LICENSE">ліцэнзіяй Apache-2.0</a>. <a href="https://github.com/it-beard/multitrack-switcher-davinci">Зыходны код</a> · <a href="https://github.com/it-beard/multitrack-switcher-davinci/releases">Рэлізы</a> · <a href="https://github.com/it-beard/multitrack-switcher-davinci/issues">Issues</a> · <a href="https://it-beard.github.io/multitrack-switcher/be/">Для Premiere Pro</a> · <a href="../llms.txt">llms.txt</a> · <!-- language-links --><a href="../" lang="en" hreflang="en">English</a> · <a href="../be-latn/" lang="be-Latn" hreflang="be-Latn">Łacinka</a> · <a href="../pl/" lang="pl" hreflang="pl">Polski</a><!-- /language-links --></p>
-    <p>Гэтая старонка апісвае версію <span data-version>1.0.0</span> і апошні раз абнаўлялася <time datetime="2026-12-25">25 снежня 2026 года</time>.</p>
+    <p>Гэтая старонка апісвае версію <span data-version>1.1.0</span> і апошні раз абнаўлялася <time datetime="2026-12-25">25 снежня 2026 года</time>.</p>
     <p>DaVinci Resolve і Blackmagic Design — таварныя знакі Blackmagic Design Pty. Ltd. Adobe і Premiere Pro — таварныя знакі Adobe Inc. AutoPod — таварны знак яго ўладальніка. Гэты праект не звязаны ні з адным з іх, не фінансуецца і не ўхвалены імі.</p>
   </div>
 </footer>

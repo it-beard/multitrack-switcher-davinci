@@ -10,7 +10,7 @@
 
 import type { DecoderFactory } from "../audio/meter.ts";
 import type { MediaFile, OpenMedia } from "../audio/measure.ts";
-import type { Release } from "../core/update.ts";
+import type { Release, UpdateInfo } from "../core/update.ts";
 import type { Marker } from "../resolve/markers.ts";
 
 /** A timeline, exported as a Resolve timeline file (.drt). */
@@ -53,6 +53,8 @@ export interface Host {
   addMarkers?(timelineId: string, markers: Marker[]): Promise<number>;
   /** Studio: the releases of the plugin. */
   releases?(): Promise<Release[]>;
+  /** Studio: downloads this update and installs it over the running plugin. Throws a sentence for the user when it cannot. */
+  installUpdate?(update: UpdateInfo): Promise<void>;
 
   /** Gives a file to the user. Returns the name it was saved under, or null when the user backed out. */
   saveFile(name: string, bytes: Uint8Array): Promise<string | null>;

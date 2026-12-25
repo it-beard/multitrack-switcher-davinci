@@ -730,8 +730,28 @@ export function startPanel(host: Host): void {
   /* Updates: only where there is something to install. */
 
   $("check-update").addEventListener("click", () => void lookForUpdate(true));
-  $("update-get").addEventListener("click", () => {
-    if (pendingUpdate) host.openExternal(pendingUpdate.pageUrl || pendingUpdate.downloadUrl);
+  $("update-install").addEventListener("click", () => {
+    const update = pendingUpdate;
+    if (!update) return;
+    const page = update.pageUrl || update.downloadUrl;
+    if (!host.installUpdate) return host.openExternal(page);
+    const install = host.installUpdate;
+    void run(async () => {
+      status(msg.downloading(update.version));
+      try {
+        await install(update);
+      } catch (error) {
+        // The folder may not be writable, or the download may have failed: the user can still do it by hand.
+        host.openExternal(page);
+        // The reason goes into brackets, so it loses the full stop of its own.
+        status(msg.installFailed(errorText(error).replace(/\.$/, "")), "warning");
+        return;
+      }
+      // The files are in place; the running window is still the old version.
+      pendingUpdate = null;
+      visible("update-banner", false);
+      status(msg.updateInstalled(update.version), "ok");
+    });
   });
   $("update-notes").addEventListener("click", () => {
     if (!pendingUpdate) return;

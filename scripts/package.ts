@@ -34,8 +34,9 @@ export const INSTALL_NOTE = `Multitrack Switcher ${version} for DaVinci Resolve 
 
 3. Choose Workspace > Workflow Integrations > Multitrack Switcher.
 
-To update, replace the folder with the one of the new version. To remove the
-plugin, delete the folder.
+To update, press "Install update" in the banner the plugin shows when a new
+version is out, or replace the folder with the one of the new version. To
+remove the plugin, delete the folder.
 
 Workflow Integrations exist only in DaVinci Resolve Studio. For the free
 DaVinci Resolve there is nothing to install: open

@@ -36,7 +36,7 @@ The plugin talks to Resolve through Blackmagic's `WorkflowIntegration.node`. Tha
 | `src/host/` | What the panel needs from its surroundings (`host.ts`), once for the page (`page.ts`) and once for the plugin (`studio.ts`). |
 | `src/i18n/` | Every sentence the panel can show, per language. |
 | `app/` | The markup and the styles of the panel, shared by both editions. `body[data-kind]` hides what belongs to the other one. |
-| `studio/` | The shell of the Studio plugin: manifest, Electron main process, preload script. |
+| `studio/` | The shell of the Studio plugin: manifest, Electron main process, preload script, and the check of an update package before it is installed (`install.ts`). |
 | `docs/` | The website, with the built page for the free Resolve in `docs/app/`. |
 | `scripts/` | Build, package, install, release, pictures, website, fixtures, test media. |
 | `test/` | Unit tests; `test/browser/` drives the built page in Chrome and the built plugin in Electron. |
@@ -52,7 +52,7 @@ npm run test:browser   # the page in headless Chrome, the plugin in Electron
 `npm run test:browser` needs Google Chrome (or another browser named in the `CHROME` environment variable) and Electron's program (`node node_modules/electron/install.js` if `npm install` skipped it).
 
 - `test/browser/page.browser.ts` drops a real exported timeline on the built page, adds microphones, analyses, cuts, and reads the downloaded timeline file back. Two of its tests, compressed sound and the multicam clip, need the media of `npm run test-media` and are skipped without it.
-- `test/browser/studio.browser.ts` starts the built plugin the way Resolve starts it, as an Electron application. Resolve itself is replaced by `resolve-stand-in.cjs`, which answers the same calls from a JSON file. This proves everything on this side of Resolve: the window, the sandbox, the requests between the window and the main process, reading the media from the disk, and what is asked of Resolve and in which order. It cannot prove that Resolve Studio behaves like the stand-in.
+- `test/browser/studio.browser.ts` starts the built plugin the way Resolve starts it, as an Electron application. Resolve itself is replaced by `resolve-stand-in.cjs`, which answers the same calls from a JSON file. This proves everything on this side of Resolve: the window, the sandbox, the requests between the window and the main process, reading the media from the disk, and what is asked of Resolve and in which order. One of its tests installs a newer version over a copy of the plugin. It cannot prove that Resolve Studio behaves like the stand-in.
 
 The fixtures in `test/fixtures/` are real exports of Resolve, reduced by `npm run fixture`; see [resolve-timeline-files.md](resolve-timeline-files.md#turning-an-export-into-a-test-fixture).
 
@@ -90,7 +90,11 @@ An export holds the folder of the media, home folder included. It becomes a fixt
 
 The page needs no release: it is `docs/app/`, and GitHub Pages serves whatever is on `main`. Its content security policy forbids every network request, so it never looks for anything.
 
-The Studio plugin looks at the [releases of the repository](https://github.com/it-beard/multitrack-switcher-davinci/releases) for a higher version that carries the plugin package, a file named `…-studio-….zip` (`PACKAGE` in `src/core/update.ts`; the download button of the website looks for the same name). The repository that is checked is set in `src/config.ts`. To publish a version:
+The Studio plugin looks at the [releases of the repository](https://github.com/it-beard/multitrack-switcher-davinci/releases) for a higher version that carries the plugin package, a file named `…-studio-….zip` (`PACKAGE` in `src/core/update.ts`; the download button of the website looks for the same name). The repository that is checked is set in `src/config.ts`.
+
+**Install update** in the banner makes the plugin replace itself. On the request of the panel the main process (`studio/main.ts`) calls `studio/install.ts`, which downloads the package and decides whether it may be installed. The download uses Node's own `https` and not `fetch`, because Resolve brings its own Electron and an older one has no `fetch` in the main process. The rules: the address must be a release download of this repository on `github.com`, the package at most 8 MB, its manifest must carry this plugin's id and exactly the offered version, that version must be newer than the installed one, and the folder inside may hold only plain files with the extensions the plugin is made of. The files are first written next to the old ones and then renamed over them, so a failure leaves the old version whole; files that are not in the package stay where they are. If anything fails, the panel opens the release page and says so. In a test the environment variable `MTS_UPDATE_FILE` names a package on the disk to use instead of a download.
+
+To publish a version:
 
 ```sh
 npm version 1.1.0 --no-git-tag-version      # also becomes the plugin's version
@@ -147,10 +151,24 @@ These are set by hand in the repository's **About** box and settings; nothing in
 
 ### Search engines
 
-Nothing has been registered with a search engine yet. Once the site is live:
+Two files in `docs/` exist only for search engines. Neither is linked from a page, and both have to stay.
 
-- **Google Search Console.** Add the address of the site as a property, put the verification file Google gives into `docs/`, and submit `sitemap.xml` once. The file has to stay: Google checks it again from time to time.
-- **IndexNow** (Bing, Yandex and others). Put a key file into `docs/` and send the addresses of the changed pages to `https://api.indexnow.org/indexnow`, with `keyLocation` pointing at the key file. The developer notes of the Premiere version show the request.
+| File | What it is |
+| --- | --- |
+| `docs/google3d1a670e8adfb24a.html` | Proof of ownership for Google Search Console. It is the file of the Premiere site, copied as it is: Google gives one account the same file for all its sites. Google checks it again from time to time, and removing it loses the verification. |
+| `docs/4d692e3a991280e30abcb4ed7f19e102.txt` | The key for [IndexNow](https://www.indexnow.org/). It is meant to be public: it proves that whoever sends the request can also put files on the site. |
+
+**Google** is registered once, by the owner of the Google account, in [Search Console](https://search.google.com/search-console): add `https://it-beard.github.io/multitrack-switcher-davinci/` as a property of the kind "URL prefix", verify it with the HTML file, then submit `sitemap.xml` under **Sitemaps**. After that Google finds changes through the sitemap.
+
+**Bing, Yandex and the other engines behind IndexNow** can be told that the pages changed, so they read them again sooner. After a change is live, send:
+
+```sh
+curl -sS -o /dev/null -w '%{http_code}\n' https://api.indexnow.org/indexnow \
+  -H 'Content-Type: application/json; charset=utf-8' \
+  -d '{"host":"it-beard.github.io","key":"4d692e3a991280e30abcb4ed7f19e102","keyLocation":"https://it-beard.github.io/multitrack-switcher-davinci/4d692e3a991280e30abcb4ed7f19e102.txt","urlList":["https://it-beard.github.io/multitrack-switcher-davinci/","https://it-beard.github.io/multitrack-switcher-davinci/be/","https://it-beard.github.io/multitrack-switcher-davinci/be-latn/","https://it-beard.github.io/multitrack-switcher-davinci/pl/","https://it-beard.github.io/multitrack-switcher-davinci/app/"]}'
+```
+
+`200` or `202` means it was accepted. Send it only when the pages really changed.
 
 ## Translations
 

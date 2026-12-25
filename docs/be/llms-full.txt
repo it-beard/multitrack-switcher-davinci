@@ -4,7 +4,7 @@
 
 Multitrack Switcher аўтаматычна манціруе шматкамерныя падкасты для DaVinci Resolve, у тым ліку для бясплатнай версіі. Ён **слухае кожны мікрафон** і **пераключае камеру на таго, хто гаворыць**. Без падпіскі, без ліцэнзійнага ключа, а кожнае рашэнне можна падладзіць пад сябе.
 
-Версія 1.0.0 · Бясплатна · Apache-2.0 · DaVinci Resolve 21 і DaVinci Resolve Studio 21
+Версія 1.1.0 · Бясплатна · Apache-2.0 · DaVinci Resolve 21 і DaVinci Resolve Studio 21
 
 - **6 с** на аналіз двухкамернага таймлайна працягласцю 2 г 25 хв з мікрафонамі ў WAV
 - **< 0,1 с** на 966 разрэзаў гэтага таймлайна; Resolve імпартуе вынік прыкладна за секунду
@@ -24,7 +24,7 @@ Multitrack Switcher для DaVinci Resolve — гэта бясплатны ін�
 | --- | --- |
 | Цана | Бясплатна ($0) |
 | Ліцэнзія | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0), адкрыты зыходны код |
-| Бягучая версія | 1.0.0 |
+| Бягучая версія | 1.1.0 |
 | Працуе з | DaVinci Resolve 21 і DaVinci Resolve Studio 21 |
 | Бясплатны Resolve | [Вэб-старонка](https://it-beard.github.io/multitrack-switcher-davinci/app/?lang=be): нічога не трэба ўсталёўваць |
 | Resolve Studio | Плагін Workflow Integration |
@@ -32,7 +32,7 @@ Multitrack Switcher для DaVinci Resolve — гэта бясплатны ін�
 | Хуткасць | 6 с на аналіз таймлайна працягласцю 2 г 25 хв з мікрафонамі ў WAV |
 | Налады | 3 прэсеты тэмпу і 9 налад |
 | Мовы панэлі | Англійская, беларуская (кірыліцай або лацінкай) і польская, пераключаюцца ў самой панэлі |
-| Інтэрнэт | Адкрытая старонка больш нічога не просіць у інтэрнэце; плагін толькі правярае абнаўленні. Гук застаецца на вашым камп'ютары |
+| Інтэрнэт | Адкрытая старонка больш нічога не просіць у інтэрнэце; плагін толькі правярае і спампоўвае свае абнаўленні. Гук застаецца на вашым камп'ютары |
 
 ## Навошта патрэбны Multitrack Switcher?
 
@@ -57,7 +57,7 @@ Multitrack Switcher бярэ на сябе самую марудную част�
 | Як чытаецца гук | Вы дадаяце на старонку медыяфайлы або іх папку | Плагін чытае файлы з вашага дыска |
 | Як вяртаецца мантаж | Вы імпартуеце файл, які дае старонка: `File > Import > Timeline…` | Новы таймлайн з'яўляецца ў вашым праекце |
 | Маркеры замест мантажу | Копія таймлайна з маркерам на кожнай запланаванай склейцы | Маркеры на самім таймлайне |
-| Абнаўленні | Заўсёды найноўшая версія: гэта вэб-старонка | Банер у плагіне |
+| Абнаўленні | Заўсёды найноўшая версія: гэта вэб-старонка | Плагін усталёўвае іх сам |
 
 Чаму варыянт для бясплатнага Resolve працуе праз файлы: у бясплатным DaVinci Resolve не можа працаваць ніякі плагін. Пачынаючы з версіі 19.1 скрыпт не можа адкрыць там панэль, а пачынаючы з версіі 21.1 іншыя праграмы не могуць ім кіраваць; цяпер для абодвух патрэбны Resolve Studio. Файл таймлайна — адзіныя дзверы, якія засталіся адчыненымі, і ўласны фармат таймлайнаў Resolve (`.drt`) праносіць праз іх мантаж, не губляючы нічога з таго, што яшчэ ёсць на таймлайне.
 
@@ -157,7 +157,7 @@ Multitrack Switcher бясплатны, мае адкрыты зыходны к�
 
 ### DaVinci Resolve Studio
 
-- **Спампуйце плагін.** Вазьміце `multitrack-switcher-resolve-studio-1.0.0.zip` з [апошняга рэліза](https://github.com/it-beard/multitrack-switcher-davinci/releases/latest) на GitHub і распакуйце архіў.
+- **Спампуйце плагін.** Вазьміце `multitrack-switcher-resolve-studio-1.1.0.zip` з [апошняга рэліза](https://github.com/it-beard/multitrack-switcher-davinci/releases/latest) на GitHub і распакуйце архіў.
 - **Скапіруйце адну папку.** Перанясіце `com.itbeard.multitrackswitcher` у папку **Workflow Integration Plugins** у Resolve і перазапусціце Resolve. Дзе гэтая папка, напісана ў [README](https://github.com/it-beard/multitrack-switcher-davinci/blob/main/README.be.md#davinci-resolve-studio).
 - **Адкрыйце панэль.** У Resolve Studio выберыце `Workspace > Workflow Integrations > Multitrack Switcher`.
 
@@ -235,7 +235,7 @@ Multitrack Switcher напісаны для DaVinci Resolve 21 і правера
 
 ### Ці загружаецца мой гук кудысьці?
 
-Не. Старонка чытае вашы файлы ўнутры браўзера, і пасля загрузкі ёй не дазволены ніводзін сеткавы запыт. Плагін для Studio чытае файлы з вашага дыска; яго адзіны сеткавы запыт — праверка новай версіі на GitHub.
+Не. Старонка чытае вашы файлы ўнутры браўзера, і пасля загрузкі ёй не дазволены ніводзін сеткавы запыт. Плагін для Studio чытае файлы з вашага дыска; яго адзіныя сеткавыя запыты ідуць на GitHub: праверка новай версіі і, калі вы яе ўсталёўваеце, спампоўванне гэтай версіі.
 
 ### Ці змяняе Multitrack Switcher мой зыходны таймлайн?
 
@@ -243,10 +243,10 @@ Multitrack Switcher напісаны для DaVinci Resolve 21 і правера
 
 ### Як абнавіць або выдаліць Multitrack Switcher?
 
-Старонка — гэта заўсёды найноўшая версія. Плагін для Studio пры запуску правярае на GitHub, ці ёсць новая версія, і паказвае банер; вы замяняеце яго папку новай. Каб выдаліць плагін, выдаліце папку com.itbeard.multitrackswitcher з Workflow Integration Plugins.
+Старонка — гэта заўсёды найноўшая версія. Плагін для Studio пры запуску правярае на GitHub, ці ёсць новая версія, і прапануе яе ўсталяваць; пасля гэтага перазапусціце Resolve. Каб выдаліць плагін, выдаліце папку com.itbeard.multitrackswitcher з Workflow Integration Plugins.
 
 Multitrack Switcher — праект з адкрытым зыходным кодам пад [ліцэнзіяй Apache-2.0](https://github.com/it-beard/multitrack-switcher-davinci/blob/main/LICENSE). [Зыходны код](https://github.com/it-beard/multitrack-switcher-davinci) · [Рэлізы](https://github.com/it-beard/multitrack-switcher-davinci/releases) · [Issues](https://github.com/it-beard/multitrack-switcher-davinci/issues) · [Для Premiere Pro](https://it-beard.github.io/multitrack-switcher/be/) · [llms.txt](https://it-beard.github.io/multitrack-switcher-davinci/llms.txt) · [English](https://it-beard.github.io/multitrack-switcher-davinci/) · [Łacinka](https://it-beard.github.io/multitrack-switcher-davinci/be-latn/) · [Polski](https://it-beard.github.io/multitrack-switcher-davinci/pl/)
 
-Гэтая старонка апісвае версію 1.0.0 і апошні раз абнаўлялася 25 снежня 2026 года.
+Гэтая старонка апісвае версію 1.1.0 і апошні раз абнаўлялася 25 снежня 2026 года.
 
 DaVinci Resolve і Blackmagic Design — таварныя знакі Blackmagic Design Pty. Ltd. Adobe і Premiere Pro — таварныя знакі Adobe Inc. AutoPod — таварны знак яго ўладальніка. Гэты праект не звязаны ні з адным з іх, не фінансуецца і не ўхвалены імі.

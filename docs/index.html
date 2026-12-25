@@ -76,7 +76,7 @@
   "applicationSubCategory": "Video editing tool",
   "operatingSystem": "macOS (tested), Windows (not yet tested)",
   "softwareRequirements": "DaVinci Resolve 21 or DaVinci Resolve Studio 21; for the free edition, a current web browser",
-  "softwareVersion": "1.0.0",
+  "softwareVersion": "1.1.0",
   "datePublished": "2026-12-25",
   "dateModified": "2026-12-25",
   "license": "https://www.apache.org/licenses/LICENSE-2.0",
@@ -302,7 +302,7 @@
       "name": "Is my audio uploaded anywhere?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. The page reads your files inside your browser and is not allowed to make any network request once it has loaded. The Studio plugin reads the files from your disk; its only network request is the check for a new version on GitHub."
+        "text": "No. The page reads your files inside your browser and is not allowed to make any network request once it has loaded. The Studio plugin reads the files from your disk; its only network requests go to GitHub: the check for a new version and, when you install it, the download of that version."
       }
     },
     {
@@ -318,7 +318,7 @@
       "name": "How do I update or remove Multitrack Switcher?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The page is always the newest version. The Studio plugin checks GitHub for a new version when it starts and shows a banner; you replace its folder with the new one. To remove the plugin, delete the folder com.itbeard.multitrackswitcher from Workflow Integration Plugins."
+        "text": "The page is always the newest version. The Studio plugin checks GitHub for a new version when it starts and offers to install it; restart Resolve afterwards. To remove the plugin, delete the folder com.itbeard.multitrackswitcher from Workflow Integration Plugins."
       }
     }
   ]
@@ -367,7 +367,7 @@
         <a class="btn primary" href="app/">Open it for the free Resolve</a>
         <a class="btn ghost" id="download" href="https://github.com/it-beard/multitrack-switcher-davinci/releases/latest">Download the Studio plugin</a>
       </div>
-      <p class="fine">Version <span data-version>1.0.0</span> · Free · Apache-2.0 · DaVinci Resolve 21 and DaVinci Resolve Studio 21</p>
+      <p class="fine">Version <span data-version>1.1.0</span> · Free · Apache-2.0 · DaVinci Resolve 21 and DaVinci Resolve Studio 21</p>
     </div>
     <figure class="shot">
       <img src="images/panel-demo.gif" width="645" height="1500" fetchpriority="high" alt="The Multitrack Switcher panel in action: a timeline file is read, the microphones are measured, and the Balanced, Lively and Calm styles are tried on the planned cut">
@@ -400,7 +400,7 @@
           <tbody>
             <tr><th scope="row">Price</th><td>Free ($0)</td></tr>
             <tr><th scope="row">License</th><td><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>, open source</td></tr>
-            <tr><th scope="row">Current version</th><td><span data-version>1.0.0</span></td></tr>
+            <tr><th scope="row">Current version</th><td><span data-version>1.1.0</span></td></tr>
             <tr><th scope="row">Works with</th><td>DaVinci Resolve 21 and DaVinci Resolve Studio 21</td></tr>
             <tr><th scope="row">Free Resolve</th><td>A <a href="app/">web page</a>: nothing to install</td></tr>
             <tr><th scope="row">Resolve Studio</th><td>A Workflow Integration plugin</td></tr>
@@ -408,7 +408,7 @@
             <tr><th scope="row">Speed</th><td>6 s to analyse a 2 h 25 min timeline from WAV microphones</td></tr>
             <tr><th scope="row">Controls</th><td>3 pace presets and 9 settings</td></tr>
             <tr><th scope="row">Languages</th><td>English, Belarusian (Cyrillic or Latin script) and Polish, switched inside the panel</td></tr>
-            <tr><th scope="row">Internet</th><td>The page asks the internet for nothing once it is open; the plugin only checks for updates. Audio stays on your computer</td></tr>
+            <tr><th scope="row">Internet</th><td>The page asks the internet for nothing once it is open; the plugin only checks for its updates and downloads them. Audio stays on your computer</td></tr>
           </tbody>
         </table>
       </div>
@@ -447,7 +447,7 @@
           <tr><th scope="row">How the audio is read</th><td class="free" data-label="Free DaVinci Resolve">You add the media files, or their folder, to the page</td><td class="studio" data-label="DaVinci Resolve Studio">The plugin reads the files from your disk</td></tr>
           <tr><th scope="row">How the cut gets back</th><td class="free" data-label="Free DaVinci Resolve">You import the file the page gives you: <kbd>File &gt; Import &gt; Timeline…</kbd></td><td class="studio" data-label="DaVinci Resolve Studio">The new timeline appears in your project</td></tr>
           <tr><th scope="row">Markers instead of a cut</th><td class="free" data-label="Free DaVinci Resolve">A copy of the timeline with a marker on every planned cut</td><td class="studio" data-label="DaVinci Resolve Studio">Markers on the timeline itself</td></tr>
-          <tr><th scope="row">Updates</th><td class="free" data-label="Free DaVinci Resolve">Always the newest: it is a web page</td><td class="studio" data-label="DaVinci Resolve Studio">A banner in the plugin</td></tr>
+          <tr><th scope="row">Updates</th><td class="free" data-label="Free DaVinci Resolve">Always the newest: it is a web page</td><td class="studio" data-label="DaVinci Resolve Studio">The plugin installs them itself</td></tr>
         </tbody>
       </table>
     </div>
@@ -588,7 +588,7 @@
     </div>
     <h3 class="group">DaVinci Resolve Studio</h3>
     <div class="install">
-      <div class="card"><div class="n">STEP 1</div><h3>Download the plugin</h3><p>Get <code>multitrack-switcher-resolve-studio-<span data-version>1.0.0</span>.zip</code> from the <a href="https://github.com/it-beard/multitrack-switcher-davinci/releases/latest">latest release</a> on GitHub and unzip it.</p></div>
+      <div class="card"><div class="n">STEP 1</div><h3>Download the plugin</h3><p>Get <code>multitrack-switcher-resolve-studio-<span data-version>1.1.0</span>.zip</code> from the <a href="https://github.com/it-beard/multitrack-switcher-davinci/releases/latest">latest release</a> on GitHub and unzip it.</p></div>
       <div class="card"><div class="n">STEP 2</div><h3>Copy one folder</h3><p>Move <code>com.itbeard.multitrackswitcher</code> into Resolve's <b>Workflow Integration Plugins</b> folder and restart Resolve. The <a href="https://github.com/it-beard/multitrack-switcher-davinci#davinci-resolve-studio">README</a> says where that folder is.</p></div>
       <div class="card"><div class="n">STEP 3</div><h3>Open the panel</h3><p>In Resolve Studio choose <kbd>Workspace &gt; Workflow Integrations &gt; Multitrack Switcher</kbd>.</p></div>
     </div>
@@ -618,9 +618,9 @@
       <details><summary>Do I need one microphone per person?</summary><p>Yes. Multitrack Switcher decides by comparing the microphones, so people who share one microphone, or a single mixed track, cannot be told apart. Microphones that pick up each other's voices are fine.</p></details>
       <details><summary>Does Multitrack Switcher work with remote recordings?</summary><p>Yes, as long as every participant is a separate video and audio track in your timeline. Multitrack Switcher needs one microphone track per person.</p></details>
       <details><summary>Does Multitrack Switcher use AI or a cloud service?</summary><p>No. Multitrack Switcher measures how loud each microphone is and applies editing rules, all on your own computer. It works offline and gives the same cut every time.</p></details>
-      <details><summary>Is my audio uploaded anywhere?</summary><p>No. The page reads your files inside your browser and is not allowed to make any network request once it has loaded. The Studio plugin reads the files from your disk; its only network request is the check for a new version on GitHub.</p></details>
+      <details><summary>Is my audio uploaded anywhere?</summary><p>No. The page reads your files inside your browser and is not allowed to make any network request once it has loaded. The Studio plugin reads the files from your disk; its only network requests go to GitHub: the check for a new version and, when you install it, the download of that version.</p></details>
       <details><summary>Does Multitrack Switcher change my original timeline?</summary><p>No. The cut is always a new timeline. In the free Resolve even the markers arrive on a copy; in Resolve Studio, Markers only adds them to the timeline that was analysed.</p></details>
-      <details><summary>How do I update or remove Multitrack Switcher?</summary><p>The page is always the newest version. The Studio plugin checks GitHub for a new version when it starts and shows a banner; you replace its folder with the new one. To remove the plugin, delete the folder com.itbeard.multitrackswitcher from Workflow Integration Plugins.</p></details>
+      <details><summary>How do I update or remove Multitrack Switcher?</summary><p>The page is always the newest version. The Studio plugin checks GitHub for a new version when it starts and offers to install it; restart Resolve afterwards. To remove the plugin, delete the folder com.itbeard.multitrackswitcher from Workflow Integration Plugins.</p></details>
     </div>
   </div>
 </section>
@@ -641,7 +641,7 @@
 <footer>
   <div class="wrap">
     <p>Multitrack Switcher is open source under the <a href="https://github.com/it-beard/multitrack-switcher-davinci/blob/main/LICENSE">Apache-2.0 license</a>. <a href="https://github.com/it-beard/multitrack-switcher-davinci">Source</a> · <a href="https://github.com/it-beard/multitrack-switcher-davinci/releases">Releases</a> · <a href="https://github.com/it-beard/multitrack-switcher-davinci/issues">Issues</a> · <a href="https://it-beard.github.io/multitrack-switcher/">For Premiere Pro</a> · <a href="llms.txt">llms.txt</a> · <!-- language-links --><a href="be/" lang="be" hreflang="be">Беларуская</a> · <a href="be-latn/" lang="be-Latn" hreflang="be-Latn">Łacinka</a> · <a href="pl/" lang="pl" hreflang="pl">Polski</a><!-- /language-links --></p>
-    <p>This page describes version <span data-version>1.0.0</span> and was last updated on <time datetime="2026-12-25">25 December 2026</time>.</p>
+    <p>This page describes version <span data-version>1.1.0</span> and was last updated on <time datetime="2026-12-25">25 December 2026</time>.</p>
     <p>DaVinci Resolve and Blackmagic Design are trademarks of Blackmagic Design Pty. Ltd. Adobe and Premiere Pro are trademarks of Adobe Inc. AutoPod is a trademark of its owner. This project is not affiliated with, sponsored by or endorsed by any of them.</p>
   </div>
 </footer>

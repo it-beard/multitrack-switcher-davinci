@@ -18,7 +18,7 @@ export const en = {
   guide: "Help",
   updates: "Updates",
   updatesTitle: "Check for updates",
-  getUpdate: "Get the update",
+  installUpdate: "Install update",
   whatIsNew: "What is new",
 
   timeline: "Timeline",
@@ -199,6 +199,11 @@ export const en = {
   updateCheckFailed: (why: string) => `Update check failed: ${why}`,
   releaseNotes: (version: string, notes: string) => `What is new in ${version}:\n${notes || "(no notes)"}`,
   gitHubStatus: (status: number) => `GitHub answered with status ${status}.`,
+  downloading: (version: string) => `Downloading version ${version}…`,
+  downloadFailed: (status: number) => `The download failed with status ${status}.`,
+  notAPackage: "The downloaded file is not a plugin package.",
+  updateInstalled: (version: string) => `Version ${version} is installed. Restart DaVinci Resolve to use it.`,
+  installFailed: (why: string) => `Could not install the update (${why}). The download page was opened instead; replace the plugin's folder with the new one.`,
   notAVersion: (value: string) => `Not a version: ${value}`,
 
   /* ----------------------------------- language ----------------------------------- */

@@ -4,7 +4,7 @@
 
 Multitrack Switcher edits multicam podcasts automatically for DaVinci Resolve, the free edition included. It **listens to every microphone** and **cuts the cameras to whoever is talking**. No subscription, no licence key, and every decision is yours to tune.
 
-Version 1.0.0 · Free · Apache-2.0 · DaVinci Resolve 21 and DaVinci Resolve Studio 21
+Version 1.1.0 · Free · Apache-2.0 · DaVinci Resolve 21 and DaVinci Resolve Studio 21
 
 - **6 s** to analyse a 2 h 25 min two-camera timeline from WAV microphones
 - **< 0.1 s** to make its 966 cuts; Resolve imports the result in about a second
@@ -24,7 +24,7 @@ It does the same core job as the paid plugin AutoPod, the multi-camera edit, and
 | --- | --- |
 | Price | Free ($0) |
 | License | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0), open source |
-| Current version | 1.0.0 |
+| Current version | 1.1.0 |
 | Works with | DaVinci Resolve 21 and DaVinci Resolve Studio 21 |
 | Free Resolve | A [web page](https://it-beard.github.io/multitrack-switcher-davinci/app/): nothing to install |
 | Resolve Studio | A Workflow Integration plugin |
@@ -32,7 +32,7 @@ It does the same core job as the paid plugin AutoPod, the multi-camera edit, and
 | Speed | 6 s to analyse a 2 h 25 min timeline from WAV microphones |
 | Controls | 3 pace presets and 9 settings |
 | Languages | English, Belarusian (Cyrillic or Latin script) and Polish, switched inside the panel |
-| Internet | The page asks the internet for nothing once it is open; the plugin only checks for updates. Audio stays on your computer |
+| Internet | The page asks the internet for nothing once it is open; the plugin only checks for its updates and downloads them. Audio stays on your computer |
 
 ## Why use Multitrack Switcher?
 
@@ -57,7 +57,7 @@ Use the web page if you have the free DaVinci Resolve, and the plugin if you hav
 | How the audio is read | You add the media files, or their folder, to the page | The plugin reads the files from your disk |
 | How the cut gets back | You import the file the page gives you: `File > Import > Timeline…` | The new timeline appears in your project |
 | Markers instead of a cut | A copy of the timeline with a marker on every planned cut | Markers on the timeline itself |
-| Updates | Always the newest: it is a web page | A banner in the plugin |
+| Updates | Always the newest: it is a web page | The plugin installs them itself |
 
 Why the free edition works through files: no plugin can run in the free DaVinci Resolve. Since version 19.1 a script cannot open a panel there, and since version 21.1 other programs cannot control it; both need Resolve Studio now. A timeline file is the one door that is open, and Resolve's own timeline format (`.drt`) carries the cut through it without losing anything else on the timeline.
 
@@ -157,7 +157,7 @@ For the free DaVinci Resolve there is nothing to install: open the page. For DaV
 
 ### DaVinci Resolve Studio
 
-- **Download the plugin.** Get `multitrack-switcher-resolve-studio-1.0.0.zip` from the [latest release](https://github.com/it-beard/multitrack-switcher-davinci/releases/latest) on GitHub and unzip it.
+- **Download the plugin.** Get `multitrack-switcher-resolve-studio-1.1.0.zip` from the [latest release](https://github.com/it-beard/multitrack-switcher-davinci/releases/latest) on GitHub and unzip it.
 - **Copy one folder.** Move `com.itbeard.multitrackswitcher` into Resolve's **Workflow Integration Plugins** folder and restart Resolve. The [README](https://github.com/it-beard/multitrack-switcher-davinci#davinci-resolve-studio) says where that folder is.
 - **Open the panel.** In Resolve Studio choose `Workspace > Workflow Integrations > Multitrack Switcher`.
 
@@ -235,7 +235,7 @@ No. Multitrack Switcher measures how loud each microphone is and applies editing
 
 ### Is my audio uploaded anywhere?
 
-No. The page reads your files inside your browser and is not allowed to make any network request once it has loaded. The Studio plugin reads the files from your disk; its only network request is the check for a new version on GitHub.
+No. The page reads your files inside your browser and is not allowed to make any network request once it has loaded. The Studio plugin reads the files from your disk; its only network requests go to GitHub: the check for a new version and, when you install it, the download of that version.
 
 ### Does Multitrack Switcher change my original timeline?
 
@@ -243,10 +243,10 @@ No. The cut is always a new timeline. In the free Resolve even the markers arriv
 
 ### How do I update or remove Multitrack Switcher?
 
-The page is always the newest version. The Studio plugin checks GitHub for a new version when it starts and shows a banner; you replace its folder with the new one. To remove the plugin, delete the folder com.itbeard.multitrackswitcher from Workflow Integration Plugins.
+The page is always the newest version. The Studio plugin checks GitHub for a new version when it starts and offers to install it; restart Resolve afterwards. To remove the plugin, delete the folder com.itbeard.multitrackswitcher from Workflow Integration Plugins.
 
 Multitrack Switcher is open source under the [Apache-2.0 license](https://github.com/it-beard/multitrack-switcher-davinci/blob/main/LICENSE). [Source](https://github.com/it-beard/multitrack-switcher-davinci) · [Releases](https://github.com/it-beard/multitrack-switcher-davinci/releases) · [Issues](https://github.com/it-beard/multitrack-switcher-davinci/issues) · [For Premiere Pro](https://it-beard.github.io/multitrack-switcher/) · [llms.txt](https://it-beard.github.io/multitrack-switcher-davinci/llms.txt) · [Беларуская](https://it-beard.github.io/multitrack-switcher-davinci/be/) · [Łacinka](https://it-beard.github.io/multitrack-switcher-davinci/be-latn/) · [Polski](https://it-beard.github.io/multitrack-switcher-davinci/pl/)
 
-This page describes version 1.0.0 and was last updated on 25 December 2026.
+This page describes version 1.1.0 and was last updated on 25 December 2026.
 
 DaVinci Resolve and Blackmagic Design are trademarks of Blackmagic Design Pty. Ltd. Adobe and Premiere Pro are trademarks of Adobe Inc. AutoPod is a trademark of its owner. This project is not affiliated with, sponsored by or endorsed by any of them.

@@ -18,6 +18,7 @@
     "test/wav.test.ts": "extension/test/wav.test.ts",
     "src/ui/layout.ts": "extension/src/ui/layout.ts",
     "docs/favicon.svg": "docs/favicon.svg",
+    "docs/google3d1a670e8adfb24a.html": "docs/google3d1a670e8adfb24a.html",
     "CODEOWNERS": "CODEOWNERS"
   },
   "adapted": {
