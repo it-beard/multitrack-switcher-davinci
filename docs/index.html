@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- auto-language -->
+<script>
+(function () {
+  var pages = {"en":"","be":"be/","be-Latn":"be-latn/","pl":"pl/"};
+  function match(tag) {
+    var parts = String(tag).toLowerCase().split("-");
+    var plain = "";
+    var exact = "";
+    Object.keys(pages).forEach(function (code) {
+      var own = code.toLowerCase().split("-");
+      if (own[0] !== parts[0]) return;
+      if (own.length === 1) plain = plain || code;
+      else if (parts.indexOf(own[1], 1) !== -1) exact = exact || code;
+    });
+    return exact || plain;
+  }
+  var lang = "";
+  try {
+    lang = localStorage.getItem("mts.site.language") || "";
+  } catch (error) {}
+  if (!Object.prototype.hasOwnProperty.call(pages, lang)) {
+    lang = "";
+    var wanted = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+    for (var i = 0; i !== wanted.length && !lang; i++) lang = match(wanted[i]);
+  }
+  if (lang && pages[lang]) location.replace(pages[lang] + location.search + location.hash);
+})();
+</script>
+<!-- /auto-language -->
+<title>Multitrack Switcher: Free AutoPod Alternative for DaVinci Resolve</title>
+<meta name="description" content="Free, open-source automatic multicam podcast editing for DaVinci Resolve, the free edition included. It listens to every microphone and cuts to whoever is talking.">
+<link rel="canonical" href="https://it-beard.github.io/multitrack-switcher-davinci/">
+<!-- alternates -->
+<link rel="alternate" hreflang="en" href="https://it-beard.github.io/multitrack-switcher-davinci/">
+<link rel="alternate" hreflang="be" href="https://it-beard.github.io/multitrack-switcher-davinci/be/">
+<link rel="alternate" hreflang="be-Latn" href="https://it-beard.github.io/multitrack-switcher-davinci/be-latn/">
+<link rel="alternate" hreflang="pl" href="https://it-beard.github.io/multitrack-switcher-davinci/pl/">
+<link rel="alternate" hreflang="x-default" href="https://it-beard.github.io/multitrack-switcher-davinci/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="be_BY">
+<meta property="og:locale:alternate" content="pl_PL">
+<!-- /alternates -->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="alternate" type="text/plain" href="llms.txt" title="Summary for language models">
+<meta name="theme-color" content="#121419">
+<meta name="color-scheme" content="dark">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Multitrack Switcher for DaVinci Resolve">
+<meta property="og:title" content="Multitrack Switcher: Free AutoPod Alternative for DaVinci Resolve">
+<meta property="og:description" content="Automatic multicam podcast editing for DaVinci Resolve, the free edition included. Free and open source: it listens to every microphone and cuts to whoever is talking.">
+<meta property="og:url" content="https://it-beard.github.io/multitrack-switcher-davinci/">
+<meta property="og:image" content="https://it-beard.github.io/multitrack-switcher-davinci/images/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Multitrack Switcher for DaVinci Resolve: microphone waveforms turned into camera cuts">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Multitrack Switcher: Free AutoPod Alternative for DaVinci Resolve">
+<meta name="twitter:description" content="Automatic multicam podcast editing for DaVinci Resolve, the free edition included. Free and open source.">
+<meta name="twitter:image" content="https://it-beard.github.io/multitrack-switcher-davinci/images/social-preview.png">
+
+<script type="application/ld+json" id="ld-app">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Multitrack Switcher for DaVinci Resolve",
+  "alternateName": "Multitrack Switcher",
+  "description": "Free, open-source tool for DaVinci Resolve that edits multi-camera podcasts and interviews automatically. It measures each speaker's microphone and cuts the cameras to whoever is talking. A web page for the free DaVinci Resolve and a plugin for DaVinci Resolve Studio.",
+  "applicationCategory": "MultimediaApplication",
+  "applicationSubCategory": "Video editing tool",
+  "operatingSystem": "macOS (tested), Windows (not yet tested)",
+  "softwareRequirements": "DaVinci Resolve 21 or DaVinci Resolve Studio 21; for the free edition, a current web browser",
+  "softwareVersion": "1.0.0",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "isAccessibleForFree": true,
+  "url": "https://it-beard.github.io/multitrack-switcher-davinci/",
+  "sameAs": "https://github.com/it-beard/multitrack-switcher-davinci",
+  "installUrl": "https://it-beard.github.io/multitrack-switcher-davinci/app/",
+  "downloadUrl": "https://github.com/it-beard/multitrack-switcher-davinci/releases/latest",
+  "releaseNotes": "https://github.com/it-beard/multitrack-switcher-davinci/releases",
+  "softwareHelp": { "@type": "CreativeWork", "url": "https://github.com/it-beard/multitrack-switcher-davinci#readme" },
+  "image": "https://it-beard.github.io/multitrack-switcher-davinci/images/social-preview.png",
+  "screenshot": "https://it-beard.github.io/multitrack-switcher-davinci/images/resolve-timeline.png",
+  "featureList": [
+    "Automatic camera switching by who is speaking",
+    "Works with the free DaVinci Resolve through timeline files",
+    "Wide shot when people talk over each other",
+    "Cutaways during long monologues",
+    "Preview of the planned cut before anything is changed",
+    "Three pace presets and nine adjustable settings",
+    "Runs on your computer; audio is not uploaded"
+  ],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json" id="ld-howto">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to edit a multicam podcast automatically in DaVinci Resolve",
+  "description": "Cutting a multi-camera podcast or interview by who is speaking, with the free Multitrack Switcher for DaVinci Resolve.",
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "DaVinci Resolve 21 (free) or DaVinci Resolve Studio 21"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "Multitrack Switcher for DaVinci Resolve"
+    }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Hand over the timeline",
+      "text": "In the free Resolve, export the timeline as a .drt file and drop it on the page together with the media files. In Resolve Studio, open the plugin: it reads the timeline that is open.",
+      "url": "https://it-beard.github.io/multitrack-switcher-davinci/#how"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Say who is where",
+      "text": "Tick the microphones and tell the panel which speaker each camera shows, or that it is the wide shot. Its first guess is often right.",
+      "url": "https://it-beard.github.io/multitrack-switcher-davinci/#how"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Press Analyze",
+      "text": "The panel measures each microphone straight in its media file and draws the planned cut as a timeline. Nothing is rendered.",
+      "url": "https://it-beard.github.io/multitrack-switcher-davinci/#how"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Pick a style",
+      "text": "Choose Calm, Balanced or Lively, with or without cutaways. The plan redraws at once, so you can compare before anything is cut.",
+      "url": "https://it-beard.github.io/multitrack-switcher-davinci/#how"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Press Cut it",
+      "text": "You get a new timeline, cut shot by shot: straight in the project in Resolve Studio, as a file to import in the free Resolve. Or ask for markers only, to check the plan on the real timeline first.",
+      "url": "https://it-beard.github.io/multitrack-switcher-davinci/#how"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json" id="ld-faq">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is there a free automatic multicam editor for DaVinci Resolve?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Multitrack Switcher is free and open source, and it cuts multicam podcasts automatically for DaVinci Resolve 21, including the free edition."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Multitrack Switcher work with the free DaVinci Resolve?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The free edition is served by a web page: you export the timeline as a .drt file, the page cuts it, and you import the result. You do not need DaVinci Resolve Studio."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is the free edition a web page and not a plugin?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because the free DaVinci Resolve no longer runs plugins or outside scripts. Panels opened by scripts stopped working there in version 19.1 and control from other programs in version 21.1; both need Resolve Studio now. What the free edition can still do is export and import timelines, so the cut travels in a timeline file. A web page needs no installation and runs entirely in your browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a free alternative to AutoPod for DaVinci Resolve?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, for the multi-camera edit. Multitrack Switcher is a free, open-source tool that cuts multicam podcasts automatically for DaVinci Resolve 21, and unlike AutoPod it works with the current free edition."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Multitrack Switcher really free? What is the catch?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Multitrack Switcher is licensed under Apache-2.0 and has no paid tier, no account and no licence key. The catch is its scope: it does the multicam edit only, in the free Resolve it works through an export and an import, and the Studio plugin has not been tested in a real Resolve Studio yet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between Multitrack Switcher and AutoPod?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multitrack Switcher is free, open source and does one thing, the automatic multi-camera edit, with nine adjustable settings and a preview of the cut. It works with the free DaVinci Resolve 21. AutoPod is a paid plugin at $29 per month that works in Resolve Studio, and in the free Resolve up to version 19.0.3, and its pricing page also lists a Social Clip Creator and a Jump Cut Editor."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does AutoPod cost compared with Multitrack Switcher?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AutoPod costs $29 per month, which is $348 over a year of monthly payments, according to its pricing page on 25 December 2026. Multitrack Switcher costs nothing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I switch cameras automatically in DaVinci Resolve?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Export your synced timeline as a .drt file, drop it on the Multitrack Switcher page with the media files, tick the microphone tracks, press Analyze and then Cut it, and import the file you get. In Resolve Studio the plugin does the same without the files."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does it take to edit a two-hour multicam podcast automatically?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Seconds, when the microphones are WAV files: a 2 hour 25 minute timeline with two cameras and two microphones took 6 seconds to analyse and under a tenth of a second to cut on an M3 Max MacBook Pro. When the sound has to be decoded out of the camera files, the analysis took about 80 seconds."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which versions of DaVinci Resolve does Multitrack Switcher work with?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multitrack Switcher is written for DaVinci Resolve 21 and tested with the free DaVinci Resolve 21.2.2. Older versions write their timeline files differently and have not been tested."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Multitrack Switcher work with Premiere Pro, Final Cut Pro or CapCut?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For Adobe Premiere Pro there is a plugin of its own with the same engine, Multitrack Switcher for Premiere Pro. Final Cut Pro and CapCut are not supported."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Multitrack Switcher work on Windows?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The page is a web page and runs wherever a current browser does; it has been tested in Chrome on macOS. The Studio plugin is written for macOS and Windows, but has not been tested on Windows."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which audio files can Multitrack Switcher read?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "WAV files, and MOV, MP4 and M4A files with uncompressed or AAC audio. For anything else, such as MP3, MXF or camera raw formats, export that microphone as a WAV and pick it with Use WAV…."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many cameras and speakers can Multitrack Switcher handle?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multitrack Switcher has no fixed limit. Every microphone track can be a speaker and every video track can be a camera. Several cameras can show the same speaker, and each camera is either one speaker's shot or a wide shot of everyone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need one microphone per person?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Multitrack Switcher decides by comparing the microphones, so people who share one microphone, or a single mixed track, cannot be told apart. Microphones that pick up each other's voices are fine."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Multitrack Switcher work with remote recordings?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, as long as every participant is a separate video and audio track in your timeline. Multitrack Switcher needs one microphone track per person."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Multitrack Switcher use AI or a cloud service?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Multitrack Switcher measures how loud each microphone is and applies editing rules, all on your own computer. It works offline and gives the same cut every time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my audio uploaded anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The page reads your files inside your browser and is not allowed to make any network request once it has loaded. The Studio plugin reads the files from your disk; its only network request is the check for a new version on GitHub."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Multitrack Switcher change my original timeline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The cut is always a new timeline. In the free Resolve even the markers arrive on a copy; in Resolve Studio, Markers only adds them to the timeline that was analysed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I update or remove Multitrack Switcher?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The page is always the newest version. The Studio plugin checks GitHub for a new version when it starts and shows a banner; you replace its folder with the new one. To remove the plugin, delete the folder com.itbeard.multitrackswitcher from Workflow Integration Plugins."
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="favicon.svg" alt="" width="26" height="26">Multitrack Switcher</a>
+    <nav aria-label="Sections">
+      <a href="#editions">Editions</a>
+      <a href="#how">How it works</a>
+      <a href="#speed">Speed</a>
+      <a href="#compare">vs AutoPod</a>
+      <a href="#install">Install</a>
+      <a href="#faq">FAQ</a>
+      <a class="gh" href="https://github.com/it-beard/multitrack-switcher-davinci">GitHub</a>
+      <!-- languages -->
+      <div class="lang">
+        <button class="lang-btn" type="button" aria-expanded="false" aria-controls="lang-list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span class="sr-only">Language: English,</span> <span class="lang-code">EN</span></button>
+        <ul id="lang-list" class="lang-list" aria-label="Language">
+          <li><a href="./" lang="en" hreflang="en" aria-current="true"><span class="lang-code" aria-hidden="true">EN</span>English</a></li>
+          <li><a href="be/" lang="be" hreflang="be"><span class="lang-code" aria-hidden="true">BE</span>Беларуская</a></li>
+          <li><a href="be-latn/" lang="be-Latn" hreflang="be-Latn"><span class="lang-code" aria-hidden="true">ŁA</span>Łacinka</a></li>
+          <li><a href="pl/" lang="pl" hreflang="pl"><span class="lang-code" aria-hidden="true">PL</span>Polski</a></li>
+        </ul>
+      </div>
+      <!-- /languages -->
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <div class="wrap">
+    <div class="copy">
+      <div class="chips"><span class="chip free">FREE</span><span class="chip">OPEN SOURCE</span><span class="chip">DAVINCI RESOLVE</span></div>
+      <h1>A free, open-source <em>AutoPod alternative</em> for DaVinci Resolve</h1>
+      <p class="lead">Multitrack Switcher edits multicam podcasts automatically for DaVinci Resolve, the free edition included. It <b>listens to every microphone</b> and <b>cuts the cameras to whoever is talking</b>. No subscription, no licence key, and every decision is yours to tune.</p>
+      <div class="cta">
+        <a class="btn primary" href="app/">Open it for the free Resolve</a>
+        <a class="btn ghost" id="download" href="https://github.com/it-beard/multitrack-switcher-davinci/releases/latest">Download the Studio plugin</a>
+      </div>
+      <p class="fine">Version <span data-version>1.0.0</span> · Free · Apache-2.0 · DaVinci Resolve 21 and DaVinci Resolve Studio 21</p>
+    </div>
+    <figure class="shot">
+      <img src="images/panel-demo.gif" width="645" height="1500" fetchpriority="high" alt="The Multitrack Switcher panel in action: a timeline file is read, the microphones are measured, and the Balanced, Lively and Calm styles are tried on the planned cut">
+    </figure>
+  </div>
+</div>
+<div class="lane" aria-hidden="true" id="lane"></div>
+
+<section class="numbers" aria-label="Measured on a 2 h 25 min timeline">
+  <div class="wrap">
+    <div class="number"><strong>6 s</strong><span>to analyse a 2 h 25 min two-camera timeline from WAV microphones</span></div>
+    <div class="number"><strong>&lt; 0.1 s</strong><span>to make its 966 cuts; Resolve imports the result in about a second</span></div>
+    <div class="number"><strong>$0</strong><span>no subscription, no trial, no licence key, and no Resolve Studio needed</span></div>
+  </div>
+</section>
+
+<section id="what">
+  <div class="wrap">
+    <p class="eyebrow">In short</p>
+    <h2>What is Multitrack Switcher for DaVinci Resolve?</h2>
+    <div class="split">
+      <div class="prose">
+        <p>Multitrack Switcher for DaVinci Resolve is a free, open-source tool that automatically edits multi-camera podcasts and interviews. It measures each speaker's microphone, works out who is talking when, and cuts the cameras to match: the speaker's camera while they talk, the wide shot when people talk over each other, and a short cutaway when one person talks for more than 35 seconds.</p>
+        <p>It comes in two editions that share one engine. For the free DaVinci Resolve it is a web page: you export the timeline, drop it on the page, and import the cut timeline back. For DaVinci Resolve Studio it is a plugin that does the same inside Resolve. Both run on your own computer, cost nothing, publish their source code under the Apache-2.0 license, and need no account or licence key.</p>
+        <p>It does the same core job as the paid plugin AutoPod, the multi-camera edit, and it is the DaVinci Resolve counterpart of <a href="https://it-beard.github.io/multitrack-switcher/">Multitrack Switcher for Adobe Premiere Pro</a>. It is made for video podcasts, interviews, round tables and remote recordings in which every speaker has a microphone track of their own.</p>
+      </div>
+      <div class="facts">
+        <table>
+          <caption>Multitrack Switcher for DaVinci Resolve at a glance</caption>
+          <tbody>
+            <tr><th scope="row">Price</th><td>Free ($0)</td></tr>
+            <tr><th scope="row">License</th><td><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>, open source</td></tr>
+            <tr><th scope="row">Current version</th><td><span data-version>1.0.0</span></td></tr>
+            <tr><th scope="row">Works with</th><td>DaVinci Resolve 21 and DaVinci Resolve Studio 21</td></tr>
+            <tr><th scope="row">Free Resolve</th><td>A <a href="app/">web page</a>: nothing to install</td></tr>
+            <tr><th scope="row">Resolve Studio</th><td>A Workflow Integration plugin</td></tr>
+            <tr><th scope="row">Tested</th><td>The page: Chrome on macOS with the free Resolve 21.2.2. The plugin: by automated tests, not yet in a real Resolve Studio</td></tr>
+            <tr><th scope="row">Speed</th><td>6 s to analyse a 2 h 25 min timeline from WAV microphones</td></tr>
+            <tr><th scope="row">Controls</th><td>3 pace presets and 9 settings</td></tr>
+            <tr><th scope="row">Languages</th><td>English, Belarusian (Cyrillic or Latin script) and Polish, switched inside the panel</td></tr>
+            <tr><th scope="row">Internet</th><td>The page asks the internet for nothing once it is open; the plugin only checks for updates. Audio stays on your computer</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="why">
+  <div class="wrap">
+    <p class="eyebrow">Why use it</p>
+    <h2>Why use Multitrack Switcher?</h2>
+    <p class="lead">Multitrack Switcher takes over the slowest part of a multi-camera edit, switching angles by hand, and leaves the decisions to you.</p>
+    <div class="grid">
+      <div class="card"><div class="dot" style="background: var(--green)"></div><h3>Free, in the free Resolve too</h3><p>Multitrack Switcher has no subscription, no trial that runs out and no account, and it does not need Resolve Studio.</p></div>
+      <div class="card"><div class="dot" style="background: var(--blue)"></div><h3>Open source</h3><p>The code is public under Apache-2.0. Read how it decides, change it, or build your own version of it.</p></div>
+      <div class="card"><div class="dot" style="background: var(--orange)"></div><h3>Fast</h3><p>Two and a half hours of podcast are analysed in 6 seconds from WAV microphones. Nothing is rendered: the audio is measured straight in your files.</p></div>
+      <div class="card"><div class="dot" style="background: var(--orange)"></div><h3>Tunable</h3><p>Three pace presets to start with and nine settings behind them: shortest shot, cutaways, crosstalk, speech sensitivity, microphone bleed and more.</p></div>
+      <div class="card"><div class="dot" style="background: var(--green)"></div><h3>See the cut before it is made</h3><p>The panel draws the planned cut as a timeline with numbers. Your timeline stays as it was; the cut arrives as a new one.</p></div>
+      <div class="card"><div class="dot" style="background: var(--blue)"></div><h3>Private and predictable</h3><p>No AI model and no cloud. Your audio never leaves your computer, and the same input always gives the same cut.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="editions">
+  <div class="wrap">
+    <p class="eyebrow">Two editions</p>
+    <h2>Which edition do I need: the free Resolve or Resolve Studio?</h2>
+    <p class="lead">Use the web page if you have the free DaVinci Resolve, and the plugin if you have DaVinci Resolve Studio. Both make the same cut, and the page works with Resolve Studio as well.</p>
+    <div class="scroll stack editions">
+      <table>
+        <thead><tr><th scope="col"></th><th scope="col" class="us">Free DaVinci Resolve</th><th scope="col" class="us">DaVinci Resolve Studio</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">What it is</th><td class="free" data-label="Free DaVinci Resolve">A <a href="app/">web page</a></td><td class="studio" data-label="DaVinci Resolve Studio">A Workflow Integration plugin</td></tr>
+          <tr><th scope="row">Installation</th><td class="free" data-label="Free DaVinci Resolve">None</td><td class="studio" data-label="DaVinci Resolve Studio">Copy one folder</td></tr>
+          <tr><th scope="row">How the timeline gets in</th><td class="free" data-label="Free DaVinci Resolve">You export it as a <code>.drt</code> file: <kbd>File &gt; Export &gt; Timeline…</kbd></td><td class="studio" data-label="DaVinci Resolve Studio">The plugin reads the open timeline</td></tr>
+          <tr><th scope="row">How the audio is read</th><td class="free" data-label="Free DaVinci Resolve">You add the media files, or their folder, to the page</td><td class="studio" data-label="DaVinci Resolve Studio">The plugin reads the files from your disk</td></tr>
+          <tr><th scope="row">How the cut gets back</th><td class="free" data-label="Free DaVinci Resolve">You import the file the page gives you: <kbd>File &gt; Import &gt; Timeline…</kbd></td><td class="studio" data-label="DaVinci Resolve Studio">The new timeline appears in your project</td></tr>
+          <tr><th scope="row">Markers instead of a cut</th><td class="free" data-label="Free DaVinci Resolve">A copy of the timeline with a marker on every planned cut</td><td class="studio" data-label="DaVinci Resolve Studio">Markers on the timeline itself</td></tr>
+          <tr><th scope="row">Updates</th><td class="free" data-label="Free DaVinci Resolve">Always the newest: it is a web page</td><td class="studio" data-label="DaVinci Resolve Studio">A banner in the plugin</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Why the free edition works through files: no plugin can run in the free DaVinci Resolve. Since version 19.1 a script cannot open a panel there, and since version 21.1 other programs cannot control it; both need Resolve Studio now. A timeline file is the one door that is open, and Resolve's own timeline format (<code>.drt</code>) carries the cut through it without losing anything else on the timeline.</p>
+  </div>
+</section>
+
+<section class="alt" id="how">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2>How does Multitrack Switcher edit a multicam podcast?</h2>
+    <p class="lead">You give it a synced timeline, tell it which microphone belongs to which camera, and press two buttons. Multitrack Switcher does the rest in five steps.</p>
+    <div class="split">
+      <ol class="steps">
+        <li><h3>Hand over the timeline</h3><p>In the free Resolve, export the timeline as a .drt file and drop it on the page together with the media files. In Resolve Studio, open the plugin: it reads the timeline that is open.</p></li>
+        <li><h3>Say who is where</h3><p>Tick the microphones and tell the panel which speaker each camera shows, or that it is the wide shot. Its first guess is often right.</p></li>
+        <li><h3>Press Analyze</h3><p>The panel measures each microphone straight in its media file and draws the planned cut as a timeline. Nothing is rendered.</p></li>
+        <li><h3>Pick a style</h3><p>Choose Calm, Balanced or Lively, with or without cutaways. The plan redraws at once, so you can compare before anything is cut.</p></li>
+        <li><h3>Press Cut it</h3><p>You get a new timeline, cut shot by shot: straight in the project in Resolve Studio, as a file to import in the free Resolve. Or ask for markers only, to check the plan on the real timeline first.</p></li>
+      </ol>
+      <figure class="figure">
+        <img src="images/cut-diagram.png" width="1176" height="720" loading="lazy" decoding="async" alt="Diagram: two microphone waveforms and the resulting cut. The speaker's camera while they talk, the wide shot when both talk, a short cutaway to the listener during a long take">
+        <figcaption>Who talks decides the camera: the speaker's own shot, the wide shot for crosstalk, a short cutaway when a take runs long.</figcaption>
+      </figure>
+    </div>
+    <figure class="wide">
+      <img src="images/resolve-timeline.png" width="2136" height="584" loading="lazy" decoding="async" alt="DaVinci Resolve timeline of a 2 h 25 min episode after Multitrack Switcher cut it: two camera tracks cut at every change of speaker, the camera that is off screen disabled">
+      <figcaption>A 2 h 25 min test timeline in the free DaVinci Resolve 21 right after the cut was imported: both camera tracks are cut at every change of shot, and the camera that is off screen is disabled.</figcaption>
+    </figure>
+
+    <h2 class="sub" id="rules">How does Multitrack Switcher decide which camera to show?</h2>
+    <p class="lead">Multitrack Switcher decides by measuring loudness on each microphone and applying fixed editing rules. The numbers below are the defaults of the Balanced preset, and each of them can be changed.</p>
+    <ul class="rules">
+      <li><b>10 ms steps.</b> Loudness is measured every 10 milliseconds, with rumble below 110 Hz filtered out.</li>
+      <li><b>A threshold per microphone.</b> Each microphone gets its own threshold from its own noise floor and speech level, so it does not matter if one is set louder than another.</li>
+      <li><b>6 dB bleed rejection.</b> A voice counts as someone's speech only where it is at least 6 dB louder on their own microphone than on the others.</li>
+      <li><b>1 second pauses and remarks.</b> Pauses shorter than 1 second are bridged into one turn, and remarks shorter than 1 second do not earn a cut.</li>
+      <li><b>2 second shortest shot.</b> No shot is shorter than 2 seconds, and every cut lands 150 ms ahead of the first word.</li>
+      <li><b>1.5 seconds of crosstalk.</b> When people talk over each other for longer than 1.5 seconds, the wide shot is shown.</li>
+      <li><b>35 second takes.</b> A shot longer than 35 seconds gets a 3.5 second cutaway that starts at the end of a phrase.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="speed">
+  <div class="wrap">
+    <p class="eyebrow">Speed</p>
+    <h2>How fast is Multitrack Switcher?</h2>
+    <p class="lead">Multitrack Switcher analysed a 2 hour 25 minute two-camera timeline in 6 seconds when the microphones were WAV files, and in about 80 seconds when the sound had to be decoded out of the camera files. Making the cut took under a tenth of a second.</p>
+    <div class="scroll narrow">
+      <table>
+        <thead><tr><th scope="col">Step</th><th scope="col">Time</th></tr></thead>
+        <tbody>
+          <tr><td>Measuring two WAV microphones (48 kHz, 24 bit, 1.25 GB each)</td><td>3 s each</td></tr>
+          <tr><td>Measuring the AAC sound inside two camera files instead</td><td>30 to 40 s each</td></tr>
+          <tr><td>Planning the 483 changes of camera</td><td>Instant</td></tr>
+          <tr><td><b>From pressing Analyze to a finished plan, WAV microphones</b></td><td><b>6 s</b></td></tr>
+          <tr><td><b>From pressing Analyze to a finished plan, sound inside the camera files</b></td><td><b>63 to 81 s</b></td></tr>
+          <tr><td>Trying another pace or cutaway style</td><td>Instant; no audio is measured again</td></tr>
+          <tr><td><b>Cut it</b>: 966 cuts on two camera tracks, 484 clips switched</td><td><b>Under 0.1 s</b></td></tr>
+          <tr><td>DaVinci Resolve imports the cut timeline (968 clips)</td><td>About 1 s</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">How this was measured: on <time datetime="2026-12-25">25 December 2026</time>, with the page of Multitrack Switcher 1.0.0 in Chrome 159 and the free DaVinci Resolve 21.2.2 on an M3 Max MacBook Pro. The timeline is a test, not a real episode: 2 h 25 min, 24 fps, two cameras and two microphones, made by repeating a three-minute test conversation. The times of the page are from pressing the button to the result; the import was timed inside Resolve. Nothing is rendered: the panel reads the audio samples out of your files, which is why compressed sound, which has to be decoded first, takes longer.</p>
+  </div>
+</section>
+
+<section class="alt" id="compare">
+  <div class="wrap">
+    <p class="eyebrow">Multitrack Switcher vs AutoPod</p>
+    <h2>How does Multitrack Switcher compare with AutoPod?</h2>
+    <p class="lead">Multitrack Switcher is free, open source and works with the current free DaVinci Resolve; AutoPod costs $29 per month and, in the free Resolve, needs version 19.0.3 or older. Both edit multi-camera podcasts automatically. AutoPod also has tools for social clips and jump cuts; Multitrack Switcher does the multi-camera edit only.</p>
+    <div class="scroll stack">
+      <table>
+        <thead><tr><th scope="col"></th><th scope="col" class="us">Multitrack Switcher</th><th scope="col">AutoPod</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Price</th><td class="us" data-label="Multitrack Switcher">Free</td><td class="them" data-label="AutoPod">$29 per month per licence; 30-day trial on the monthly plan; one month free per year with yearly billing</td></tr>
+          <tr><th scope="row">Cost over a year</th><td class="us" data-label="Multitrack Switcher">$0</td><td class="them" data-label="AutoPod">$348 on the monthly plan</td></tr>
+          <tr><th scope="row">Source code</th><td class="us" data-label="Multitrack Switcher">Open, Apache-2.0</td><td class="them" data-label="AutoPod">Closed</td></tr>
+          <tr><th scope="row">Licence</th><td class="us" data-label="Multitrack Switcher">None: no key, no account, any number of computers</td><td class="them" data-label="AutoPod">A licence key, one computer per licence</td></tr>
+          <tr><th scope="row">Free DaVinci Resolve</th><td class="us" data-label="Multitrack Switcher">Yes, version 21, through a web page and timeline files</td><td class="them" data-label="AutoPod">"For the Free version you must be on Resolve 19.0.3 or earlier"</td></tr>
+          <tr><th scope="row">DaVinci Resolve Studio</th><td class="us" data-label="Multitrack Switcher">A plugin, not yet tested in a real Resolve Studio; the web page works too</td><td class="them" data-label="AutoPod">"It works on all versions of Resolve Studio"</td></tr>
+          <tr><th scope="row">Controls for the cut</th><td class="us" data-label="Multitrack Switcher">Pace preset, cutaway source, shortest shot, ignored remarks, cut lead, crosstalk to wide shot, cutaway timing and length, speech sensitivity, microphone bleed rejection</td><td class="them" data-label="AutoPod">Its site lists the editing method, the frequency of wide shots and saved presets</td></tr>
+          <tr><th scope="row">How the cut is applied</th><td class="us" data-label="Multitrack Switcher">A new timeline: camera tracks cut, with the unused angles disabled or deleted; or a multicam clip switching angles; or markers only</td><td class="them" data-label="AutoPod">Not described on its Resolve page</td></tr>
+          <tr><th scope="row">Speed</th><td class="us" data-label="Multitrack Switcher">2 h 25 min timeline: 6 s to analyse from WAV microphones, under 0.1 s to cut (<a href="#speed">measured</a>)</td><td class="them" data-label="AutoPod">No published figures</td></tr>
+          <tr><th scope="row">Camera set-ups</th><td class="us" data-label="Multitrack Switcher">Any number of cameras and microphones; each camera is one speaker's shot or a wide shot</td><td class="them" data-label="AutoPod">Up to 10 cameras and 10 microphones</td></tr>
+          <tr><th scope="row">Other editors</th><td class="us" data-label="Multitrack Switcher">Adobe Premiere Pro, as <a href="https://it-beard.github.io/multitrack-switcher/">a plugin of its own</a></td><td class="them" data-label="AutoPod">Adobe Premiere Pro</td></tr>
+          <tr><th scope="row">Other tools</th><td class="us" data-label="Multitrack Switcher">None: it does the multicam edit and nothing else</td><td class="them" data-label="AutoPod">Its pricing page also lists a Social Clip Creator and a Jump Cut Editor</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Choose Multitrack Switcher if you edit in the free DaVinci Resolve, want the multicam edit without a subscription, want to see and tune how the cut is decided, or want to be able to change the tool itself. AutoPod is the better fit if you need its social-clip and jump-cut tools, or want a plugin for Resolve Studio that has been used in production.</p>
+    <p class="small">Sources: the AutoPod column is taken from AutoPod's <a href="https://www.autopod.fm/pricing">pricing page</a>, <a href="https://www.autopod.fm/">home page</a> and <a href="https://www.autopod.fm/davinci-resolve">DaVinci Resolve page</a> as they were on <time datetime="2026-12-25">25 December 2026</time>; the two sentences in quotation marks are quoted from the DaVinci Resolve page, and $348 is twelve monthly payments of $29. Multitrack Switcher is an independent project and is not affiliated with AutoPod.</p>
+  </div>
+</section>
+
+<section id="settings">
+  <div class="wrap">
+    <p class="eyebrow">Settings</p>
+    <h2>What can you adjust in Multitrack Switcher?</h2>
+    <p class="lead">Multitrack Switcher has three pace presets, Calm, Balanced and Lively, and nine settings behind them. Changing any of them redraws the plan at once.</p>
+    <div class="split">
+      <figure class="figure narrow">
+        <img src="images/panel-settings.png" width="860" height="978" loading="lazy" decoding="async" alt="The fine tuning controls of Multitrack Switcher: shortest shot, ignored remarks, cut lead, wide shot on crosstalk, cutaway timing and length, speech sensitivity and microphone bleed rejection">
+      </figure>
+      <div class="scroll grow stack">
+        <table class="compact">
+          <thead><tr><th scope="col">Setting</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Setting">Cutaways</td><td data-label="Default">Other speaker and wide shot</td><td data-label="What it does">What to show during a long take: the other speaker (the one who is listening), the wide shot, both in turn, or nothing</td></tr>
+            <tr><td data-label="Setting">Shortest shot</td><td data-label="Default">2 s</td><td data-label="What it does">No shot is shorter than this</td></tr>
+            <tr><td data-label="Setting">Ignore remarks shorter than</td><td data-label="Default">1 s</td><td data-label="What it does">A "yeah" or a laugh does not earn a cut</td></tr>
+            <tr><td data-label="Setting">Cut ahead of the first word</td><td data-label="Default">150 ms</td><td data-label="What it does">Cuts land slightly before the speaker starts</td></tr>
+            <tr><td data-label="Setting">Wide shot when people talk over each other for</td><td data-label="Default">1.5 s</td><td data-label="What it does">Crosstalk longer than this goes to the wide shot; 0 switches it off</td></tr>
+            <tr><td data-label="Setting">Cutaway when a shot is longer than</td><td data-label="Default">35 s</td><td data-label="What it does">How long one shot may last</td></tr>
+            <tr><td data-label="Setting">Cutaway length</td><td data-label="Default">3.5 s</td><td data-label="What it does">How long the cutaway stays</td></tr>
+            <tr><td data-label="Setting">Speech sensitivity</td><td data-label="Default">0 dB (automatic)</td><td data-label="What it does">Raise it if quiet speech is missed</td></tr>
+            <tr><td data-label="Setting">Microphone bleed rejection</td><td data-label="Default">6 dB</td><td data-label="What it does">How much louder a voice must be on its own microphone</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="small">The Calm preset sets the shortest shot to 3.5 s and a cutaway after 50 s; Balanced sets 2 s and 35 s; Lively sets 1.2 s and 20 s. When cutting camera tracks, the angles that are off screen are disabled or deleted, as you choose. The panel speaks English, Belarusian (in Cyrillic or in Latin script) and Polish: it opens in English, and the Language · Мова · Język field at its bottom switches it.</p>
+  </div>
+</section>
+
+<section class="alt" id="install">
+  <div class="wrap">
+    <p class="eyebrow">Install</p>
+    <h2>How do I install Multitrack Switcher for DaVinci Resolve?</h2>
+    <p class="lead">For the free DaVinci Resolve there is nothing to install: open the page. For DaVinci Resolve Studio, copy the plugin's folder into Resolve's plugin folder and restart Resolve.</p>
+    <h3 class="group">The free DaVinci Resolve</h3>
+    <div class="install">
+      <div class="card"><div class="n">STEP 1</div><h3>Export the timeline</h3><p>In Resolve choose <kbd>File &gt; Export &gt; Timeline…</kbd> and pick the type <b>DaVinci Resolve Timeline Files (*.drt)</b>.</p></div>
+      <div class="card"><div class="n">STEP 2</div><h3>Open the page</h3><p>Drop the <code>.drt</code> file and the media files on <a href="app/">the page</a>, press <b>Analyze</b> and then <b>Cut it</b>. Nothing is uploaded.</p></div>
+      <div class="card"><div class="n">STEP 3</div><h3>Import the cut</h3><p>In the same project choose <kbd>File &gt; Import &gt; Timeline…</kbd> and pick the file the page gave you.</p></div>
+    </div>
+    <h3 class="group">DaVinci Resolve Studio</h3>
+    <div class="install">
+      <div class="card"><div class="n">STEP 1</div><h3>Download the plugin</h3><p>Get <code>multitrack-switcher-resolve-studio-<span data-version>1.0.0</span>.zip</code> from the <a href="https://github.com/it-beard/multitrack-switcher-davinci/releases/latest">latest release</a> on GitHub and unzip it.</p></div>
+      <div class="card"><div class="n">STEP 2</div><h3>Copy one folder</h3><p>Move <code>com.itbeard.multitrackswitcher</code> into Resolve's <b>Workflow Integration Plugins</b> folder and restart Resolve. The <a href="https://github.com/it-beard/multitrack-switcher-davinci#davinci-resolve-studio">README</a> says where that folder is.</p></div>
+      <div class="card"><div class="n">STEP 3</div><h3>Open the panel</h3><p>In Resolve Studio choose <kbd>Workspace &gt; Workflow Integrations &gt; Multitrack Switcher</kbd>.</p></div>
+    </div>
+    <p class="note">The page is tested in Chrome on macOS with the free DaVinci Resolve 21.2.2. To read the sound inside camera files (AAC in MOV or MP4) it needs a browser that can decode audio for it, such as Chrome or Edge; WAV files work in any current browser. The Studio plugin is covered by automated tests but has not been tried in a real Resolve Studio yet, and neither edition has been tested on Windows. The full guide and troubleshooting are in the <a href="https://github.com/it-beard/multitrack-switcher-davinci#readme">README on GitHub</a>.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <p class="eyebrow">Questions</p>
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details open><summary>Is there a free automatic multicam editor for DaVinci Resolve?</summary><p>Yes. Multitrack Switcher is free and open source, and it cuts multicam podcasts automatically for DaVinci Resolve 21, including the free edition.</p></details>
+      <details><summary>Does Multitrack Switcher work with the free DaVinci Resolve?</summary><p>Yes. The free edition is served by a web page: you export the timeline as a .drt file, the page cuts it, and you import the result. You do not need DaVinci Resolve Studio.</p></details>
+      <details><summary>Why is the free edition a web page and not a plugin?</summary><p>Because the free DaVinci Resolve no longer runs plugins or outside scripts. Panels opened by scripts stopped working there in version 19.1 and control from other programs in version 21.1; both need Resolve Studio now. What the free edition can still do is export and import timelines, so the cut travels in a timeline file. A web page needs no installation and runs entirely in your browser.</p></details>
+      <details><summary>Is there a free alternative to AutoPod for DaVinci Resolve?</summary><p>Yes, for the multi-camera edit. Multitrack Switcher is a free, open-source tool that cuts multicam podcasts automatically for DaVinci Resolve 21, and unlike AutoPod it works with the current free edition.</p></details>
+      <details><summary>Is Multitrack Switcher really free? What is the catch?</summary><p>Yes. Multitrack Switcher is licensed under Apache-2.0 and has no paid tier, no account and no licence key. The catch is its scope: it does the multicam edit only, in the free Resolve it works through an export and an import, and the Studio plugin has not been tested in a real Resolve Studio yet.</p></details>
+      <details><summary>What is the difference between Multitrack Switcher and AutoPod?</summary><p>Multitrack Switcher is free, open source and does one thing, the automatic multi-camera edit, with nine adjustable settings and a preview of the cut. It works with the free DaVinci Resolve 21. AutoPod is a paid plugin at $29 per month that works in Resolve Studio, and in the free Resolve up to version 19.0.3, and its pricing page also lists a Social Clip Creator and a Jump Cut Editor.</p></details>
+      <details><summary>How much does AutoPod cost compared with Multitrack Switcher?</summary><p>AutoPod costs $29 per month, which is $348 over a year of monthly payments, according to its pricing page on 25 December 2026. Multitrack Switcher costs nothing.</p></details>
+      <details><summary>How do I switch cameras automatically in DaVinci Resolve?</summary><p>Export your synced timeline as a .drt file, drop it on the Multitrack Switcher page with the media files, tick the microphone tracks, press Analyze and then Cut it, and import the file you get. In Resolve Studio the plugin does the same without the files.</p></details>
+      <details><summary>How long does it take to edit a two-hour multicam podcast automatically?</summary><p>Seconds, when the microphones are WAV files: a 2 hour 25 minute timeline with two cameras and two microphones took 6 seconds to analyse and under a tenth of a second to cut on an M3 Max MacBook Pro. When the sound has to be decoded out of the camera files, the analysis took about 80 seconds.</p></details>
+      <details><summary>Which versions of DaVinci Resolve does Multitrack Switcher work with?</summary><p>Multitrack Switcher is written for DaVinci Resolve 21 and tested with the free DaVinci Resolve 21.2.2. Older versions write their timeline files differently and have not been tested.</p></details>
+      <details><summary>Does Multitrack Switcher work with Premiere Pro, Final Cut Pro or CapCut?</summary><p>For Adobe Premiere Pro there is a plugin of its own with the same engine, Multitrack Switcher for Premiere Pro. Final Cut Pro and CapCut are not supported.</p></details>
+      <details><summary>Does Multitrack Switcher work on Windows?</summary><p>The page is a web page and runs wherever a current browser does; it has been tested in Chrome on macOS. The Studio plugin is written for macOS and Windows, but has not been tested on Windows.</p></details>
+      <details><summary>Which audio files can Multitrack Switcher read?</summary><p>WAV files, and MOV, MP4 and M4A files with uncompressed or AAC audio. For anything else, such as MP3, MXF or camera raw formats, export that microphone as a WAV and pick it with Use WAV….</p></details>
+      <details><summary>How many cameras and speakers can Multitrack Switcher handle?</summary><p>Multitrack Switcher has no fixed limit. Every microphone track can be a speaker and every video track can be a camera. Several cameras can show the same speaker, and each camera is either one speaker's shot or a wide shot of everyone.</p></details>
+      <details><summary>Do I need one microphone per person?</summary><p>Yes. Multitrack Switcher decides by comparing the microphones, so people who share one microphone, or a single mixed track, cannot be told apart. Microphones that pick up each other's voices are fine.</p></details>
+      <details><summary>Does Multitrack Switcher work with remote recordings?</summary><p>Yes, as long as every participant is a separate video and audio track in your timeline. Multitrack Switcher needs one microphone track per person.</p></details>
+      <details><summary>Does Multitrack Switcher use AI or a cloud service?</summary><p>No. Multitrack Switcher measures how loud each microphone is and applies editing rules, all on your own computer. It works offline and gives the same cut every time.</p></details>
+      <details><summary>Is my audio uploaded anywhere?</summary><p>No. The page reads your files inside your browser and is not allowed to make any network request once it has loaded. The Studio plugin reads the files from your disk; its only network request is the check for a new version on GitHub.</p></details>
+      <details><summary>Does Multitrack Switcher change my original timeline?</summary><p>No. The cut is always a new timeline. In the free Resolve even the markers arrive on a copy; in Resolve Studio, Markers only adds them to the timeline that was analysed.</p></details>
+      <details><summary>How do I update or remove Multitrack Switcher?</summary><p>The page is always the newest version. The Studio plugin checks GitHub for a new version when it starts and shows a banner; you replace its folder with the new one. To remove the plugin, delete the folder com.itbeard.multitrackswitcher from Workflow Integration Plugins.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <h2>Stop switching angles by hand</h2>
+    <p class="lead">Export your next episode's timeline, drop it on the page, and see the cut before you commit to it.</p>
+    <div class="cta">
+      <a class="btn primary" href="app/">Open it for the free Resolve</a>
+      <a class="btn ghost" href="https://github.com/it-beard/multitrack-switcher-davinci">Star it on GitHub</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Multitrack Switcher is open source under the <a href="https://github.com/it-beard/multitrack-switcher-davinci/blob/main/LICENSE">Apache-2.0 license</a>. <a href="https://github.com/it-beard/multitrack-switcher-davinci">Source</a> · <a href="https://github.com/it-beard/multitrack-switcher-davinci/releases">Releases</a> · <a href="https://github.com/it-beard/multitrack-switcher-davinci/issues">Issues</a> · <a href="https://it-beard.github.io/multitrack-switcher/">For Premiere Pro</a> · <a href="llms.txt">llms.txt</a> · <!-- language-links --><a href="be/" lang="be" hreflang="be">Беларуская</a> · <a href="be-latn/" lang="be-Latn" hreflang="be-Latn">Łacinka</a> · <a href="pl/" lang="pl" hreflang="pl">Polski</a><!-- /language-links --></p>
+    <p>This page describes version <span data-version>1.0.0</span> and was last updated on <time datetime="2026-12-25">25 December 2026</time>.</p>
+    <p>DaVinci Resolve and Blackmagic Design are trademarks of Blackmagic Design Pty. Ltd. Adobe and Premiere Pro are trademarks of Adobe Inc. AutoPod is a trademark of its owner. This project is not affiliated with, sponsored by or endorsed by any of them.</p>
+  </div>
+</footer>
+
+<script src="site.js" defer></script>
+</body>
+</html>

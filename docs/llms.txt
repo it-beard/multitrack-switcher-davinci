@@ -1,0 +1,47 @@
+# Multitrack Switcher for DaVinci Resolve
+
+> Multitrack Switcher for DaVinci Resolve is a free, open-source tool that automatically edits multi-camera podcasts and interviews in DaVinci Resolve 21. It measures each speaker's microphone and cuts the cameras to whoever is talking. It works with the free DaVinci Resolve (as a web page that takes an exported timeline file and gives it back cut) and with DaVinci Resolve Studio (as a plugin). For the multi-camera edit it is an alternative to the paid plugin AutoPod.
+
+Key facts, for version 1.0.0 (this file was last updated on 25 December 2026):
+
+- Price: free. License: Apache-2.0. No account and no licence key.
+- Two editions with one engine. Free DaVinci Resolve: a web page at https://it-beard.github.io/multitrack-switcher-davinci/app/ with nothing to install. The user exports the timeline with File > Export > Timeline… as a .drt file, drops it on the page with the media files, and imports the cut file with File > Import > Timeline…. DaVinci Resolve Studio: a Workflow Integration plugin, opened from Workspace > Workflow Integrations, that reads the open timeline and adds the cut timeline to the project.
+- Why the free edition works through files: no plugin can run in the free DaVinci Resolve. Since version 19.1 a script cannot open a panel there, and since version 21.1 other programs cannot control it; both need Resolve Studio now. Exporting and importing a timeline still works in the free edition.
+- Requirements: DaVinci Resolve 21 or DaVinci Resolve Studio 21. The page needs a current browser; to read AAC sound inside MOV or MP4 files it needs one that can decode audio for it, such as Chrome or Edge.
+- Tested: the page in Chrome on macOS with the free DaVinci Resolve 21.2.2. The Studio plugin is covered by automated tests against a stand-in for Resolve and has not yet been tried in a real DaVinci Resolve Studio. Neither edition has been tested on Windows.
+- Measured speed: a 2 h 25 min test timeline with two cameras and two microphones took 6 seconds to analyse from WAV microphones (about 80 seconds when the AAC sound inside the camera files had to be decoded) and under 0.1 second to cut (966 cuts); Resolve imported the result in about 1 second. Measured on an M3 Max MacBook Pro with Chrome 159 and the free DaVinci Resolve 21.2.2 on 25 December 2026.
+- The result is always a new timeline; the original timeline is not changed. Camera tracks are cut and the angles that are off screen are disabled or deleted, or a multicam clip changes angle at every cut, or markers are placed instead of cuts.
+- Controls: three pace presets (Calm, Balanced, Lively) and nine settings, with a preview of the planned cut.
+- Languages of the panel: English, Belarusian (in Cyrillic or in Latin script, łacinka) and Polish. It opens in English; the language is chosen in the panel and remembered.
+- It runs on the user's computer: no AI model, no cloud, and the audio is not uploaded. The page makes no network request once it has loaded; the plugin only checks GitHub for a new version.
+- Audio it can read: WAV, and MOV, MP4 and M4A files with uncompressed or AAC audio.
+- Not included: social clips, jump cuts, Final Cut Pro, CapCut, and DaVinci Resolve versions older than 21 (not tested).
+- Each speaker needs a microphone track of their own.
+- AutoPod, for comparison (from its own site on 25 December 2026): $29 per month per licence; it works on all versions of Resolve Studio, and in the free Resolve only up to version 19.0.3.
+- For Adobe Premiere Pro there is a separate plugin with the same engine: https://github.com/it-beard/multitrack-switcher
+
+## Documentation
+
+- [The website as Markdown](https://it-beard.github.io/multitrack-switcher-davinci/llms-full.txt): what it is, the two editions, how it works, how it decides, measured speed, comparison with AutoPod, settings, installation and the FAQ
+- [README](https://raw.githubusercontent.com/it-beard/multitrack-switcher-davinci/main/README.md): the user guide: installation, quick start for both editions, every setting, troubleshooting
+- [Website](https://it-beard.github.io/multitrack-switcher-davinci/): the same content as a web page
+
+## Use it, download it, read the source
+
+- [The page for the free DaVinci Resolve](https://it-beard.github.io/multitrack-switcher-davinci/app/): the tool itself, in the browser
+- [Latest release](https://github.com/it-beard/multitrack-switcher-davinci/releases/latest): the plugin for DaVinci Resolve Studio, as a zip with one folder to copy
+- [Source code](https://github.com/it-beard/multitrack-switcher-davinci): TypeScript, Apache-2.0
+
+## In other languages
+
+The same content as the English page and README, translated. The version in Belarusian Latin script (łacinka) is made from the Cyrillic one by rule.
+
+- Belarusian: [website as Markdown](https://it-beard.github.io/multitrack-switcher-davinci/be/llms-full.txt), [README](https://raw.githubusercontent.com/it-beard/multitrack-switcher-davinci/main/README.be.md), [web page](https://it-beard.github.io/multitrack-switcher-davinci/be/)
+- Belarusian in Latin script: [website as Markdown](https://it-beard.github.io/multitrack-switcher-davinci/be-latn/llms-full.txt), [README](https://raw.githubusercontent.com/it-beard/multitrack-switcher-davinci/main/README.be-latn.md), [web page](https://it-beard.github.io/multitrack-switcher-davinci/be-latn/)
+- Polish: [website as Markdown](https://it-beard.github.io/multitrack-switcher-davinci/pl/llms-full.txt), [README](https://raw.githubusercontent.com/it-beard/multitrack-switcher-davinci/main/README.pl.md), [web page](https://it-beard.github.io/multitrack-switcher-davinci/pl/)
+
+## Optional
+
+- [Developer notes](https://raw.githubusercontent.com/it-beard/multitrack-switcher-davinci/main/docs/development.md): building, testing and releasing both editions
+- [Resolve's timeline files](https://raw.githubusercontent.com/it-beard/multitrack-switcher-davinci/main/docs/resolve-timeline-files.md): what is known about the .drt format, and how it was found out
+- [What the free DaVinci Resolve lets a script do](https://raw.githubusercontent.com/it-beard/multitrack-switcher-davinci/main/docs/resolve-scripting-limits.md): the tests behind the two-edition design

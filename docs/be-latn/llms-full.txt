@@ -1,0 +1,252 @@
+> Poŭny tekst staronki https://it-beard.github.io/multitrack-switcher-davinci/be-latn/ u farmacie Markdown, zhienieravany z samoj staronki.
+
+# Biaspłatnaja alternatyva AutoPod z adkrytym kodam dla DaVinci Resolve
+
+Multitrack Switcher aŭtamatyčna manciruje šmatkamiernyja padkasty dla DaVinci Resolve, u tym liku dla biaspłatnaj viersii. Jon **słuchaje kožny mikrafon** i **pieraklučaje kamieru na taho, chto havoryć**. Biez padpiski, bieź licenzijnaha kluča, a kožnaje rašeńnie možna padładzić pad siabie.
+
+Viersija 1.0.0 · Biaspłatna · Apache-2.0 · DaVinci Resolve 21 i DaVinci Resolve Studio 21
+
+- **6 s** na analiz dvuchkamiernaha tajmłajna praciahłaściu 2 h 25 chv ź mikrafonami ŭ WAV
+- **< 0,1 s** na 966 razrezaŭ hetaha tajmłajna; Resolve impartuje vynik prykładna za siekundu
+- **$0** biez padpiski, probnaha pieryjadu i licenzijnaha kluča, i Resolve Studio nie patrebny
+
+## Što takoje Multitrack Switcher dla DaVinci Resolve?
+
+Multitrack Switcher dla DaVinci Resolve — heta biaspłatny instrumient z adkrytym zychodnym kodam, jaki aŭtamatyčna manciruje šmatkamiernyja padkasty i intervju. Jon vymiaraje huk ź mikrafona kožnaha ŭdzielnika, vyznačaje, chto i kali havoryć, i adpaviedna pieraklučaje kamiery: kamiera ŭdzielnika, pakul jon havoryć, ahulny płan, kali ludzi havorać adnačasova, i karotkaja pierabiŭka, kali adzin čałaviek havoryć daŭžej za 35 siekund.
+
+Jon isnuje ŭ dvuch varyjantach z adnym ruchavikom. Dla biaspłatnaha DaVinci Resolve heta veb-staronka: vy ekspartujecie tajmłajn, pieraciahvajecie jaho na staronku i impartujecie zmantavany tajmłajn nazad. Dla DaVinci Resolve Studio heta płahin, jaki robić toje samaje ŭnutry Resolve. Abodva pracujuć na vašym kampjutary, ničoha nie kaštujuć, ich zychodny kod apublikavany pad licenzijaj Apache-2.0, i im nie patrebny ni ŭlikovy zapis, ni licenzijny kluč.
+
+Jon robić tuju samuju asnoŭnuju pracu, što i płatny płahin AutoPod, — šmatkamierny mantaž, — i źjaŭlajecca adpaviednikam [Multitrack Switcher dla Adobe Premiere Pro](https://it-beard.github.io/multitrack-switcher/be-latn/) dla DaVinci Resolve. Jon zrobleny dla videapadkastaŭ, intervju, kruhłych stałoŭ i dystancyjnych zapisaŭ, dzie ŭ kožnaha ŭdzielnika jość svaja mikrafonnaja darožka.
+
+**Multitrack Switcher dla DaVinci Resolve koratka**
+
+|  |  |
+| --- | --- |
+| Cana | Biaspłatna ($0) |
+| Licenzija | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0), adkryty zychodny kod |
+| Biahučaja viersija | 1.0.0 |
+| Pracuje z | DaVinci Resolve 21 i DaVinci Resolve Studio 21 |
+| Biaspłatny Resolve | [Veb-staronka](https://it-beard.github.io/multitrack-switcher-davinci/app/?lang=be-Latn): ničoha nie treba ŭstaloŭvać |
+| Resolve Studio | Płahin Workflow Integration |
+| Pravierana | Staronka: Chrome na macOS ź biaspłatnym Resolve 21.2.2. Płahin: aŭtamatyčnymi testami, u sapraŭdnym Resolve Studio jašče nie |
+| Chutkaść | 6 s na analiz tajmłajna praciahłaściu 2 h 25 chv ź mikrafonami ŭ WAV |
+| Nałady | 3 presiety tempu i 9 naład |
+| Movy paneli | Anhlijskaja, biełaruskaja (kirylicaj abo łacinkaj) i polskaja, pieraklučajucca ŭ samoj paneli |
+| Internet | Adkrytaja staronka bolš ničoha nie prosić u internecie; płahin tolki praviaraje abnaŭleńni. Huk zastajecca na vašym kampjutary |
+
+## Navošta patrebny Multitrack Switcher?
+
+Multitrack Switcher biare na siabie samuju marudnuju častku šmatkamiernaha mantažu — pieraklučeńnie kamier uručnuju — i pakidaje rašeńni za vami.
+
+- **Biaspłatna, i ŭ biaspłatnym Resolve taksama.** U Multitrack Switcher niama ni padpiski, ni probnaha pieryjadu, jaki zakančvajecca, ni ŭlikovaha zapisu, i Resolve Studio jamu nie patrebny.
+- **Adkryty zychodny kod.** Kod apublikavany pad licenzijaj Apache-2.0. Čytajcie, jak instrumient prymaje rašeńni, źmianiajcie jaho abo źbirajcie ŭłasnuju viersiju.
+- **Chutka.** Dźvie z pałovaj hadziny padkasta ź mikrafonami ŭ WAV analizujucca za 6 siekund. Ničoha nie renderycca: huk vymiarajecca prosta ŭ vašych fajłach.
+- **Hnutkija nałady.** Try presiety tempu dla pačatku i dzieviać naład za imi: najkaraciejšy płan, pierabiŭki, adnačasovaja havorka, adčuvalnaść da maŭleńnia, čužy hołas u mikrafonie i inšaje.
+- **Mantaž vidać zahadzia.** Panel maluje płan mantažu jak tajmłajn ź ličbami. Vaš tajmłajn zastajecca takim, jak byŭ; mantaž źjaŭlajecca jak novy.
+- **Pryvatna i pradkazalna.** Nijakich madelaŭ ŠI i nijakaha vobłaka. Vaš huk nie pakidaje kampjutar, a z adnaho i taho ž huku zaŭsiody atrymlivajecca adnolkavy mantaž.
+
+## Jaki varyjant mnie patrebny: dla biaspłatnaha Resolve ci dla Resolve Studio?
+
+Kali ŭ vas biaspłatny DaVinci Resolve, karystajciesia veb-staronkaj, a kali DaVinci Resolve Studio — płahinam. Abodva robiać adnolkavy mantaž, a staronka pracuje i z Resolve Studio.
+
+|  | Biaspłatny DaVinci Resolve | DaVinci Resolve Studio |
+| --- | --- | --- |
+| Što heta | [Veb-staronka](https://it-beard.github.io/multitrack-switcher-davinci/app/?lang=be-Latn) | Płahin Workflow Integration |
+| Ustalavańnie | Nie patrebna | Skapiravać adnu papku |
+| Jak traplaje tajmłajn | Vy ekspartujecie jaho jak fajł `.drt`: `File > Export > Timeline…` | Płahin čytaje adkryty tajmłajn |
+| Jak čytajecca huk | Vy dadajacie na staronku miedyjafajły abo ich papku | Płahin čytaje fajły z vašaha dyska |
+| Jak viartajecca mantaž | Vy impartujecie fajł, jaki daje staronka: `File > Import > Timeline…` | Novy tajmłajn źjaŭlajecca ŭ vašym prajekcie |
+| Markiery zamiest mantažu | Kopija tajmłajna z markieram na kožnaj zapłanavanaj sklejcy | Markiery na samim tajmłajnie |
+| Abnaŭleńni | Zaŭsiody najnoŭšaja viersija: heta veb-staronka | Banier u płahinie |
+
+Čamu varyjant dla biaspłatnaha Resolve pracuje praz fajły: u biaspłatnym DaVinci Resolve nie moža pracavać nijaki płahin. Pačynajučy ź viersii 19.1 skrypt nie moža adkryć tam panel, a pačynajučy ź viersii 21.1 inšyja prahramy nie mohuć im kiravać; ciapier dla abodvuch patrebny Resolve Studio. Fajł tajmłajna — adzinyja dźviery, jakija zastalisia adčynienymi, i ŭłasny farmat tajmłajnaŭ Resolve (`.drt`) pranosić praź ich mantaž, nie hublajučy ničoha z taho, što jašče jość na tajmłajnie.
+
+## Jak Multitrack Switcher manciruje šmatkamierny padkast?
+
+Vy dajacie jamu sinchranizavany tajmłajn, pakazvajecie, jaki mikrafon adpaviadaje jakoj kamiery, i naciskajecie dźvie knopki. Astatniaje Multitrack Switcher robić sam, za piać krokaŭ.
+
+1. **Pieradajcie tajmłajn.** U biaspłatnym Resolve ekspartujcie tajmłajn jak fajł .drt i pieraciahnicie jaho na staronku razam ź miedyjafajłami. U Resolve Studio adkryjcie płahin: jon čytaje adkryty tajmłajn.
+2. **Pakažycie, chto dzie.** Adznačcie mikrafony i pakažycie paneli, kaho zdymaje kožnaja kamiera abo što heta ahulny płan. Jaje pieršaja zdahadka časta pravilnaja.
+3. **Naciśnicie Analizavać.** Panel vymiaraje kožny mikrafon prosta ŭ jaho miedyjafajle i maluje płan mantažu jak tajmłajn. Ničoha nie renderycca.
+4. **Vybierycie styl.** «Spakojny», «Uraŭnavažany» abo «Žvavy», ź pierabiŭkami abo biez. Płan pieramaloŭvajecca adrazu, tamu varyjanty možna paraŭnać, pakul ničoha nie parezana.
+5. **Naciśnicie Zmantavać.** Vy atrymlivajecie novy tajmłajn, zmantavany płan za płanam: u Resolve Studio — adrazu ŭ prajekcie, u biaspłatnym Resolve — jak fajł dla impartu. Abo pastaŭcie tolki markiery, kab spačatku pravieryć płan na sapraŭdnym tajmłajnie.
+
+*Kamieru vyznačaje toj, chto havoryć: płan samoha ŭdzielnika, ahulny płan, kali havorać adnačasova, i karotkaja pierabiŭka, kali płan zaciahvajecca.*
+
+*Testavy tajmłajn na 2 h 25 chv u biaspłatnym DaVinci Resolve 21 adrazu paśla impartu mantažu: abiedźvie darožki kamier razrezany na kožnaj źmienie płana, a kamiera, jakoj niama ŭ kadry, adklučana.*
+
+## Jak Multitrack Switcher vyrašaje, jakuju kamieru pakazać?
+
+Multitrack Switcher vymiaraje hučnaść na kožnym mikrafonie i ŭžyvaje stałyja mantažnyja praviły. Ličby nižej — značeńni pa zmaŭčańni presieta «Uraŭnavažany», i kožnuju ź ich možna źmianić.
+
+- **Krok 10 ms.** Hučnaść vymiarajecca kožnyja 10 milisiekund, a huł nižej za 110 Hc adfiltroŭvajecca.
+- **Svoj paroh dla kožnaha mikrafona.** Paroh raźličvajecca z ułasnaha ŭzroŭniu šumu i maŭleńnia kožnaha mikrafona, tamu niavažna, što adzin zapisany hučniej za druhi.
+- **6 dB suprać čužoha hołasu.** Hołas ličycca maŭleńniem čałavieka tolki tam, dzie na jaho ŭłasnym mikrafonie jon prynamsi na 6 dB hučniejšy, čym na astatnich.
+- **Paŭzy i repliki da 1 siekundy.** Paŭzy, karaciejšyja za 1 siekundu, nie razryvajuć vykazvańnie, a repliki, karaciejšyja za 1 siekundu, nie vyklikajuć pieraklučeńnia.
+- **Najkaraciejšy płan — 2 siekundy.** Nivodzin płan nie byvaje karaciejšy za 2 siekundy, a kožnaja sklejka stavicca za 150 ms da pieršaha słova.
+- **1,5 siekundy adnačasovaj havorki.** Kali ludzi havorać adnačasova daŭžej za 1,5 siekundy, pakazvajecca ahulny płan.
+- **Płany da 35 siekund.** Płan, daŭžejšy za 35 siekund, atrymlivaje pierabiŭku na 3,5 siekundy, jakaja pačynajecca ŭ kancy frazy.
+
+## Nakolki chutki Multitrack Switcher?
+
+Multitrack Switcher praanalizavaŭ dvuchkamierny tajmłajn praciahłaściu 2 hadziny 25 chvilin za 6 siekund, kali mikrafony byli WAV-fajłami, i prykładna za 80 siekund, kali huk treba było dekadavać z fajłaŭ kamier. Sam mantaž zaniaŭ mienš za dziasiatuju dolu siekundy.
+
+| Krok | Čas |
+| --- | --- |
+| Vymiareńnie dvuch mikrafonaŭ u WAV (48 kHc, 24 bity, pa 1,25 HB) | pa 3 s na kožny |
+| Vymiareńnie huku AAC unutry dvuch fajłaŭ kamier zamiest hetaha | ad 30 da 40 s na kožny |
+| Płanavańnie 483 źmien kamiery | Imhnienna |
+| **Ad naciskańnia Analizavać da hatovaha płana, mikrafony ŭ WAV** | **6 s** |
+| **Ad naciskańnia Analizavać da hatovaha płana, huk unutry fajłaŭ kamier** | **ad 63 da 81 s** |
+| Inšy temp abo styl pierabivak | Imhnienna; huk nanova nie vymiarajecca |
+| **Zmantavać**: 966 razrezaŭ na dźviuch darožkach kamier, 484 klipy pieraklučany | **Mienš za 0,1 s** |
+| DaVinci Resolve impartuje zmantavany tajmłajn (968 klipaŭ) | Kala 1 s |
+
+Jak heta vymiarałasia: 25 śniežnia 2026 hoda, staronka Multitrack Switcher 1.0.0 u Chrome 159 i biaspłatny DaVinci Resolve 21.2.2 na MacBook Pro z M3 Max. Tajmłajn testavy, nie sapraŭdny vypusk: 2 h 25 chv, 24 kadry/s, dźvie kamiery i dva mikrafony, składzieny z paŭtoraŭ trochchvilinnaj testavaj razmovy. Čas staronki ličyŭsia ad naciskańnia knopki da vyniku; impart zamiaraŭsia ŭnutry Resolve. Ničoha nie renderycca: panel čytaje aŭdyjasempły z vašych fajłaŭ, tamu ścisnuty huk, jaki spačatku treba dekadavać, patrabuje bolš času.
+
+## Čym Multitrack Switcher adroźnivajecca ad AutoPod?
+
+Multitrack Switcher biaspłatny, maje adkryty zychodny kod i pracuje ź ciapierašnim biaspłatnym DaVinci Resolve; AutoPod kaštuje $29 u miesiac, a ŭ biaspłatnym Resolve patrabuje viersiju 19.0.3 abo starejšuju. Abodva aŭtamatyčna mancirujuć šmatkamiernyja padkasty. AutoPod taksama robić klipy dla sacsietak i vyrazaje paŭzy (jump cuts); Multitrack Switcher robić tolki šmatkamierny mantaž.
+
+|  | Multitrack Switcher | AutoPod |
+| --- | --- | --- |
+| Cana | Biaspłatna | $29 u miesiac za licenziju; 30 dzion probnaha pieryjadu na miesiačnym płanie; pry apłacie za hod adzin miesiac biaspłatna |
+| Košt za hod | $0 | $348 na miesiačnym płanie |
+| Zychodny kod | Adkryty, Apache-2.0 | Zakryty |
+| Licenzija | Nie patrebna: biez kluča, biez ulikovaha zapisu, na luboj kolkaści kampjutaraŭ | Licenzijny kluč, adzin kampjutar na licenziju |
+| Biaspłatny DaVinci Resolve | Tak, viersija 21, praz veb-staronku i fajły tajmłajnaŭ | "For the Free version you must be on Resolve 19.0.3 or earlier" |
+| DaVinci Resolve Studio | Płahin, u sapraŭdnym Resolve Studio jašče nie praviaraŭsia; veb-staronka taksama pracuje | "It works on all versions of Resolve Studio" |
+| Nałady mantažu | Presiet tempu, krynica pierabivak, najkaraciejšy płan, ihnaravańnie karotkich replik, apiaredžańnie sklejki, ahulny płan pry adnačasovaj havorcy, momant i daŭžynia pierabiŭki, adčuvalnaść da maŭleńnia, adsiačeńnie čužoha hołasu ŭ mikrafonie | Na jaho sajcie nazvany mietad mantažu, častata ahulnych płanaŭ i zachavanyja presiety |
+| Jak robicca mantaž | Novy tajmłajn: darožki kamier razrezany, a kamiery pa-za kadram adklučany abo vydaleny; abo šmatkamierny klip, jaki pieraklučaje rakursy; abo tolki markiery | Na jaho staroncy pra Resolve nie apisana |
+| Chutkaść | Tajmłajn na 2 h 25 chv: 6 s na analiz ź mikrafonami ŭ WAV, mienš za 0,1 s na mantaž (vymierana) | Apublikavanych ličbaŭ niama |
+| Kamiery | Lubaja kolkaść kamier i mikrafonaŭ; kožnaja kamiera — heta płan adnaho ŭdzielnika abo ahulny płan | Da 10 kamier i 10 mikrafonaŭ |
+| Inšyja redaktary | Adobe Premiere Pro, [asobnym płahinam](https://it-beard.github.io/multitrack-switcher/be-latn/) | Adobe Premiere Pro |
+| Inšyja instrumienty | Niama: tolki šmatkamierny mantaž i bolš ničoha | Na jaho staroncy cen nazvany taksama Social Clip Creator i Jump Cut Editor |
+
+Vybirajcie Multitrack Switcher, kali mancirujecie ŭ biaspłatnym DaVinci Resolve, kali vam patrebny šmatkamierny mantaž biez padpiski, kali chočacie bačyć i naładžvać, jak prymajucca rašeńni, abo mieć mahčymaść źmianić sam instrumient. AutoPod padydzie lepš, kali vam patrebny jaho instrumienty dla klipaŭ u sacsietki i vyrazańnia paŭz abo płahin dla Resolve Studio, užo vyprabavany ŭ realnaj pracy.
+
+Krynicy: słupok AutoPod uziaty sa [staronki cen](https://www.autopod.fm/pricing), [hałoŭnaj staronki](https://www.autopod.fm/) i [staronki pra DaVinci Resolve](https://www.autopod.fm/davinci-resolve) AutoPod u tym vyhladzie, jaki jany mieli 25 śniežnia 2026 hoda; dva skazy ŭ dvukośsi — cytaty sa staronki pra DaVinci Resolve, a $348 — heta dvanaccać miesiačnych płaciažoŭ pa $29. Multitrack Switcher — niezaležny prajekt, nie źviazany z AutoPod.
+
+## Što možna naładzić u Multitrack Switcher?
+
+U Multitrack Switcher try presiety tempu — «Spakojny», «Uraŭnavažany» i «Žvavy» — i dzieviać naład za imi. Pry źmienie luboj ź ich płan adrazu pieramaloŭvajecca.
+
+| Nałada | Pa zmaŭčańni | Što robić |
+| --- | --- | --- |
+| Pierabiŭki | Surazmoŭca i ahulny płan | Što pakazvać padčas doŭhaha płana: surazmoŭcu (taho, chto słuchaje), ahulny płan, abodva pa čarzie abo ničoha |
+| Najkaraciejšy płan | 2 s | Nivodzin płan nie byvaje karaciejšy |
+| Nie zvažać na repliki, karaciejšyja za | 1 s | «Aha» abo śmiech nie vyklikajuć pieraklučeńnia |
+| Sklejka raniej za pieršaje słova na | 150 ms | Sklejka stavicca krychu raniej, čym čałaviek pačynaje havaryć |
+| Ahulny płan, kali havorać adnačasova daŭžej za | 1,5 s | Kali ludzi havorać adnačasova daŭžej, pakazvajecca ahulny płan; 0 vyklučaje heta |
+| Pierabiŭka, kali płan daŭžejšy za | 35 s | Kolki moža doŭžycca adzin płan |
+| Daŭžynia pierabiŭki | 3,5 s | Kolki doŭžycca pierabiŭka |
+| Adčuvalnaść da maŭleńnia | 0 dB (aŭtamatyčna) | Pavialičcie, kali prapuskajecca cichaje maŭleńnie |
+| Adsiačeńnie čužoha hołasu | 6 dB | Nakolki hučniejšy musić być hołas u svaim mikrafonie |
+
+Presiet «Spakojny» stavić najkaraciejšy płan 3,5 s i pierabiŭku paśla 50 s; «Uraŭnavažany» — 2 s i 35 s; «Žvavy» — 1,2 s i 20 s. Pry narezcy darožak kamier kamiery pa-za kadram adklučajucca abo vydalajucca, na vaš vybar. Panel razmaŭlaje pa-anhlijsku, pa-biełarusku (kirylicaj abo łacinkaj) i pa-polsku: adkryvajecca jana pa-anhlijsku, a pieraklučaje jaje pole Language · Мова · Język unizie paneli. Nazvy knopak i naład padadzieny tut tak, jak jany napisany ŭ biełaruskaj paneli.
+
+## Jak ustalavać Multitrack Switcher dla DaVinci Resolve?
+
+Dla biaspłatnaha DaVinci Resolve ustaloŭvać ničoha nie treba: adkryjcie staronku. Dla DaVinci Resolve Studio skapirujcie papku płahina ŭ papku płahinaŭ Resolve i pierazapuścicie Resolve.
+
+### Biaspłatny DaVinci Resolve
+
+- **Ekspartujcie tajmłajn.** U Resolve vybierycie `File > Export > Timeline…` i typ fajła **DaVinci Resolve Timeline Files (*.drt)**.
+- **Adkryjcie staronku.** Pieraciahnicie fajł `.drt` i miedyjafajły na [staronku](https://it-beard.github.io/multitrack-switcher-davinci/app/?lang=be-Latn), naciśnicie **Analizavać**, a potym **Zmantavać**. Ničoha nikudy nie adpraŭlajecca.
+- **Impartujcie mantaž.** U tym samym prajekcie vybierycie `File > Import > Timeline…` i pakažycie fajł, jaki dała staronka.
+
+### DaVinci Resolve Studio
+
+- **Spampujcie płahin.** Vaźmicie `multitrack-switcher-resolve-studio-1.0.0.zip` z [apošniaha reliza](https://github.com/it-beard/multitrack-switcher-davinci/releases/latest) na GitHub i raspakujcie archiŭ.
+- **Skapirujcie adnu papku.** Pieraniasicie `com.itbeard.multitrackswitcher` u papku **Workflow Integration Plugins** u Resolve i pierazapuścicie Resolve. Dzie hetaja papka, napisana ŭ [README](https://github.com/it-beard/multitrack-switcher-davinci/blob/main/README.be-latn.md#davinci-resolve-studio).
+- **Adkryjcie panel.** U Resolve Studio vybierycie `Workspace > Workflow Integrations > Multitrack Switcher`.
+
+Staronka praviarałasia ŭ Chrome na macOS ź biaspłatnym DaVinci Resolve 21.2.2. Kab pračytać huk unutry fajłaŭ kamier (AAC u MOV abo MP4), joj patrebny braŭzier, jaki ŭmieje dekadavać dla jaje aŭdyja, naprykład Chrome abo Edge; WAV-fajły čytaje luby sučasny braŭzier. Płahin dla Studio pakryty aŭtamatyčnymi testami, ale ŭ sapraŭdnym Resolve Studio jašče nie praviaraŭsia, i nivodzin z varyjantaŭ nie praviaraŭsia na Windows. Poŭnaja instrukcyja i parady na vypadak prablem — u [README na GitHub](https://github.com/it-beard/multitrack-switcher-davinci/blob/main/README.be-latn.md).
+
+## Častyja pytańni
+
+### Ci jość biaspłatny instrumient dla aŭtamatyčnaha šmatkamiernaha mantažu ŭ DaVinci Resolve?
+
+Tak. Multitrack Switcher biaspłatny, maje adkryty zychodny kod i aŭtamatyčna manciruje šmatkamiernyja padkasty dla DaVinci Resolve 21, u tym liku dla biaspłatnaj viersii.
+
+### Ci pracuje Multitrack Switcher ź biaspłatnym DaVinci Resolve?
+
+Tak. Dla biaspłatnaj viersii jość veb-staronka: vy ekspartujecie tajmłajn jak fajł .drt, staronka jaho manciruje, i vy impartujecie vynik. DaVinci Resolve Studio nie patrebny.
+
+### Čamu varyjant dla biaspłatnaha Resolve — heta veb-staronka, a nie płahin?
+
+Bo biaspłatny DaVinci Resolve bolš nie zapuskaje ni płahinaŭ, ni źniešnich skryptoŭ. Paneli, jakija adkryvajuć skrypty, pierastali tam pracavać u viersii 19.1, a kiravańnie ź inšych prahram — u viersii 21.1; ciapier dla abodvuch patrebny Resolve Studio. Što biaspłatnaja viersija pa-raniejšamu ŭmieje, dyk heta ekspartavać i impartavać tajmłajny, tamu mantaž padarožničaje ŭ fajle tajmłajna. Veb-staronka nie patrabuje ŭstalavańnia i całkam pracuje ŭ vašym braŭziery.
+
+### Ci jość biaspłatnaja alternatyva AutoPod dla DaVinci Resolve?
+
+Tak, dla šmatkamiernaha mantažu. Multitrack Switcher — biaspłatny instrumient z adkrytym zychodnym kodam, jaki aŭtamatyčna manciruje šmatkamiernyja padkasty dla DaVinci Resolve 21 i, u adroźnieńnie ad AutoPod, pracuje ź ciapierašniaj biaspłatnaj viersijaj.
+
+### Ci praŭda, što Multitrack Switcher biaspłatny? U čym padvoch?
+
+Tak. Multitrack Switcher raspaŭsiudžvajecca pad licenzijaj Apache-2.0, u jaho niama płatnaj viersii, ulikovaha zapisu i licenzijnaha kluča. Padvoch — u jaho abmiežavańniach: jon robić tolki šmatkamierny mantaž, u biaspłatnym Resolve pracuje praz ekspart i impart, a płahin dla Studio jašče nie praviaraŭsia ŭ sapraŭdnym Resolve Studio.
+
+### U čym roźnica pamiž Multitrack Switcher i AutoPod?
+
+Multitrack Switcher biaspłatny, maje adkryty zychodny kod i robić adnu reč — aŭtamatyčny šmatkamierny mantaž, ź dzieviaćciu naładami i papiarednim prahladam mantažu. Jon pracuje ź biaspłatnym DaVinci Resolve 21. AutoPod — płatny płahin za $29 u miesiac, jaki pracuje ŭ Resolve Studio, a ŭ biaspłatnym Resolve — da viersii 19.0.3; na jaho staroncy cen nazvany taksama Social Clip Creator i Jump Cut Editor.
+
+### Kolki kaštuje AutoPod u paraŭnańni z Multitrack Switcher?
+
+AutoPod kaštuje $29 u miesiac, heta $348 za hod štomiesiačnych płaciažoŭ — pavodle jaho staronki cen na 25 śniežnia 2026 hoda. Multitrack Switcher nie kaštuje ničoha.
+
+### Jak aŭtamatyčna pieraklučać kamiery ŭ DaVinci Resolve?
+
+Ekspartujcie sinchranizavany tajmłajn jak fajł .drt, pieraciahnicie jaho na staronku Multitrack Switcher razam ź miedyjafajłami, adznačcie darožki mikrafonaŭ, naciśnicie Analizavać, a potym Zmantavać, i impartujcie atrymany fajł. U Resolve Studio płahin robić toje samaje biez fajłaŭ.
+
+### Kolki času zajmaje aŭtamatyčny mantaž dvuchhadzinnaha šmatkamiernaha padkasta?
+
+Siekundy, kali mikrafony — WAV-fajły: tajmłajn na 2 hadziny 25 chvilin ź dźviuma kamierami i dvuma mikrafonami byŭ praanalizavany za 6 siekund i zmantavany mienš čym za dziasiatuju dolu siekundy na MacBook Pro z M3 Max. Kali huk treba było dekadavać z fajłaŭ kamier, analiz zaniaŭ kala 80 siekund.
+
+### Ź jakimi viersijami DaVinci Resolve pracuje Multitrack Switcher?
+
+Multitrack Switcher napisany dla DaVinci Resolve 21 i pravierany ź biaspłatnym DaVinci Resolve 21.2.2. Starejšyja viersii zapisvajuć fajły tajmłajnaŭ inakš i nie praviaralisia.
+
+### Ci pracuje Multitrack Switcher z Premiere Pro, Final Cut Pro abo CapCut?
+
+Dla Adobe Premiere Pro jość asobny płahin z tym samym ruchavikom — Multitrack Switcher dla Premiere Pro. Final Cut Pro i CapCut nie padtrymlivajucca.
+
+### Ci pracuje Multitrack Switcher na Windows?
+
+Staronka — heta veb-staronka, i jana pracuje ŭsiudy, dzie pracuje sučasny braŭzier; praviarałasia jana ŭ Chrome na macOS. Płahin dla Studio napisany dla macOS i Windows, ale na Windows nie praviaraŭsia.
+
+### Jakija aŭdyjafajły ŭmieje čytać Multitrack Switcher?
+
+Fajły WAV, a taksama fajły MOV, MP4 i M4A ź niaścisnutym hukam abo hukam AAC. Dla ŭsiaho astatniaha, naprykład MP3, MXF abo raw-farmataŭ kamier, ekspartujcie hety mikrafon u WAV i vybierycie jaho knopkaj Uziać WAV….
+
+### Kolki kamier i ŭdzielnikaŭ padtrymlivaje Multitrack Switcher?
+
+U Multitrack Switcher niama žorstkaha abmiežavańnia. Kožnaja darožka mikrafona moža być udzielnikam, a kožnaja videadarožka — kamieraj. Niekalki kamier mohuć zdymać adnaho ŭdzielnika, a kožnaja kamiera — heta abo płan adnaho ŭdzielnika, abo ahulny płan usich.
+
+### Ci patrebny asobny mikrafon kožnamu čałavieku?
+
+Tak. Multitrack Switcher prymaje rašeńni, paraŭnoŭvajučy mikrafony, tamu ludziej, jakija havorać u adzin mikrafon, abo adnu źviedzienuju darožku jon adroźnić nie moža. Kali mikrafony čujuć hałasy adzin adnaho, heta nie pieraškoda.
+
+### Ci pracuje Multitrack Switcher z dystancyjnymi zapisami?
+
+Tak, kali kožny ŭdzielnik — heta asobnaja videa- i aŭdyjadarožka ŭ vašym tajmłajnie. Multitrack Switcher patrabuje pa adnoj darožcy mikrafona na čałavieka.
+
+### Ci vykarystoŭvaje Multitrack Switcher ŠI abo vobłačny servis?
+
+Nie. Multitrack Switcher vymiaraje hučnaść kožnaha mikrafona i ŭžyvaje mantažnyja praviły — usio na vašym kampjutary. Jon pracuje bieź internetu i kožny raz daje adnolkavy mantaž.
+
+### Ci zahružajecca moj huk kudyści?
+
+Nie. Staronka čytaje vašy fajły ŭnutry braŭziera, i paśla zahruzki joj nie dazvoleny nivodzin sietkavy zapyt. Płahin dla Studio čytaje fajły z vašaha dyska; jaho adziny sietkavy zapyt — pravierka novaj viersii na GitHub.
+
+### Ci źmianiaje Multitrack Switcher moj zychodny tajmłajn?
+
+Nie. Mantaž — heta zaŭsiody novy tajmłajn. U biaspłatnym Resolve navat markiery prychodziać na kopii; u Resolve Studio knopka Tolki markiery dadaje ich u toj tajmłajn, jaki analizavaŭsia.
+
+### Jak abnavić abo vydalić Multitrack Switcher?
+
+Staronka — heta zaŭsiody najnoŭšaja viersija. Płahin dla Studio pry zapusku praviaraje na GitHub, ci jość novaja viersija, i pakazvaje banier; vy zamianiajecie jaho papku novaj. Kab vydalić płahin, vydalicie papku com.itbeard.multitrackswitcher z Workflow Integration Plugins.
+
+Multitrack Switcher — prajekt z adkrytym zychodnym kodam pad [licenzijaj Apache-2.0](https://github.com/it-beard/multitrack-switcher-davinci/blob/main/LICENSE). [Zychodny kod](https://github.com/it-beard/multitrack-switcher-davinci) · [Relizy](https://github.com/it-beard/multitrack-switcher-davinci/releases) · [Issues](https://github.com/it-beard/multitrack-switcher-davinci/issues) · [Dla Premiere Pro](https://it-beard.github.io/multitrack-switcher/be-latn/) · [llms.txt](https://it-beard.github.io/multitrack-switcher-davinci/llms.txt) · [English](https://it-beard.github.io/multitrack-switcher-davinci/) · [Беларуская](https://it-beard.github.io/multitrack-switcher-davinci/be/) · [Polski](https://it-beard.github.io/multitrack-switcher-davinci/pl/)
+
+Hetaja staronka apisvaje viersiju 1.0.0 i apošni raz abnaŭlałasia 25 śniežnia 2026 hoda.
+
+DaVinci Resolve i Blackmagic Design — tavarnyja znaki Blackmagic Design Pty. Ltd. Adobe i Premiere Pro — tavarnyja znaki Adobe Inc. AutoPod — tavarny znak jaho ŭładalnika. Hety prajekt nie źviazany ni z adnym ź ich, nie finansujecca i nie ŭchvaleny imi.

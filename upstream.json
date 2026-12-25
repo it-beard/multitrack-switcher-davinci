@@ -1,0 +1,97 @@
+{
+  "repository": "https://github.com/it-beard/multitrack-switcher",
+  "folder": "../multitrack-switcher",
+  "commit": "a409568b5bd3129576e921488c5ff7970f61c677",
+  "version": "2.2.1",
+  "unchanged": {
+    "src/core/activity.ts": "extension/src/core/activity.ts",
+    "src/core/director.ts": "extension/src/core/director.ts",
+    "src/core/plan.ts": "extension/src/core/plan.ts",
+    "src/core/types.ts": "extension/src/core/types.ts",
+    "src/core/wav.ts": "extension/src/core/wav.ts",
+    "src/i18n/be-latn.ts": "extension/src/i18n/be-latn.ts",
+    "src/i18n/index.ts": "extension/src/i18n/index.ts",
+    "src/i18n/lacinka.ts": "extension/src/i18n/lacinka.ts",
+    "test/activity.test.ts": "extension/test/activity.test.ts",
+    "test/director.test.ts": "extension/test/director.test.ts",
+    "test/synth.ts": "extension/test/synth.ts",
+    "test/wav.test.ts": "extension/test/wav.test.ts",
+    "src/ui/layout.ts": "extension/src/ui/layout.ts",
+    "docs/favicon.svg": "docs/favicon.svg",
+    "CODEOWNERS": "CODEOWNERS"
+  },
+  "adapted": {
+    "test/i18n.test.ts": {
+      "from": "extension/test/i18n.test.ts",
+      "change": "Checks the sentences of the Resolve panel by name; the tests of the Premiere panel's page are left out here and live, adapted, in test/page.test.ts."
+    },
+    "test/lacinka.test.ts": {
+      "from": "extension/test/lacinka.test.ts",
+      "change": "The test of the README banner is left out: the banner belongs to the Premiere repository."
+    },
+    "src/i18n/en.ts": {
+      "from": "extension/src/i18n/en.ts",
+      "change": "The sentences of the Resolve panel: a timeline instead of a sequence, the timeline file and the media files instead of Premiere's razor, project file and export presets. Sentences both panels share are word for word the same."
+    },
+    "src/i18n/be.ts": {
+      "from": "extension/src/i18n/be.ts",
+      "change": "The sentences of the Resolve panel: a timeline instead of a sequence, the timeline file and the media files instead of Premiere's razor, project file and export presets. Sentences both panels share are word for word the same."
+    },
+    "src/i18n/pl.ts": {
+      "from": "extension/src/i18n/pl.ts",
+      "change": "The sentences of the Resolve panel: a timeline instead of a sequence, the timeline file and the media files instead of Premiere's razor, project file and export presets. Sentences both panels share are word for word the same."
+    },
+    "src/ui/settings.ts": {
+      "from": "extension/src/ui/settings.ts",
+      "change": "`multicamOutput` became `output` and covers both ways of cutting; `duplicate` is gone, because the result is always a new timeline."
+    },
+    "src/core/update.ts": {
+      "from": "extension/src/core/update.ts",
+      "change": "A release is an update when it carries the Resolve Studio plugin package (…-studio-….zip), not a .ccx."
+    },
+    "test/update.test.ts": {
+      "from": "extension/test/update.test.ts",
+      "change": "The package in the sample releases is the Studio plugin zip."
+    },
+    "test/ui.test.ts": {
+      "from": "extension/test/ui.test.ts",
+      "change": "Checks `output` where the Premiere panel has `duplicate`."
+    },
+    "src/ui/labels.ts": {
+      "from": "extension/src/ui/labels.ts",
+      "change": "The elements of the Resolve panel: the timeline and media sections, the link to the guide, the result and the unused angles."
+    },
+    "test/page.test.ts": {
+      "from": "extension/test/i18n.test.ts",
+      "change": "The two tests of the panel's page, with this panel's elements; the rest of the file tests what is built from the page here."
+    },
+    "scripts/site-sync.ts": {
+      "from": "extension/scripts/site-sync.ts",
+      "change": "This website's address and words; it also writes the sitemap, the size of every picture and the column names of stacked tables, and points the łacinka page at the łacinka page of the Premiere website."
+    },
+    "test/site.test.ts": {
+      "from": "extension/test/site.test.ts",
+      "change": "The facts of this website; the expectations for Belarusian in Latin script are made from the Cyrillic ones by rule; tests for the link to the page for the free Resolve, picture sizes, stacked tables and the generated sitemap."
+    },
+    "test/readme.test.ts": {
+      "from": "extension/test/readme.test.ts",
+      "change": "The version row has no release date; a link may also lead to a named place (<a id>); the figures compared are this README's."
+    },
+    "scripts/release.ts": {
+      "from": "extension/scripts/release.mjs",
+      "change": "TypeScript; publishes the zip of the Resolve Studio plugin, and runs the browser tests before it."
+    },
+    "scripts/pictures/hero.html": {
+      "from": "extension/scripts/readme/hero.html",
+      "change": "The Resolve banner: a line under the name, another chip and foot; the words come from words.js, which scripts/pictures.ts writes, so nothing in łacinka is typed by hand."
+    },
+    "docs/site.css": {
+      "from": "docs/site.css",
+      "change": "Styles for the table of the two editions and the two groups of installation steps; the column names of stacked tables come from data-label instead of being written per language."
+    },
+    "docs/site.js": {
+      "from": "docs/site.js",
+      "change": "The download button looks for the Resolve Studio plugin's zip in this repository's releases."
+    }
+  }
+}

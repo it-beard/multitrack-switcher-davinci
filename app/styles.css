@@ -1,0 +1,438 @@
+/* The panel. One column: it has to fit a narrow window inside Resolve Studio
+   as well as a browser tab. */
+
+:root {
+  color-scheme: dark;
+  --background: #1c1c21;
+  --surface: #26262d;
+  --border: #3a3a44;
+  --text: #dcdce2;
+  --secondary: #9a9aa6;
+  --accent: #4c9aff;
+  --accent-text: #ffffff;
+  --warning: #f5a623;
+  --error: #ff6b6b;
+  --ok: #7ed321;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  color: var(--text);
+  background-color: var(--background);
+  font: 13px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+header {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 16px 8px;
+  border-bottom: 1px solid var(--border);
+  flex: 0 0 auto;
+}
+
+header > *,
+main {
+  min-width: 0;
+}
+
+.title {
+  flex: 0 0 auto;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* The first thing to give way when the header gets too narrow for one line. */
+.subtitle {
+  overflow: hidden;
+  color: var(--secondary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+header #version {
+  white-space: nowrap;
+}
+
+main {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 0 16px 24px;
+}
+
+section {
+  padding: 12px 0 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+section:last-child {
+  border-bottom: 0;
+}
+
+h2 {
+  margin: 4px 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--secondary);
+}
+
+.section-head,
+.row,
+.field,
+.item,
+.lane {
+  display: flex;
+  align-items: center;
+}
+
+.section-head {
+  gap: 4px;
+}
+
+/* A second heading inside a section (the cameras, under the microphones). */
+section > :not(.section-head) + h2 {
+  margin-top: 14px;
+}
+
+.row {
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-top: 10px;
+}
+
+.field {
+  margin: 6px 0;
+  min-height: 26px;
+}
+
+.field label {
+  flex: 1 1 auto;
+  margin-right: 8px;
+}
+
+.field select {
+  flex: 0 0 auto;
+  width: 250px;
+  max-width: 60%;
+}
+
+.field input[type="number"] {
+  flex: 0 0 auto;
+  width: 72px;
+}
+
+.unit {
+  flex: 0 0 auto;
+  width: 128px;
+  margin-left: 6px;
+  color: var(--secondary);
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.muted,
+.hint {
+  color: var(--secondary);
+}
+
+.hint {
+  margin: 2px 0 6px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* What only one of the two editions shows. */
+body:not([data-kind="page"]) .page-only,
+body:not([data-kind="studio"]) .studio-only {
+  display: none !important;
+}
+
+.warning {
+  color: var(--warning);
+}
+
+.error {
+  color: var(--error);
+}
+
+.ok {
+  color: var(--ok);
+}
+
+/* Controls */
+
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  padding: 5px 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background-color: var(--surface);
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--secondary);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+button.cta {
+  border-color: var(--accent);
+  background-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+button.cta:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+/* The way from the page for the free Resolve to the guide on the website. */
+a.guide {
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+a.guide:hover {
+  text-decoration: underline;
+}
+
+button.quiet {
+  padding: 3px 8px;
+  border-color: transparent;
+  background-color: transparent;
+  color: var(--accent);
+}
+
+button.quiet:hover:not(:disabled) {
+  border-color: transparent;
+  background-color: var(--surface);
+}
+
+button.disclosure {
+  margin-top: 8px;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+}
+
+select,
+input[type="number"] {
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background-color: var(--surface);
+}
+
+input[type="checkbox"] {
+  flex: 0 0 auto;
+  margin: 0 8px 0 0;
+  accent-color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* The place a timeline file is dropped on. */
+
+.drop {
+  margin: 6px 0 8px;
+  padding: 18px 16px;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  color: var(--secondary);
+  text-align: center;
+  cursor: pointer;
+}
+
+.drop:hover,
+body.dropping .drop {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+body.dropping {
+  box-shadow: inset 0 0 0 3px var(--accent);
+}
+
+.banner {
+  flex: 0 0 auto;
+  padding: 10px 16px;
+  background-color: #1f3a5f;
+  color: #ffffff;
+}
+
+.status {
+  margin-top: 8px;
+  min-height: 18px;
+}
+
+.progress {
+  height: 4px;
+  margin-top: 6px;
+  border-radius: 2px;
+  background-color: var(--border);
+  overflow: hidden;
+}
+
+#progress-bar {
+  height: 4px;
+  width: 0%;
+  background-color: var(--accent);
+}
+
+/* One row per microphone, camera or media file. */
+
+.item {
+  margin: 4px 0;
+  min-height: 26px;
+}
+
+.item .name {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-right: 8px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.item select {
+  flex: 0 0 auto;
+  width: 250px;
+  max-width: 60%;
+}
+
+.item .wav {
+  flex: 0 0 auto;
+}
+
+.badge {
+  flex: 0 0 auto;
+  font-size: 12px;
+}
+
+.swatch {
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin-right: 8px;
+}
+
+/* The plan as coloured bars, one lane per camera and per microphone. */
+
+#timeline {
+  margin: 8px 0 6px;
+}
+
+.lane {
+  margin: 3px 0;
+}
+
+.lane .lane-name {
+  flex: 0 0 110px;
+  width: 110px;
+  margin-right: 6px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--secondary);
+}
+
+.lane .bar {
+  flex: 1 1 auto;
+  position: relative;
+  height: 14px;
+  border-radius: 2px;
+  background-color: rgba(128, 128, 128, 0.18);
+  overflow: hidden;
+}
+
+.lane .bar.thin {
+  height: 6px;
+}
+
+/* The numbers of a lane stay on one line, and every bar ends at the same place. */
+.lane .unit {
+  width: 112px;
+  white-space: nowrap;
+}
+
+/* "57 % · 35 планаў" is wider than "57 % · 35 shots". */
+.lang-be .lane .unit,
+.lang-be-Latn .lane .unit {
+  width: 124px;
+}
+
+.lane .bar div {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+#log {
+  max-height: 160px;
+  overflow-y: auto;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font: 11px/1.4 Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--secondary);
+}
+
+/* A narrow window: let a long label and its control share the row. */
+@media (max-width: 400px) {
+  /* On a phone the header has room for the name and the link to the guide only; the page is always the newest version. */
+  body[data-kind="page"] header #version {
+    display: none;
+  }
+}
+
+@media (max-width: 440px) {
+  .unit {
+    width: 76px;
+  }
+
+  .lane .lane-name {
+    flex-basis: 84px;
+    width: 84px;
+  }
+}

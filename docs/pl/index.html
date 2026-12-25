@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multitrack Switcher: darmowa alternatywa AutoPod dla DaVinci Resolve</title>
+<meta name="description" content="Darmowy automatyczny montaż wielokamerowych podcastów dla DaVinci Resolve, także darmowego. Otwarty kod. Słucha mikrofonów i przełącza kamerę na tego, kto mówi.">
+<link rel="canonical" href="https://it-beard.github.io/multitrack-switcher-davinci/pl/">
+<!-- alternates -->
+<link rel="alternate" hreflang="en" href="https://it-beard.github.io/multitrack-switcher-davinci/">
+<link rel="alternate" hreflang="be" href="https://it-beard.github.io/multitrack-switcher-davinci/be/">
+<link rel="alternate" hreflang="be-Latn" href="https://it-beard.github.io/multitrack-switcher-davinci/be-latn/">
+<link rel="alternate" hreflang="pl" href="https://it-beard.github.io/multitrack-switcher-davinci/pl/">
+<link rel="alternate" hreflang="x-default" href="https://it-beard.github.io/multitrack-switcher-davinci/">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="be_BY">
+<!-- /alternates -->
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="alternate" type="text/plain" href="../llms.txt" title="Streszczenie dla modeli językowych">
+<meta name="theme-color" content="#121419">
+<meta name="color-scheme" content="dark">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Multitrack Switcher for DaVinci Resolve">
+<meta property="og:title" content="Multitrack Switcher: darmowa alternatywa AutoPod dla DaVinci Resolve">
+<meta property="og:description" content="Automatyczny montaż wielokamerowych podcastów dla DaVinci Resolve, także dla darmowej edycji. Za darmo i z otwartym kodem: narzędzie słucha każdego mikrofonu i przełącza kamerę na tego, kto mówi.">
+<meta property="og:url" content="https://it-beard.github.io/multitrack-switcher-davinci/pl/">
+<meta property="og:image" content="https://it-beard.github.io/multitrack-switcher-davinci/images/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Multitrack Switcher dla DaVinci Resolve: przebiegi dźwięku z mikrofonów zamienione w cięcia montażowe">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Multitrack Switcher: darmowa alternatywa AutoPod dla DaVinci Resolve">
+<meta name="twitter:description" content="Automatyczny montaż wielokamerowych podcastów dla DaVinci Resolve, także dla darmowej edycji. Za darmo i z otwartym kodem.">
+<meta name="twitter:image" content="https://it-beard.github.io/multitrack-switcher-davinci/images/social-preview.png">
+
+<script type="application/ld+json" id="ld-app">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Multitrack Switcher for DaVinci Resolve",
+  "alternateName": "Multitrack Switcher",
+  "description": "Darmowe narzędzie open source dla DaVinci Resolve, które automatycznie montuje wielokamerowe podcasty i wywiady. Mierzy dźwięk z mikrofonu każdego rozmówcy i przełącza kamery na tego, kto mówi. Strona internetowa dla darmowego DaVinci Resolve i wtyczka do DaVinci Resolve Studio.",
+  "applicationCategory": "MultimediaApplication",
+  "applicationSubCategory": "Narzędzie do montażu wideo",
+  "operatingSystem": "macOS (przetestowano), Windows (jeszcze nie przetestowano)",
+  "softwareRequirements": "DaVinci Resolve 21 lub DaVinci Resolve Studio 21; dla darmowej edycji aktualna przeglądarka internetowa",
+  "softwareVersion": "1.0.0",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "isAccessibleForFree": true,
+  "url": "https://it-beard.github.io/multitrack-switcher-davinci/pl/",
+  "inLanguage": "pl",
+  "sameAs": "https://github.com/it-beard/multitrack-switcher-davinci",
+  "installUrl": "https://it-beard.github.io/multitrack-switcher-davinci/app/",
+  "downloadUrl": "https://github.com/it-beard/multitrack-switcher-davinci/releases/latest",
+  "releaseNotes": "https://github.com/it-beard/multitrack-switcher-davinci/releases",
+  "softwareHelp": { "@type": "CreativeWork", "url": "https://github.com/it-beard/multitrack-switcher-davinci#readme" },
+  "image": "https://it-beard.github.io/multitrack-switcher-davinci/images/social-preview.png",
+  "screenshot": "https://it-beard.github.io/multitrack-switcher-davinci/images/resolve-timeline.png",
+  "featureList": [
+    "Automatyczne przełączanie kamer według tego, kto mówi",
+    "Działa z darmowym DaVinci Resolve przez pliki osi czasu",
+    "Plan ogólny, gdy rozmówcy mówią jednocześnie",
+    "Przebitki podczas długich monologów",
+    "Podgląd planu montażu przed jakąkolwiek zmianą",
+    "Trzy ustawienia tempa i dziewięć parametrów",
+    "Działa na twoim komputerze; dźwięk nie jest nigdzie wysyłany"
+  ],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json" id="ld-howto">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Jak automatycznie zmontować wielokamerowy podcast w DaVinci Resolve",
+  "description": "Montaż wielokamerowego podcastu lub wywiadu według tego, kto mówi, za pomocą darmowego Multitrack Switcher dla DaVinci Resolve.",
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "DaVinci Resolve 21 (darmowy) lub DaVinci Resolve Studio 21"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "Multitrack Switcher dla DaVinci Resolve"
+    }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Przekaż oś czasu",
+      "text": "W darmowym Resolve wyeksportuj oś czasu jako plik .drt i przeciągnij go na stronę razem z plikami multimedialnymi. W Resolve Studio otwórz wtyczkę: odczytuje ona otwartą oś czasu.",
+      "url": "https://it-beard.github.io/multitrack-switcher-davinci/pl/#how"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Wskaż, kto jest gdzie",
+      "text": "Zaznacz mikrofony i wskaż panelowi, którego rozmówcę pokazuje każda kamera albo że jest to plan ogólny. Jego pierwsza propozycja często jest trafna.",
+      "url": "https://it-beard.github.io/multitrack-switcher-davinci/pl/#how"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Naciśnij Analizuj",
+      "text": "Panel mierzy każdy mikrofon bezpośrednio w jego pliku multimedialnym i rysuje plan montażu jako oś czasu. Nic nie jest renderowane.",
+      "url": "https://it-beard.github.io/multitrack-switcher-davinci/pl/#how"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Wybierz styl",
+      "text": "„Spokojne”, „Zrównoważone” albo „Żywe”, z przebitkami lub bez. Plan przerysowuje się od razu, więc możesz porównać warianty, zanim cokolwiek zostanie pocięte.",
+      "url": "https://it-beard.github.io/multitrack-switcher-davinci/pl/#how"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Naciśnij Zmontuj",
+      "text": "Dostajesz nową oś czasu, zmontowaną ujęcie po ujęciu: w Resolve Studio od razu w projekcie, w darmowym Resolve jako plik do zaimportowania. Możesz też postawić tylko znaczniki, żeby najpierw sprawdzić plan na prawdziwej osi czasu.",
+      "url": "https://it-beard.github.io/multitrack-switcher-davinci/pl/#how"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json" id="ld-faq">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Czy istnieje darmowe narzędzie do automatycznego montażu wielokamerowego dla DaVinci Resolve?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tak. Multitrack Switcher jest darmowy, ma otwarty kod i automatycznie montuje wielokamerowe podcasty dla DaVinci Resolve 21, także dla darmowej edycji."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Czy Multitrack Switcher działa z darmowym DaVinci Resolve?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tak. Darmową edycję obsługuje strona internetowa: eksportujesz oś czasu jako plik .drt, strona ją montuje, a ty importujesz wynik. Nie potrzebujesz DaVinci Resolve Studio."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Dlaczego darmowa edycja to strona internetowa, a nie wtyczka?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bo darmowy DaVinci Resolve nie uruchamia już wtyczek ani zewnętrznych skryptów. Panele otwierane przez skrypty przestały w nim działać w wersji 19.1, a sterowanie z innych programów w wersji 21.1; do jednego i drugiego potrzeba teraz Resolve Studio. Darmowy Resolve nadal potrafi eksportować i importować osie czasu, więc montaż podróżuje w pliku osi czasu. Strona internetowa nie wymaga instalacji i działa w całości w twojej przeglądarce."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Czy istnieje darmowa alternatywa dla AutoPod dla DaVinci Resolve?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tak, do montażu wielokamerowego. Multitrack Switcher to darmowe narzędzie open source, które automatycznie montuje wielokamerowe podcasty dla DaVinci Resolve 21 i w odróżnieniu od AutoPod działa z aktualną darmową edycją."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Czy Multitrack Switcher naprawdę jest darmowy? Gdzie jest haczyk?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tak. Multitrack Switcher jest udostępniany na licencji Apache-2.0 i nie ma płatnej wersji, konta ani klucza licencji. Haczykiem jest jego zakres: robi tylko montaż wielokamerowy, w darmowym Resolve działa przez eksport i import, a wtyczka do Studio nie była jeszcze testowana w prawdziwym Resolve Studio."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Jaka jest różnica między Multitrack Switcher a AutoPod?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multitrack Switcher jest darmowy, ma otwarty kod i robi jedną rzecz, automatyczny montaż wielokamerowy, z dziewięcioma regulowanymi parametrami i podglądem montażu. Działa z darmowym DaVinci Resolve 21. AutoPod to płatna wtyczka za $29 miesięcznie, która działa w Resolve Studio, a w darmowym Resolve do wersji 19.0.3; jego strona z cennikiem wymienia też Social Clip Creator i Jump Cut Editor."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ile kosztuje AutoPod w porównaniu z Multitrack Switcher?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AutoPod kosztuje $29 miesięcznie, czyli $348 przez rok płatności miesięcznych, według jego strony z cennikiem z 25 grudnia 2026. Multitrack Switcher nic nie kosztuje."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Jak automatycznie przełączać kamery w DaVinci Resolve?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Wyeksportuj zsynchronizowaną oś czasu jako plik .drt, przeciągnij go na stronę Multitrack Switcher razem z plikami multimedialnymi, zaznacz ścieżki mikrofonów, naciśnij Analizuj, a potem Zmontuj, i zaimportuj plik, który dostaniesz. W Resolve Studio wtyczka robi to samo bez plików."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ile trwa automatyczny montaż dwugodzinnego wielokamerowego podcastu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Kilka sekund, gdy mikrofony są plikami WAV: analiza osi czasu trwającej 2 godziny 25 minut, z dwiema kamerami i dwoma mikrofonami, zajęła 6 sekund, a montaż mniej niż jedną dziesiątą sekundy, na MacBooku Pro z M3 Max. Gdy dźwięk trzeba zdekodować z plików kamer, analiza zajęła około 80 sekund."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Z którymi wersjami DaVinci Resolve działa Multitrack Switcher?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multitrack Switcher jest napisany dla DaVinci Resolve 21 i przetestowany z darmowym DaVinci Resolve 21.2.2. Starsze wersje zapisują pliki osi czasu inaczej i nie były testowane."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Czy Multitrack Switcher działa z Premiere Pro, Final Cut Pro lub CapCut?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Dla Adobe Premiere Pro jest osobna wtyczka z tym samym silnikiem, Multitrack Switcher dla Premiere Pro. Final Cut Pro i CapCut nie są obsługiwane."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Czy Multitrack Switcher działa na Windows?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Strona to zwykła strona internetowa i działa wszędzie tam, gdzie działa aktualna przeglądarka; przetestowano ją w Chrome na macOS. Wtyczka do Studio jest napisana dla macOS i Windows, ale nie była testowana na Windows."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Jakie pliki audio odczytuje Multitrack Switcher?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pliki WAV oraz pliki MOV, MP4 i M4A z dźwiękiem nieskompresowanym lub AAC. W każdym innym przypadku, na przykład MP3, MXF albo formatów RAW z kamer, wyeksportuj ten mikrofon jako plik WAV i wskaż go przyciskiem Użyj WAV…."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ile kamer i rozmówców obsługuje Multitrack Switcher?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multitrack Switcher nie ma stałego limitu. Każda ścieżka mikrofonu może być rozmówcą, a każda ścieżka wideo kamerą. Kilka kamer może pokazywać tego samego rozmówcę, a każda kamera to albo ujęcie jednego rozmówcy, albo plan ogólny wszystkich."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Czy potrzebuję jednego mikrofonu na osobę?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tak. Multitrack Switcher decyduje, porównując mikrofony, więc osób, które dzielą jeden mikrofon, albo jednej zmiksowanej ścieżki nie da się rozróżnić. Mikrofony, które łapią nawzajem swoje głosy, nie są problemem."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Czy Multitrack Switcher działa z nagraniami zdalnymi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tak, o ile każdy uczestnik jest na twojej osi czasu osobną ścieżką wideo i audio. Multitrack Switcher potrzebuje jednej ścieżki mikrofonu na osobę."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Czy Multitrack Switcher używa AI lub usługi w chmurze?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nie. Multitrack Switcher mierzy, jak głośny jest każdy mikrofon, i stosuje reguły montażu, wszystko na twoim własnym komputerze. Działa bez internetu i za każdym razem daje ten sam montaż."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Czy mój dźwięk jest gdzieś wysyłany?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nie. Strona odczytuje twoje pliki w twojej przeglądarce i po załadowaniu nie ma prawa wykonać żadnego zapytania sieciowego. Wtyczka do Studio odczytuje pliki z twojego dysku; jej jedyne zapytanie sieciowe to sprawdzenie nowej wersji na GitHubie."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Czy Multitrack Switcher zmienia moją oryginalną oś czasu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nie. Montaż to zawsze nowa oś czasu. W darmowym Resolve nawet znaczniki trafiają na kopię; w Resolve Studio przycisk Tylko znaczniki dodaje je do osi czasu, która była analizowana."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Jak zaktualizować lub usunąć Multitrack Switcher?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Strona to zawsze najnowsza wersja. Wtyczka do Studio przy uruchomieniu sprawdza na GitHubie, czy jest nowa wersja, i pokazuje baner; zastępujesz jej folder nowym. Aby usunąć wtyczkę, usuń folder com.itbeard.multitrackswitcher z folderu Workflow Integration Plugins."
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="../favicon.svg" alt="" width="26" height="26">Multitrack Switcher</a>
+    <nav aria-label="Sekcje">
+      <a href="#editions">Edycje</a>
+      <a href="#how">Jak to działa</a>
+      <a href="#speed">Szybkość</a>
+      <a href="#compare">Porównanie z AutoPod</a>
+      <a href="#install">Instalacja</a>
+      <a href="#faq">Pytania</a>
+      <a class="gh" href="https://github.com/it-beard/multitrack-switcher-davinci">GitHub</a>
+      <!-- languages -->
+      <div class="lang">
+        <button class="lang-btn" type="button" aria-expanded="false" aria-controls="lang-list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span class="sr-only">Język: Polski,</span> <span class="lang-code">PL</span></button>
+        <ul id="lang-list" class="lang-list" aria-label="Język">
+          <li><a href="../" lang="en" hreflang="en"><span class="lang-code" aria-hidden="true">EN</span>English</a></li>
+          <li><a href="../be/" lang="be" hreflang="be"><span class="lang-code" aria-hidden="true">BE</span>Беларуская</a></li>
+          <li><a href="../be-latn/" lang="be-Latn" hreflang="be-Latn"><span class="lang-code" aria-hidden="true">ŁA</span>Łacinka</a></li>
+          <li><a href="./" lang="pl" hreflang="pl" aria-current="true"><span class="lang-code" aria-hidden="true">PL</span>Polski</a></li>
+        </ul>
+      </div>
+      <!-- /languages -->
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <div class="wrap">
+    <div class="copy">
+      <div class="chips"><span class="chip free">ZA DARMO</span><span class="chip">OPEN SOURCE</span><span class="chip">DAVINCI RESOLVE</span></div>
+      <h1>Darmowa <em>alternatywa dla AutoPod</em> z otwartym kodem dla DaVinci Resolve</h1>
+      <p class="lead">Multitrack Switcher automatycznie montuje wielokamerowe podcasty dla DaVinci Resolve, także dla darmowej edycji. <b>Słucha każdego mikrofonu</b> i <b>przełącza kamery na tego, kto mówi</b>. Bez subskrypcji, bez klucza licencji, a każdą decyzję możesz dostroić.</p>
+      <div class="cta">
+        <a class="btn primary" href="../app/?lang=pl">Otwórz dla darmowego Resolve</a>
+        <a class="btn ghost" id="download" href="https://github.com/it-beard/multitrack-switcher-davinci/releases/latest">Pobierz wtyczkę do Studio</a>
+      </div>
+      <p class="fine">Wersja <span data-version>1.0.0</span> · Za darmo · Apache-2.0 · DaVinci Resolve 21 i DaVinci Resolve Studio 21</p>
+    </div>
+    <figure class="shot">
+      <img src="../images/panel-demo.pl.gif" width="645" height="1500" fetchpriority="high" alt="Panel Multitrack Switcher w działaniu: odczytanie pliku osi czasu, pomiar mikrofonów i przymierzanie stylów „Zrównoważone”, „Żywe” i „Spokojne” do planu montażu">
+    </figure>
+  </div>
+</div>
+<div class="lane" aria-hidden="true" id="lane"></div>
+
+<section class="numbers" aria-label="Zmierzone na osi czasu trwającej 2 godz. 25 min">
+  <div class="wrap">
+    <div class="number"><strong>6 s</strong><span>na analizę osi czasu z dwóch kamer trwającej 2 godz. 25 min, z mikrofonami w plikach WAV</span></div>
+    <div class="number"><strong>&lt; 0,1 s</strong><span>na wykonanie na niej 966 cięć; Resolve importuje wynik w około sekundę</span></div>
+    <div class="number"><strong>$0</strong><span>bez subskrypcji, bez okresu próbnego, bez klucza licencji i bez Resolve Studio</span></div>
+  </div>
+</section>
+
+<section id="what">
+  <div class="wrap">
+    <p class="eyebrow">W skrócie</p>
+    <h2>Czym jest Multitrack Switcher dla DaVinci Resolve?</h2>
+    <div class="split">
+      <div class="prose">
+        <p>Multitrack Switcher dla DaVinci Resolve to darmowe narzędzie open source, które automatycznie montuje wielokamerowe podcasty i wywiady. Mierzy dźwięk z mikrofonu każdego rozmówcy, ustala, kto i kiedy mówi, i odpowiednio przełącza kamery: kamera rozmówcy, dopóki mówi, plan ogólny, gdy rozmówcy mówią jednocześnie, i krótka przebitka, gdy jedna osoba mówi dłużej niż 35 sekund.</p>
+        <p>Występuje w dwóch edycjach ze wspólnym silnikiem. Dla darmowego DaVinci Resolve jest to strona internetowa: eksportujesz oś czasu, przeciągasz ją na stronę i importujesz zmontowaną oś czasu z powrotem. Dla DaVinci Resolve Studio jest to wtyczka, która robi to samo wewnątrz Resolve. Obie działają na twoim własnym komputerze, nic nie kosztują, ich kod źródłowy jest opublikowany na licencji Apache-2.0 i nie wymagają konta ani klucza licencji.</p>
+        <p>Wykonuje to samo podstawowe zadanie co płatna wtyczka AutoPod, czyli montaż wielokamerowy, i jest przeznaczonym dla DaVinci Resolve odpowiednikiem <a href="https://it-beard.github.io/multitrack-switcher/pl/">Multitrack Switcher dla Adobe Premiere Pro</a>. Powstał z myślą o podcastach wideo, wywiadach, okrągłych stołach i nagraniach zdalnych, w których każdy rozmówca ma własną ścieżkę mikrofonu.</p>
+      </div>
+      <div class="facts">
+        <table>
+          <caption>Multitrack Switcher dla DaVinci Resolve w skrócie</caption>
+          <tbody>
+            <tr><th scope="row">Cena</th><td>Za darmo ($0)</td></tr>
+            <tr><th scope="row">Licencja</th><td><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>, otwarty kod źródłowy</td></tr>
+            <tr><th scope="row">Aktualna wersja</th><td><span data-version>1.0.0</span></td></tr>
+            <tr><th scope="row">Działa z</th><td>DaVinci Resolve 21 i DaVinci Resolve Studio 21</td></tr>
+            <tr><th scope="row">Darmowy Resolve</th><td><a href="../app/?lang=pl">Strona internetowa</a>: nie trzeba nic instalować</td></tr>
+            <tr><th scope="row">Resolve Studio</th><td>Wtyczka Workflow Integration</td></tr>
+            <tr><th scope="row">Przetestowano</th><td>Strona: Chrome na macOS z darmowym Resolve 21.2.2. Wtyczka: testami automatycznymi, jeszcze nie w prawdziwym Resolve Studio</td></tr>
+            <tr><th scope="row">Szybkość</th><td>6 s na analizę osi czasu trwającej 2 godz. 25 min, z mikrofonami w plikach WAV</td></tr>
+            <tr><th scope="row">Ustawienia</th><td>3 ustawienia tempa i 9 parametrów</td></tr>
+            <tr><th scope="row">Języki panelu</th><td>Angielski, białoruski (cyrylicą lub łacinką) i polski, przełączane w samym panelu</td></tr>
+            <tr><th scope="row">Internet</th><td>Po otwarciu strona o nic już nie pyta internetu; wtyczka tylko sprawdza aktualizacje. Dźwięk zostaje na twoim komputerze</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="why">
+  <div class="wrap">
+    <p class="eyebrow">Dlaczego warto</p>
+    <h2>Dlaczego warto używać Multitrack Switcher?</h2>
+    <p class="lead">Multitrack Switcher przejmuje najwolniejszą część montażu wielokamerowego, czyli ręczne przełączanie kamer, a decyzje zostawia tobie.</p>
+    <div class="grid">
+      <div class="card"><div class="dot" style="background: var(--green)"></div><h3>Za darmo, także w darmowym Resolve</h3><p>Multitrack Switcher nie ma subskrypcji, okresu próbnego, który się kończy, ani konta i nie wymaga Resolve Studio.</p></div>
+      <div class="card"><div class="dot" style="background: var(--blue)"></div><h3>Otwarty kod</h3><p>Kod jest publiczny na licencji Apache-2.0. Przeczytaj, jak podejmuje decyzje, zmień go albo zbuduj własną wersję.</p></div>
+      <div class="card"><div class="dot" style="background: var(--orange)"></div><h3>Szybki</h3><p>Dwie i pół godziny podcastu są analizowane w 6 sekund, gdy mikrofony są plikami WAV. Nic nie jest renderowane: dźwięk jest mierzony bezpośrednio w twoich plikach.</p></div>
+      <div class="card"><div class="dot" style="background: var(--orange)"></div><h3>Regulowany</h3><p>Trzy ustawienia tempa na początek i dziewięć parametrów za nimi: najkrótsze ujęcie, przebitki, mówienie jednocześnie, czułość na mowę, cudzy głos w mikrofonie i inne.</p></div>
+      <div class="card"><div class="dot" style="background: var(--green)"></div><h3>Zobacz montaż, zanim powstanie</h3><p>Panel rysuje plan montażu jako oś czasu z liczbami. Twoja oś czasu zostaje taka, jaka była; montaż pojawia się jako nowa.</p></div>
+      <div class="card"><div class="dot" style="background: var(--blue)"></div><h3>Prywatny i przewidywalny</h3><p>Bez modelu AI i bez chmury. Twój dźwięk nigdy nie opuszcza komputera, a te same dane zawsze dają ten sam montaż.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="editions">
+  <div class="wrap">
+    <p class="eyebrow">Dwie edycje</p>
+    <h2>Której edycji potrzebuję: dla darmowego Resolve czy dla Resolve Studio?</h2>
+    <p class="lead">Jeśli masz darmowy DaVinci Resolve, użyj strony internetowej, a jeśli DaVinci Resolve Studio — wtyczki. Obie robią taki sam montaż, a strona działa także z Resolve Studio.</p>
+    <div class="scroll stack editions">
+      <table>
+        <thead><tr><th scope="col"></th><th scope="col" class="us">Darmowy DaVinci Resolve</th><th scope="col" class="us">DaVinci Resolve Studio</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Co to jest</th><td class="free" data-label="Darmowy DaVinci Resolve"><a href="../app/?lang=pl">Strona internetowa</a></td><td class="studio" data-label="DaVinci Resolve Studio">Wtyczka Workflow Integration</td></tr>
+          <tr><th scope="row">Instalacja</th><td class="free" data-label="Darmowy DaVinci Resolve">Brak</td><td class="studio" data-label="DaVinci Resolve Studio">Skopiuj jeden folder</td></tr>
+          <tr><th scope="row">Jak oś czasu trafia do narzędzia</th><td class="free" data-label="Darmowy DaVinci Resolve">Eksportujesz ją jako plik <code>.drt</code>: <kbd>File &gt; Export &gt; Timeline…</kbd></td><td class="studio" data-label="DaVinci Resolve Studio">Wtyczka odczytuje otwartą oś czasu</td></tr>
+          <tr><th scope="row">Jak odczytywany jest dźwięk</th><td class="free" data-label="Darmowy DaVinci Resolve">Dodajesz na stronie pliki multimedialne albo ich folder</td><td class="studio" data-label="DaVinci Resolve Studio">Wtyczka odczytuje pliki z twojego dysku</td></tr>
+          <tr><th scope="row">Jak montaż wraca do Resolve</th><td class="free" data-label="Darmowy DaVinci Resolve">Importujesz plik, który daje ci strona: <kbd>File &gt; Import &gt; Timeline…</kbd></td><td class="studio" data-label="DaVinci Resolve Studio">Nowa oś czasu pojawia się w twoim projekcie</td></tr>
+          <tr><th scope="row">Znaczniki zamiast montażu</th><td class="free" data-label="Darmowy DaVinci Resolve">Kopia osi czasu ze znacznikiem na każdym zaplanowanym cięciu</td><td class="studio" data-label="DaVinci Resolve Studio">Znaczniki na samej osi czasu</td></tr>
+          <tr><th scope="row">Aktualizacje</th><td class="free" data-label="Darmowy DaVinci Resolve">Zawsze najnowsza: to strona internetowa</td><td class="studio" data-label="DaVinci Resolve Studio">Baner we wtyczce</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Dlaczego darmowa edycja działa przez pliki: w darmowym DaVinci Resolve nie może działać żadna wtyczka. Od wersji 19.1 skrypt nie może otworzyć w nim panelu, a od wersji 21.1 inne programy nie mogą nim sterować; do jednego i drugiego potrzeba teraz Resolve Studio. Plik osi czasu to jedyne drzwi, które zostały otwarte, a własny format osi czasu Resolve (<code>.drt</code>) przenosi przez nie montaż, nie gubiąc niczego innego z osi czasu.</p>
+  </div>
+</section>
+
+<section class="alt" id="how">
+  <div class="wrap">
+    <p class="eyebrow">Jak to działa</p>
+    <h2>Jak Multitrack Switcher montuje wielokamerowy podcast?</h2>
+    <p class="lead">Dajesz mu zsynchronizowaną oś czasu, wskazujesz, który mikrofon należy do której kamery, i naciskasz dwa przyciski. Resztę Multitrack Switcher robi w pięciu krokach.</p>
+    <div class="split">
+      <ol class="steps">
+        <li><h3>Przekaż oś czasu</h3><p>W darmowym Resolve wyeksportuj oś czasu jako plik .drt i przeciągnij go na stronę razem z plikami multimedialnymi. W Resolve Studio otwórz wtyczkę: odczytuje ona otwartą oś czasu.</p></li>
+        <li><h3>Wskaż, kto jest gdzie</h3><p>Zaznacz mikrofony i wskaż panelowi, którego rozmówcę pokazuje każda kamera albo że jest to plan ogólny. Jego pierwsza propozycja często jest trafna.</p></li>
+        <li><h3>Naciśnij Analizuj</h3><p>Panel mierzy każdy mikrofon bezpośrednio w jego pliku multimedialnym i rysuje plan montażu jako oś czasu. Nic nie jest renderowane.</p></li>
+        <li><h3>Wybierz styl</h3><p>„Spokojne”, „Zrównoważone” albo „Żywe”, z przebitkami lub bez. Plan przerysowuje się od razu, więc możesz porównać warianty, zanim cokolwiek zostanie pocięte.</p></li>
+        <li><h3>Naciśnij Zmontuj</h3><p>Dostajesz nową oś czasu, zmontowaną ujęcie po ujęciu: w Resolve Studio od razu w projekcie, w darmowym Resolve jako plik do zaimportowania. Możesz też postawić tylko znaczniki, żeby najpierw sprawdzić plan na prawdziwej osi czasu.</p></li>
+      </ol>
+      <figure class="figure">
+        <img src="../images/cut-diagram.pl.png" width="1176" height="720" loading="lazy" decoding="async" alt="Schemat: przebiegi dźwięku z dwóch mikrofonów i powstały z nich montaż. Kamera rozmówcy, dopóki mówi, plan ogólny, gdy mówią oboje, krótka przebitka na słuchacza podczas długiego ujęcia">
+        <figcaption>O kamerze decyduje to, kto mówi: własne ujęcie rozmówcy, plan ogólny, gdy mówią jednocześnie, krótka przebitka, gdy ujęcie się dłuży.</figcaption>
+      </figure>
+    </div>
+    <figure class="wide">
+      <img src="../images/resolve-timeline.png" width="2136" height="584" loading="lazy" decoding="async" alt="Oś czasu DaVinci Resolve z odcinkiem trwającym 2 godz. 25 min po montażu w Multitrack Switcher: dwie ścieżki kamer pocięte przy każdej zmianie rozmówcy, kamera poza kadrem wyłączona">
+      <figcaption>Testowa oś czasu trwająca 2 godz. 25 min w darmowym DaVinci Resolve 21 tuż po zaimportowaniu montażu: obie ścieżki kamer są pocięte przy każdej zmianie ujęcia, a kamera, której nie ma w kadrze, jest wyłączona.</figcaption>
+    </figure>
+
+    <h2 class="sub" id="rules">Jak Multitrack Switcher decyduje, którą kamerę pokazać?</h2>
+    <p class="lead">Multitrack Switcher decyduje, mierząc głośność na każdym mikrofonie i stosując stałe reguły montażu. Poniższe liczby to wartości domyślne ustawienia „Zrównoważone”, a każdą z nich można zmienić.</p>
+    <ul class="rules">
+      <li><b>Kroki co 10 ms.</b> Głośność jest mierzona co 10 milisekund, a dudnienie poniżej 110 Hz jest odfiltrowywane.</li>
+      <li><b>Próg dla każdego mikrofonu.</b> Każdy mikrofon dostaje własny próg, wyliczony z jego własnego poziomu szumu i poziomu mowy, więc nie ma znaczenia, że jeden jest ustawiony głośniej niż drugi.</li>
+      <li><b>6 dB tłumienia cudzego głosu.</b> Głos liczy się jako czyjaś mowa tylko tam, gdzie na własnym mikrofonie tej osoby jest co najmniej o 6 dB głośniejszy niż na pozostałych.</li>
+      <li><b>Pauzy i wtrącenia do 1 sekundy.</b> Pauzy krótsze niż 1 sekunda są łączone w jedną kwestię, a wtrącenia krótsze niż 1 sekunda nie powodują cięcia.</li>
+      <li><b>Najkrótsze ujęcie: 2 sekundy.</b> Żadne ujęcie nie jest krótsze niż 2 sekundy, a każde cięcie wypada 150 ms przed pierwszym słowem.</li>
+      <li><b>1,5 sekundy mówienia jednocześnie.</b> Gdy rozmówcy mówią jednocześnie dłużej niż 1,5 sekundy, pokazywany jest plan ogólny.</li>
+      <li><b>Ujęcia do 35 sekund.</b> Ujęcie dłuższe niż 35 sekund dostaje przebitkę trwającą 3,5 sekundy, która zaczyna się na końcu frazy.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="speed">
+  <div class="wrap">
+    <p class="eyebrow">Szybkość</p>
+    <h2>Jak szybki jest Multitrack Switcher?</h2>
+    <p class="lead">Multitrack Switcher przeanalizował oś czasu z dwóch kamer trwającą 2 godziny 25 minut w 6 sekund, gdy mikrofony były plikami WAV, i w około 80 sekund, gdy dźwięk trzeba było zdekodować z plików kamer. Wykonanie montażu zajęło mniej niż jedną dziesiątą sekundy.</p>
+    <div class="scroll narrow">
+      <table>
+        <thead><tr><th scope="col">Krok</th><th scope="col">Czas</th></tr></thead>
+        <tbody>
+          <tr><td>Pomiar dwóch mikrofonów w plikach WAV (48 kHz, 24 bity, po 1,25 GB)</td><td>po 3 s</td></tr>
+          <tr><td>Zamiast tego pomiar dźwięku AAC z dwóch plików kamer</td><td>od 30 do 40 s każdy</td></tr>
+          <tr><td>Zaplanowanie 483 zmian kamery</td><td>Natychmiast</td></tr>
+          <tr><td><b>Od naciśnięcia Analizuj do gotowego planu, mikrofony w plikach WAV</b></td><td><b>6 s</b></td></tr>
+          <tr><td><b>Od naciśnięcia Analizuj do gotowego planu, dźwięk w plikach kamer</b></td><td><b>od 63 do 81 s</b></td></tr>
+          <tr><td>Wypróbowanie innego tempa lub stylu przebitek</td><td>Natychmiast; dźwięk nie jest mierzony ponownie</td></tr>
+          <tr><td><b>Zmontuj</b>: 966 cięć na dwóch ścieżkach kamer, 484 przełączone klipy</td><td><b>Poniżej 0,1 s</b></td></tr>
+          <tr><td>DaVinci Resolve importuje zmontowaną oś czasu (968 klipów)</td><td>Około 1 s</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Jak to zmierzono: <time datetime="2026-12-25">25 grudnia 2026</time>, na stronie Multitrack Switcher 1.0.0 w Chrome 159 i w darmowym DaVinci Resolve 21.2.2, na MacBooku Pro z M3 Max. Oś czasu jest testowa, to nie prawdziwy odcinek: 2 godz. 25 min, 24 kl./s, dwie kamery i dwa mikrofony, złożona przez powtarzanie trzyminutowej rozmowy testowej. Czasy strony liczono od naciśnięcia przycisku do wyniku; import zmierzono wewnątrz Resolve. Nic nie jest renderowane: panel odczytuje próbki dźwięku z twoich plików, dlatego skompresowany dźwięk, który trzeba najpierw zdekodować, zajmuje więcej czasu.</p>
+  </div>
+</section>
+
+<section class="alt" id="compare">
+  <div class="wrap">
+    <p class="eyebrow">Multitrack Switcher a AutoPod</p>
+    <h2>Czym Multitrack Switcher różni się od AutoPod?</h2>
+    <p class="lead">Multitrack Switcher jest darmowy, ma otwarty kod i działa z aktualnym darmowym DaVinci Resolve; AutoPod kosztuje $29 miesięcznie, a w darmowym Resolve wymaga wersji 19.0.3 lub starszej. Oba automatycznie montują wielokamerowe podcasty. AutoPod ma też narzędzia do klipów do mediów społecznościowych i jump cutów; Multitrack Switcher robi tylko montaż wielokamerowy.</p>
+    <div class="scroll stack">
+      <table>
+        <thead><tr><th scope="col"></th><th scope="col" class="us">Multitrack Switcher</th><th scope="col">AutoPod</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Cena</th><td class="us" data-label="Multitrack Switcher">Za darmo</td><td class="them" data-label="AutoPod">$29 miesięcznie za licencję; 30-dniowy okres próbny w planie miesięcznym; jeden miesiąc w roku za darmo przy płatności rocznej</td></tr>
+          <tr><th scope="row">Koszt przez rok</th><td class="us" data-label="Multitrack Switcher">$0</td><td class="them" data-label="AutoPod">$348 w planie miesięcznym</td></tr>
+          <tr><th scope="row">Kod źródłowy</th><td class="us" data-label="Multitrack Switcher">Otwarty, Apache-2.0</td><td class="them" data-label="AutoPod">Zamknięty</td></tr>
+          <tr><th scope="row">Licencja</th><td class="us" data-label="Multitrack Switcher">Brak: bez klucza, bez konta, dowolna liczba komputerów</td><td class="them" data-label="AutoPod">Klucz licencji, jeden komputer na licencję</td></tr>
+          <tr><th scope="row">Darmowy DaVinci Resolve</th><td class="us" data-label="Multitrack Switcher">Tak, wersja 21, przez stronę internetową i pliki osi czasu</td><td class="them" data-label="AutoPod">"For the Free version you must be on Resolve 19.0.3 or earlier"</td></tr>
+          <tr><th scope="row">DaVinci Resolve Studio</th><td class="us" data-label="Multitrack Switcher">Wtyczka, jeszcze nie testowana w prawdziwym Resolve Studio; strona internetowa też działa</td><td class="them" data-label="AutoPod">"It works on all versions of Resolve Studio"</td></tr>
+          <tr><th scope="row">Sterowanie montażem</th><td class="us" data-label="Multitrack Switcher">Tempo, źródło przebitek, najkrótsze ujęcie, pomijane wtrącenia, wyprzedzenie cięcia, plan ogólny przy mówieniu jednocześnie, moment i długość przebitki, czułość na mowę, tłumienie cudzego głosu</td><td class="them" data-label="AutoPod">Jego strona wymienia metodę montażu, częstotliwość planów ogólnych i zapisane ustawienia</td></tr>
+          <tr><th scope="row">Jak nakładany jest montaż</th><td class="us" data-label="Multitrack Switcher">Nowa oś czasu: pocięte ścieżki kamer, z kamerami poza kadrem wyłączonymi lub usuniętymi; albo klip wielokamerowy przełączający kamery; albo tylko znaczniki</td><td class="them" data-label="AutoPod">Nie opisano na jego stronie o Resolve</td></tr>
+          <tr><th scope="row">Szybkość</th><td class="us" data-label="Multitrack Switcher">Oś czasu 2 godz. 25 min: 6 s na analizę z mikrofonami w plikach WAV, poniżej 0,1 s na montaż (<a href="#speed">zmierzono</a>)</td><td class="them" data-label="AutoPod">Brak opublikowanych danych</td></tr>
+          <tr><th scope="row">Układy kamer</th><td class="us" data-label="Multitrack Switcher">Dowolna liczba kamer i mikrofonów; każda kamera to ujęcie jednego rozmówcy albo plan ogólny</td><td class="them" data-label="AutoPod">Do 10 kamer i 10 mikrofonów</td></tr>
+          <tr><th scope="row">Inne programy montażowe</th><td class="us" data-label="Multitrack Switcher">Adobe Premiere Pro, jako <a href="https://it-beard.github.io/multitrack-switcher/pl/">osobna wtyczka</a></td><td class="them" data-label="AutoPod">Adobe Premiere Pro</td></tr>
+          <tr><th scope="row">Inne narzędzia</th><td class="us" data-label="Multitrack Switcher">Brak: robi montaż wielokamerowy i nic więcej</td><td class="them" data-label="AutoPod">Jego strona z cennikiem wymienia też Social Clip Creator i Jump Cut Editor</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Wybierz Multitrack Switcher, jeśli montujesz w darmowym DaVinci Resolve, chcesz montażu wielokamerowego bez subskrypcji, chcesz widzieć i regulować to, jak zapadają decyzje o cięciach, albo chcesz móc zmienić samo narzędzie. AutoPod pasuje lepiej, jeśli potrzebujesz jego narzędzi do klipów społecznościowych i jump cutów albo chcesz wtyczki do Resolve Studio sprawdzonej w produkcji.</p>
+    <p class="small">Źródła: kolumna AutoPod pochodzi ze <a href="https://www.autopod.fm/pricing">strony z cennikiem</a>, <a href="https://www.autopod.fm/">strony głównej</a> i <a href="https://www.autopod.fm/davinci-resolve">strony o DaVinci Resolve</a> AutoPod w stanie z <time datetime="2026-12-25">25 grudnia 2026</time>; dwa zdania w cudzysłowie są cytatami ze strony o DaVinci Resolve, a $348 to dwanaście miesięcznych płatności po $29. Multitrack Switcher jest niezależnym projektem i nie jest powiązany z AutoPod.</p>
+  </div>
+</section>
+
+<section id="settings">
+  <div class="wrap">
+    <p class="eyebrow">Ustawienia</p>
+    <h2>Co można ustawić w Multitrack Switcher?</h2>
+    <p class="lead">Multitrack Switcher ma trzy ustawienia tempa — „Spokojne”, „Zrównoważone” i „Żywe” — oraz dziewięć parametrów za nimi. Zmiana któregokolwiek od razu przerysowuje plan.</p>
+    <div class="split">
+      <figure class="figure narrow">
+        <img src="../images/panel-settings.pl.png" width="860" height="978" loading="lazy" decoding="async" alt="Dostrajanie w Multitrack Switcher: najkrótsze ujęcie, pomijane wtrącenia, wyprzedzenie cięcia, plan ogólny przy mówieniu jednocześnie, moment i długość przebitki, czułość na mowę i tłumienie cudzego głosu">
+      </figure>
+      <div class="scroll grow stack">
+        <table class="compact">
+          <thead><tr><th scope="col">Ustawienie</th><th scope="col">Domyślnie</th><th scope="col">Co robi</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Ustawienie">Przebitki</td><td data-label="Domyślnie">Inny rozmówca i plan ogólny</td><td data-label="Co robi">Co pokazać podczas długiego ujęcia: innego rozmówcę (tego, który słucha), plan ogólny, oba na zmianę albo nic</td></tr>
+            <tr><td data-label="Ustawienie">Najkrótsze ujęcie</td><td data-label="Domyślnie">2 s</td><td data-label="Co robi">Żadne ujęcie nie jest krótsze</td></tr>
+            <tr><td data-label="Ustawienie">Pomijaj wtrącenia krótsze niż</td><td data-label="Domyślnie">1 s</td><td data-label="Co robi">„Aha” albo śmiech nie powodują cięcia</td></tr>
+            <tr><td data-label="Ustawienie">Cięcie przed pierwszym słowem o</td><td data-label="Domyślnie">150 ms</td><td data-label="Co robi">Cięcia wypadają tuż przed tym, jak rozmówca zaczyna mówić</td></tr>
+            <tr><td data-label="Ustawienie">Plan ogólny, gdy mówią jednocześnie dłużej niż</td><td data-label="Domyślnie">1,5 s</td><td data-label="Co robi">Mówienie jednocześnie dłuższe niż ta wartość przechodzi na plan ogólny; 0 to wyłącza</td></tr>
+            <tr><td data-label="Ustawienie">Przebitka, gdy ujęcie trwa dłużej niż</td><td data-label="Domyślnie">35 s</td><td data-label="Co robi">Jak długo może trwać jedno ujęcie</td></tr>
+            <tr><td data-label="Ustawienie">Długość przebitki</td><td data-label="Domyślnie">3,5 s</td><td data-label="Co robi">Jak długo trwa przebitka</td></tr>
+            <tr><td data-label="Ustawienie">Czułość na mowę</td><td data-label="Domyślnie">0 dB (automatycznie)</td><td data-label="Co robi">Zwiększ, jeśli cicha mowa jest pomijana</td></tr>
+            <tr><td data-label="Ustawienie">Tłumienie cudzego głosu</td><td data-label="Domyślnie">6 dB</td><td data-label="Co robi">O ile głośniejszy musi być głos na własnym mikrofonie</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="small">Ustawienie „Spokojne” daje najkrótsze ujęcie 3,5 s i przebitkę po 50 s; „Zrównoważone” — 2 s i 35 s; „Żywe” — 1,2 s i 20 s. Przy cięciu ścieżek kamer kamery, których nie ma w kadrze, są wyłączane albo usuwane, zależnie od twojego wyboru. Panel mówi po angielsku, po białorusku (cyrylicą lub łacinką) i po polsku: otwiera się po angielsku, a przełącza go pole Language · Мова · Język na dole panelu. Nazwy przycisków i ustawień podano tu tak, jak wyglądają w polskim panelu.</p>
+  </div>
+</section>
+
+<section class="alt" id="install">
+  <div class="wrap">
+    <p class="eyebrow">Instalacja</p>
+    <h2>Jak zainstalować Multitrack Switcher dla DaVinci Resolve?</h2>
+    <p class="lead">W darmowym DaVinci Resolve nie trzeba nic instalować: otwórz stronę. W DaVinci Resolve Studio skopiuj folder wtyczki do folderu wtyczek Resolve i uruchom Resolve ponownie.</p>
+    <h3 class="group">Darmowy DaVinci Resolve</h3>
+    <div class="install">
+      <div class="card"><div class="n">KROK 1</div><h3>Wyeksportuj oś czasu</h3><p>W Resolve wybierz <kbd>File &gt; Export &gt; Timeline…</kbd> i typ pliku <b>DaVinci Resolve Timeline Files (*.drt)</b>.</p></div>
+      <div class="card"><div class="n">KROK 2</div><h3>Otwórz stronę</h3><p>Przeciągnij plik <code>.drt</code> i pliki multimedialne na <a href="../app/?lang=pl">stronę</a>, naciśnij <b>Analizuj</b>, a potem <b>Zmontuj</b>. Nic nie jest nigdzie wysyłane.</p></div>
+      <div class="card"><div class="n">KROK 3</div><h3>Zaimportuj montaż</h3><p>W tym samym projekcie wybierz <kbd>File &gt; Import &gt; Timeline…</kbd> i wskaż plik, który dała ci strona.</p></div>
+    </div>
+    <h3 class="group">DaVinci Resolve Studio</h3>
+    <div class="install">
+      <div class="card"><div class="n">KROK 1</div><h3>Pobierz wtyczkę</h3><p>Pobierz <code>multitrack-switcher-resolve-studio-<span data-version>1.0.0</span>.zip</code> z <a href="https://github.com/it-beard/multitrack-switcher-davinci/releases/latest">najnowszego wydania</a> na GitHubie i rozpakuj go.</p></div>
+      <div class="card"><div class="n">KROK 2</div><h3>Skopiuj jeden folder</h3><p>Przenieś <code>com.itbeard.multitrackswitcher</code> do folderu <b>Workflow Integration Plugins</b> w Resolve i uruchom Resolve ponownie. Gdzie jest ten folder, mówi <a href="https://github.com/it-beard/multitrack-switcher-davinci/blob/main/README.pl.md#davinci-resolve-studio">README</a>.</p></div>
+      <div class="card"><div class="n">KROK 3</div><h3>Otwórz panel</h3><p>W Resolve Studio wybierz <kbd>Workspace &gt; Workflow Integrations &gt; Multitrack Switcher</kbd>.</p></div>
+    </div>
+    <p class="note">Strona jest testowana w Chrome na macOS z darmowym DaVinci Resolve 21.2.2. Żeby odczytać dźwięk z plików kamer (AAC w MOV lub MP4), potrzebuje przeglądarki, która potrafi zdekodować dla niej dźwięk, takiej jak Chrome lub Edge; pliki WAV działają w każdej aktualnej przeglądarce. Wtyczka do Studio jest objęta testami automatycznymi, ale nie była jeszcze wypróbowana w prawdziwym Resolve Studio, a żadnej z edycji nie testowano na Windows. Pełna instrukcja i rozwiązywanie problemów są w <a href="https://github.com/it-beard/multitrack-switcher-davinci/blob/main/README.pl.md">README na GitHubie</a>.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <p class="eyebrow">Pytania</p>
+    <h2>Najczęstsze pytania</h2>
+    <div class="faq">
+      <details open><summary>Czy istnieje darmowe narzędzie do automatycznego montażu wielokamerowego dla DaVinci Resolve?</summary><p>Tak. Multitrack Switcher jest darmowy, ma otwarty kod i automatycznie montuje wielokamerowe podcasty dla DaVinci Resolve 21, także dla darmowej edycji.</p></details>
+      <details><summary>Czy Multitrack Switcher działa z darmowym DaVinci Resolve?</summary><p>Tak. Darmową edycję obsługuje strona internetowa: eksportujesz oś czasu jako plik .drt, strona ją montuje, a ty importujesz wynik. Nie potrzebujesz DaVinci Resolve Studio.</p></details>
+      <details><summary>Dlaczego darmowa edycja to strona internetowa, a nie wtyczka?</summary><p>Bo darmowy DaVinci Resolve nie uruchamia już wtyczek ani zewnętrznych skryptów. Panele otwierane przez skrypty przestały w nim działać w wersji 19.1, a sterowanie z innych programów w wersji 21.1; do jednego i drugiego potrzeba teraz Resolve Studio. Darmowy Resolve nadal potrafi eksportować i importować osie czasu, więc montaż podróżuje w pliku osi czasu. Strona internetowa nie wymaga instalacji i działa w całości w twojej przeglądarce.</p></details>
+      <details><summary>Czy istnieje darmowa alternatywa dla AutoPod dla DaVinci Resolve?</summary><p>Tak, do montażu wielokamerowego. Multitrack Switcher to darmowe narzędzie open source, które automatycznie montuje wielokamerowe podcasty dla DaVinci Resolve 21 i w odróżnieniu od AutoPod działa z aktualną darmową edycją.</p></details>
+      <details><summary>Czy Multitrack Switcher naprawdę jest darmowy? Gdzie jest haczyk?</summary><p>Tak. Multitrack Switcher jest udostępniany na licencji Apache-2.0 i nie ma płatnej wersji, konta ani klucza licencji. Haczykiem jest jego zakres: robi tylko montaż wielokamerowy, w darmowym Resolve działa przez eksport i import, a wtyczka do Studio nie była jeszcze testowana w prawdziwym Resolve Studio.</p></details>
+      <details><summary>Jaka jest różnica między Multitrack Switcher a AutoPod?</summary><p>Multitrack Switcher jest darmowy, ma otwarty kod i robi jedną rzecz, automatyczny montaż wielokamerowy, z dziewięcioma regulowanymi parametrami i podglądem montażu. Działa z darmowym DaVinci Resolve 21. AutoPod to płatna wtyczka za $29 miesięcznie, która działa w Resolve Studio, a w darmowym Resolve do wersji 19.0.3; jego strona z cennikiem wymienia też Social Clip Creator i Jump Cut Editor.</p></details>
+      <details><summary>Ile kosztuje AutoPod w porównaniu z Multitrack Switcher?</summary><p>AutoPod kosztuje $29 miesięcznie, czyli $348 przez rok płatności miesięcznych, według jego strony z cennikiem z 25 grudnia 2026. Multitrack Switcher nic nie kosztuje.</p></details>
+      <details><summary>Jak automatycznie przełączać kamery w DaVinci Resolve?</summary><p>Wyeksportuj zsynchronizowaną oś czasu jako plik .drt, przeciągnij go na stronę Multitrack Switcher razem z plikami multimedialnymi, zaznacz ścieżki mikrofonów, naciśnij Analizuj, a potem Zmontuj, i zaimportuj plik, który dostaniesz. W Resolve Studio wtyczka robi to samo bez plików.</p></details>
+      <details><summary>Ile trwa automatyczny montaż dwugodzinnego wielokamerowego podcastu?</summary><p>Kilka sekund, gdy mikrofony są plikami WAV: analiza osi czasu trwającej 2 godziny 25 minut, z dwiema kamerami i dwoma mikrofonami, zajęła 6 sekund, a montaż mniej niż jedną dziesiątą sekundy, na MacBooku Pro z M3 Max. Gdy dźwięk trzeba zdekodować z plików kamer, analiza zajęła około 80 sekund.</p></details>
+      <details><summary>Z którymi wersjami DaVinci Resolve działa Multitrack Switcher?</summary><p>Multitrack Switcher jest napisany dla DaVinci Resolve 21 i przetestowany z darmowym DaVinci Resolve 21.2.2. Starsze wersje zapisują pliki osi czasu inaczej i nie były testowane.</p></details>
+      <details><summary>Czy Multitrack Switcher działa z Premiere Pro, Final Cut Pro lub CapCut?</summary><p>Dla Adobe Premiere Pro jest osobna wtyczka z tym samym silnikiem, Multitrack Switcher dla Premiere Pro. Final Cut Pro i CapCut nie są obsługiwane.</p></details>
+      <details><summary>Czy Multitrack Switcher działa na Windows?</summary><p>Strona to zwykła strona internetowa i działa wszędzie tam, gdzie działa aktualna przeglądarka; przetestowano ją w Chrome na macOS. Wtyczka do Studio jest napisana dla macOS i Windows, ale nie była testowana na Windows.</p></details>
+      <details><summary>Jakie pliki audio odczytuje Multitrack Switcher?</summary><p>Pliki WAV oraz pliki MOV, MP4 i M4A z dźwiękiem nieskompresowanym lub AAC. W każdym innym przypadku, na przykład MP3, MXF albo formatów RAW z kamer, wyeksportuj ten mikrofon jako plik WAV i wskaż go przyciskiem Użyj WAV….</p></details>
+      <details><summary>Ile kamer i rozmówców obsługuje Multitrack Switcher?</summary><p>Multitrack Switcher nie ma stałego limitu. Każda ścieżka mikrofonu może być rozmówcą, a każda ścieżka wideo kamerą. Kilka kamer może pokazywać tego samego rozmówcę, a każda kamera to albo ujęcie jednego rozmówcy, albo plan ogólny wszystkich.</p></details>
+      <details><summary>Czy potrzebuję jednego mikrofonu na osobę?</summary><p>Tak. Multitrack Switcher decyduje, porównując mikrofony, więc osób, które dzielą jeden mikrofon, albo jednej zmiksowanej ścieżki nie da się rozróżnić. Mikrofony, które łapią nawzajem swoje głosy, nie są problemem.</p></details>
+      <details><summary>Czy Multitrack Switcher działa z nagraniami zdalnymi?</summary><p>Tak, o ile każdy uczestnik jest na twojej osi czasu osobną ścieżką wideo i audio. Multitrack Switcher potrzebuje jednej ścieżki mikrofonu na osobę.</p></details>
+      <details><summary>Czy Multitrack Switcher używa AI lub usługi w chmurze?</summary><p>Nie. Multitrack Switcher mierzy, jak głośny jest każdy mikrofon, i stosuje reguły montażu, wszystko na twoim własnym komputerze. Działa bez internetu i za każdym razem daje ten sam montaż.</p></details>
+      <details><summary>Czy mój dźwięk jest gdzieś wysyłany?</summary><p>Nie. Strona odczytuje twoje pliki w twojej przeglądarce i po załadowaniu nie ma prawa wykonać żadnego zapytania sieciowego. Wtyczka do Studio odczytuje pliki z twojego dysku; jej jedyne zapytanie sieciowe to sprawdzenie nowej wersji na GitHubie.</p></details>
+      <details><summary>Czy Multitrack Switcher zmienia moją oryginalną oś czasu?</summary><p>Nie. Montaż to zawsze nowa oś czasu. W darmowym Resolve nawet znaczniki trafiają na kopię; w Resolve Studio przycisk Tylko znaczniki dodaje je do osi czasu, która była analizowana.</p></details>
+      <details><summary>Jak zaktualizować lub usunąć Multitrack Switcher?</summary><p>Strona to zawsze najnowsza wersja. Wtyczka do Studio przy uruchomieniu sprawdza na GitHubie, czy jest nowa wersja, i pokazuje baner; zastępujesz jej folder nowym. Aby usunąć wtyczkę, usuń folder com.itbeard.multitrackswitcher z folderu Workflow Integration Plugins.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <h2>Przestań przełączać kamery ręcznie</h2>
+    <p class="lead">Wyeksportuj oś czasu następnego odcinka, przeciągnij ją na stronę i zobacz montaż, zanim się na niego zdecydujesz.</p>
+    <div class="cta">
+      <a class="btn primary" href="../app/?lang=pl">Otwórz dla darmowego Resolve</a>
+      <a class="btn ghost" href="https://github.com/it-beard/multitrack-switcher-davinci">Daj gwiazdkę na GitHubie</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Multitrack Switcher to projekt open source na <a href="https://github.com/it-beard/multitrack-switcher-davinci/blob/main/LICENSE">licencji Apache-2.0</a>. <a href="https://github.com/it-beard/multitrack-switcher-davinci">Kod źródłowy</a> · <a href="https://github.com/it-beard/multitrack-switcher-davinci/releases">Wydania</a> · <a href="https://github.com/it-beard/multitrack-switcher-davinci/issues">Zgłoszenia</a> · <a href="https://it-beard.github.io/multitrack-switcher/pl/">Dla Premiere Pro</a> · <a href="../llms.txt">llms.txt</a> · <!-- language-links --><a href="../" lang="en" hreflang="en">English</a> · <a href="../be/" lang="be" hreflang="be">Беларуская</a> · <a href="../be-latn/" lang="be-Latn" hreflang="be-Latn">Łacinka</a><!-- /language-links --></p>
+    <p>Ta strona opisuje wersję <span data-version>1.0.0</span> i była ostatnio aktualizowana <time datetime="2026-12-25">25 grudnia 2026</time>.</p>
+    <p>DaVinci Resolve i Blackmagic Design są znakami towarowymi Blackmagic Design Pty. Ltd. Adobe i Premiere Pro są znakami towarowymi Adobe Inc. AutoPod jest znakiem towarowym swojego właściciela. Ten projekt nie jest z nimi powiązany, nie jest przez nie sponsorowany ani zatwierdzony.</p>
+  </div>
+</footer>
+
+<script src="../site.js" defer></script>
+</body>
+</html>

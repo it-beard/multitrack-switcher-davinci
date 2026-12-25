@@ -1,0 +1,54 @@
+{
+  "name": "multitrack-switcher-davinci",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Automatic multicam editing for DaVinci Resolve: cuts multi-camera podcasts and interviews by who is speaking, in the free Resolve and in Resolve Studio",
+  "keywords": [
+    "davinci-resolve",
+    "resolve-studio",
+    "multicam",
+    "podcast",
+    "video-editing",
+    "autopod-alternative",
+    "workflow-integration",
+    "automatic-editing"
+  ],
+  "homepage": "https://it-beard.github.io/multitrack-switcher-davinci/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/it-beard/multitrack-switcher-davinci.git"
+  },
+  "bugs": {
+    "url": "https://github.com/it-beard/multitrack-switcher-davinci/issues"
+  },
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=23.6"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "test:browser": "node --test \"test/browser/*.browser.ts\"",
+    "build": "node scripts/build.ts",
+    "package": "node scripts/package.ts",
+    "plugin:install": "node scripts/install.ts",
+    "plugin:remove": "node scripts/install.ts --remove",
+    "release": "node scripts/release.ts",
+    "pictures": "node scripts/pictures.ts",
+    "site:sync": "node scripts/site-sync.ts",
+    "upstream": "node scripts/upstream.ts",
+    "fixture": "node scripts/fixture.ts",
+    "test-media": "node scripts/test-media.ts"
+  },
+  "dependencies": {
+    "fflate": "^0.8.4",
+    "fzstd": "^0.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "electron": "^45.8.2",
+    "esbuild": "^0.25.12",
+    "typescript": "^5.9.3"
+  }
+}

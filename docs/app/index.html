@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Multitrack Switcher: Automatic Multicam for Free DaVinci Resolve</title>
+    <meta name="description" content="Automatic multicam editing for the free DaVinci Resolve: drop the exported timeline here and get it back cut to whoever is talking. Your files stay with you." />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'" />
+    <link rel="canonical" href="https://it-beard.github.io/multitrack-switcher-davinci/app/" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <meta name="theme-color" content="#1c1c21" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Multitrack Switcher for DaVinci Resolve" />
+    <meta property="og:title" content="Multitrack Switcher: Automatic Multicam for Free DaVinci Resolve" />
+    <meta property="og:description" content="Automatic multicam editing for the free DaVinci Resolve: drop the exported timeline here and get it back cut to whoever is talking. Your files stay with you." />
+    <meta property="og:url" content="https://it-beard.github.io/multitrack-switcher-davinci/app/" />
+    <meta property="og:image" content="https://it-beard.github.io/multitrack-switcher-davinci/images/social-preview.png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Multitrack Switcher: Automatic Multicam for Free DaVinci Resolve" />
+    <meta name="twitter:description" content="Automatic multicam editing for the free DaVinci Resolve: drop the exported timeline here and get it back cut to whoever is talking. Your files stay with you." />
+    <meta name="twitter:image" content="https://it-beard.github.io/multitrack-switcher-davinci/images/social-preview.png" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Multitrack Switcher for DaVinci Resolve",
+  "description": "Automatic multicam editing for the free DaVinci Resolve: drop the exported timeline here and get it back cut to whoever is talking. Your files stay with you.",
+  "url": "https://it-beard.github.io/multitrack-switcher-davinci/app/",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any, in a current web browser",
+  "browserRequirements": "A current browser; Chrome or Edge to read AAC sound inside MOV and MP4 files",
+  "softwareVersion": "1.0.0",
+  "isAccessibleForFree": true,
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "inLanguage": [
+    "en",
+    "be",
+    "be-Latn",
+    "pl"
+  ],
+  "softwareHelp": {
+    "@type": "CreativeWork",
+    "url": "https://it-beard.github.io/multitrack-switcher-davinci/"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+    </script>
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./index.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="title">Multitrack Switcher</div>
+      <div class="subtitle">DaVinci Resolve</div>
+      <div class="spacer"></div>
+      <a id="guide" class="guide page-only" href="../">Help</a>
+      <span id="version" class="muted"></span>
+      <button id="check-update" class="quiet studio-only" title="Check for updates">Updates</button>
+    </header>
+
+    <div id="update-banner" class="banner hidden">
+      <div id="update-text"></div>
+      <div class="row">
+        <button id="update-get" class="cta">Get the update</button>
+        <button id="update-notes" class="quiet">What is new</button>
+      </div>
+    </div>
+
+    <main id="content">
+      <section id="timeline-section">
+        <div class="section-head">
+          <h2 id="t-timeline">Timeline</h2>
+          <div class="spacer"></div>
+          <button id="refresh" class="quiet studio-only" title="Read the open timeline again">Refresh</button>
+          <button id="choose-timeline" class="quiet page-only">Choose timeline file…</button>
+        </div>
+        <div id="drop" class="drop page-only">
+          <div id="t-drop">In Resolve choose File &gt; Export &gt; Timeline…, pick the type “DaVinci Resolve Timeline Files (*.drt)”, and drop the file here.</div>
+        </div>
+        <div id="timeline-info" class="muted"></div>
+        <div id="mode-row" class="field hidden">
+          <label for="mode" id="t-mode">Cut</label>
+          <select id="mode"></select>
+        </div>
+        <div id="clip-row" class="field hidden">
+          <label for="clip" id="t-clip">Multicam clip</label>
+          <select id="clip"></select>
+        </div>
+        <div id="mode-hint" class="hint hidden"></div>
+      </section>
+
+      <section id="media" class="hidden">
+        <div class="section-head">
+          <h2 id="t-media">Media files</h2>
+          <div class="spacer"></div>
+          <button id="add-files" class="quiet">Add files…</button>
+          <button id="add-folder" class="quiet">Add folder…</button>
+        </div>
+        <div id="t-media-hint" class="hint">The microphones are measured in your own files, on this computer. Nothing is uploaded.</div>
+        <div id="media-list"></div>
+        <div id="media-status" class="muted"></div>
+      </section>
+
+      <section id="mapping" class="hidden">
+        <h2 id="t-microphones">Microphones</h2>
+        <div id="t-microphones-hint" class="hint">Tick every audio track that carries one person's microphone.</div>
+        <div id="microphones"></div>
+        <h2 id="t-cameras">Cameras</h2>
+        <div id="t-cameras-hint" class="hint">Say who is in each camera's picture.</div>
+        <div id="cameras"></div>
+      </section>
+
+      <section id="style" class="hidden">
+        <h2 id="t-style">Style</h2>
+        <div class="field">
+          <label for="pace" id="t-pace">Pace</label>
+          <select id="pace">
+            <option value="calm">Calm</option>
+            <option value="balanced">Balanced</option>
+            <option value="lively">Lively</option>
+            <option value="custom">Custom</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cutawaySource" id="t-cutawaySource">Cutaways</label>
+          <select id="cutawaySource">
+            <option value="off">Off</option>
+            <option value="mixed">Other speaker and wide shot</option>
+            <option value="listener">Other speaker</option>
+            <option value="wide">Wide shot</option>
+          </select>
+        </div>
+        <button id="advanced-toggle" class="disclosure" aria-expanded="false" aria-controls="advanced">▸ Fine tuning</button>
+        <div id="advanced" class="hidden">
+          <div class="field"><label for="minShotSec" id="t-minShotSec">Shortest shot</label><input id="minShotSec" type="number" min="0.5" max="20" step="0.1" /><span id="u-minShotSec" class="unit">s</span></div>
+          <div class="field"><label for="minTalkSec" id="t-minTalkSec">Ignore remarks shorter than</label><input id="minTalkSec" type="number" min="0.2" max="10" step="0.1" /><span id="u-minTalkSec" class="unit">s</span></div>
+          <div class="field"><label for="cutLeadMs" id="t-cutLeadMs">Cut ahead of the first word</label><input id="cutLeadMs" type="number" min="0" max="1000" step="10" /><span id="u-cutLeadMs" class="unit">ms</span></div>
+          <div class="field"><label for="overlapMinSec" id="t-overlapMinSec">Wide shot when people talk over each other for</label><input id="overlapMinSec" type="number" min="0" max="20" step="0.1" /><span id="u-overlapMinSec" class="unit">s (0 = never)</span></div>
+          <div class="field"><label for="maxShotSec" id="t-maxShotSec">Cutaway when a shot is longer than</label><input id="maxShotSec" type="number" min="5" max="600" step="1" /><span id="u-maxShotSec" class="unit">s</span></div>
+          <div class="field"><label for="cutawaySec" id="t-cutawaySec">Cutaway length</label><input id="cutawaySec" type="number" min="1" max="40" step="0.1" /><span id="u-cutawaySec" class="unit">s</span></div>
+          <div class="field"><label for="sensitivityDb" id="t-sensitivityDb">Speech sensitivity</label><input id="sensitivityDb" type="number" min="-20" max="20" step="1" /><span id="u-sensitivityDb" class="unit">dB (0 = automatic)</span></div>
+          <div class="field"><label for="bleedMarginDb" id="t-bleedMarginDb">Microphone bleed rejection</label><input id="bleedMarginDb" type="number" min="0" max="20" step="1" /><span id="u-bleedMarginDb" class="unit">dB</span></div>
+          <div class="row"><button id="reset-settings" class="quiet">Reset to defaults</button></div>
+        </div>
+      </section>
+
+      <section id="run" class="hidden">
+        <div class="row">
+          <button id="analyze" class="cta">Analyze</button>
+          <button id="cancel" class="secondary hidden">Cancel</button>
+          <button id="remeasure" class="quiet hidden" title="Read and measure the audio again">Measure audio again</button>
+        </div>
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+        <div id="progress" class="progress hidden"><div id="progress-bar"></div></div>
+      </section>
+
+      <section id="preview" class="hidden">
+        <h2 id="t-plan">Plan</h2>
+        <div id="stats" class="muted"></div>
+        <div id="timeline"></div>
+        <div id="speakers" class="muted"></div>
+
+        <div id="output-row" class="field studio-only">
+          <label for="output" id="t-output">Result</label>
+          <select id="output">
+            <option value="import">New timeline in this project</option>
+            <option value="file">Timeline file (.drt)</option>
+          </select>
+        </div>
+        <div id="output-tracks" class="field hidden">
+          <label for="offScreen" id="t-offScreen">Unused angles</label>
+          <select id="offScreen">
+            <option value="disable">Disable</option>
+            <option value="delete">Delete</option>
+          </select>
+        </div>
+        <div class="row">
+          <button id="apply" class="cta">Cut it</button>
+          <button id="markers" class="secondary">Markers only</button>
+        </div>
+        <div id="apply-hint" class="hint"></div>
+      </section>
+
+      <section id="log-section">
+        <div class="section-head">
+          <h2 id="t-log">Log</h2>
+          <div class="spacer"></div>
+          <button id="copy-log" class="quiet">Copy</button>
+        </div>
+        <div id="log"></div>
+      </section>
+
+      <section id="language-section">
+        <div class="field">
+          <!-- In several languages at once: this is the one label that has to be found by someone who cannot read the others. -->
+          <label for="language">Language · Мова · Język</label>
+          <select id="language">
+            <option value="en">English</option>
+            <option value="be">Беларуская</option>
+            <option value="be-Latn">Łacinka</option>
+            <option value="pl">Polski</option>
+          </select>
+        </div>
+      </section>
+    </main>
+
+    <!-- Never shown: the buttons above open them. -->
+    <input id="timeline-input" class="hidden" type="file" accept=".drt" tabindex="-1" aria-hidden="true" />
+    <input id="media-input" class="hidden" type="file" multiple tabindex="-1" aria-hidden="true" />
+    <input id="folder-input" class="hidden" type="file" webkitdirectory tabindex="-1" aria-hidden="true" />
+    <input id="wav-input" class="hidden" type="file" accept=".wav,.mov,.mp4,.m4a,audio/wav,video/quicktime,video/mp4,audio/mp4" tabindex="-1" aria-hidden="true" />
+  </body>
+</html>
