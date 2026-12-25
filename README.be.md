@@ -1,5 +1,10 @@
 <h1 align="center">Multitrack Switcher для DaVinci Resolve<br><sub>Бясплатны аўтаматычны шматкамерны мантаж з адкрытым кодам, і ў бясплатным Resolve таксама</sub></h1>
 
+<p align="center">
+  <a href="https://github.com/it-beard/multitrack-switcher/blob/main/README.be.md"><img src="docs/images/premiere.svg" alt="Multitrack Switcher · Premiere Pro ↗"></a>
+  <img src="docs/images/resolve.svg" alt="Бягучы рэдактар — DaVinci Resolve">
+</p>
+
 <p align="center"><a href="README.md">English</a> · <b>Беларуская</b> · <a href="README.be-latn.md">Łacinka</a> · <a href="README.pl.md">Polski</a></p>
 
 <p align="center">
@@ -24,7 +29,7 @@ Multitrack Switcher для DaVinci Resolve — гэта бясплатны ін�
 
 Ён існуе ў двух варыянтах з адным рухавіком. Для **бясплатнага DaVinci Resolve** гэта [вэб-старонка](https://it-beard.github.io/multitrack-switcher-davinci/app/?lang=be): вы экспартуеце таймлайн з Resolve, перацягваеце яго на старонку і імпартуеце змантаваны таймлайн назад. Для **DaVinci Resolve Studio** гэта плагін, які робіць тое самае ўнутры Resolve дзвюма кнопкамі. Абодва працуюць на вашым камп'ютары, нічога не каштуюць, іх зыходны код апублікаваны пад ліцэнзіяй Apache-2.0, і ім не патрэбны ні ўліковы запіс, ні ліцэнзійны ключ.
 
-Гэта адпаведнік [Multitrack Switcher для Adobe Premiere Pro](https://github.com/it-beard/multitrack-switcher) для DaVinci Resolve, і мантаж ён робіць такі самы.
+Гэта адпаведнік [Multitrack Switcher для Adobe Premiere Pro](https://github.com/it-beard/multitrack-switcher/blob/main/README.be.md) для DaVinci Resolve, і мантаж ён робіць такі самы.
 
 **[Адкрыць старонку для бясплатнага Resolve](https://it-beard.github.io/multitrack-switcher-davinci/app/?lang=be)** · **[Спампаваць плагін для Studio](https://github.com/it-beard/multitrack-switcher-davinci/releases/latest)** · [Сайт](https://it-beard.github.io/multitrack-switcher-davinci/be/) · [Які варыянт?](#які-варыянт-мне-патрэбны) · [Хуткі старт](#хуткі-старт-як-змантаваць-выпуск) · [Налады](#што-можна-наладзіць-у-multitrack-switcher) · [Параўнанне з AutoPod](#чым-multitrack-switcher-адрозніваецца-ад-autopod) · [Хуткасць](#наколькі-хуткі-multitrack-switcher) · [Пытанні](#частыя-пытанні)
 
@@ -225,7 +230,7 @@ Multitrack Switcher бясплатны, мае адкрыты зыходны к�
 | Як робіцца мантаж | Новы таймлайн: дарожкі камер разрэзаны, а камеры па-за кадрам адключаны або выдалены; або шматкамерны кліп, які пераключае ракурсы; або толькі маркеры | На яго старонцы пра Resolve не апісана |
 | Хуткасць | Выпуск на 2 г 25 хв: 6 с на аналіз з мікрафонамі ў WAV, менш за 0,1 с на мантаж ([вымерана](#наколькі-хуткі-multitrack-switcher)) | Апублікаваных лічбаў няма |
 | Камеры | Любая колькасць камер і мікрафонаў; кожная камера — гэта план аднаго ўдзельніка або агульны план | Да 10 камер і 10 мікрафонаў |
-| Іншыя рэдактары | Adobe Premiere Pro, [асобным плагінам](https://github.com/it-beard/multitrack-switcher) | Adobe Premiere Pro |
+| Іншыя рэдактары | Adobe Premiere Pro, [асобным плагінам](https://github.com/it-beard/multitrack-switcher/blob/main/README.be.md) | Adobe Premiere Pro |
 | Іншыя інструменты | Няма: толькі шматкамерны мантаж і больш нічога | На яго старонцы цэн названы таксама Social Clip Creator і Jump Cut Editor |
 
 Выбірайце Multitrack Switcher, калі манціруеце ў бясплатным DaVinci Resolve, калі вам патрэбны шматкамерны мантаж без падпіскі, калі хочаце бачыць і наладжваць, як прымаюцца рашэнні, або мець магчымасць змяніць сам інструмент. AutoPod падыдзе лепш, калі вам патрэбны яго інструменты для кліпаў у сацсеткі і выразання паўз або плагін для Resolve Studio, ужо выпрабаваны ў рэальнай працы.
@@ -310,7 +315,7 @@ Multitrack Switcher напісаны для DaVinci Resolve 21 і правера
 
 ### Ці працуе Multitrack Switcher з Premiere Pro, Final Cut Pro або CapCut?
 
-Для Adobe Premiere Pro ёсць [асобны плагін](https://github.com/it-beard/multitrack-switcher) з тым самым рухавіком. Final Cut Pro і CapCut не падтрымліваюцца.
+Для Adobe Premiere Pro ёсць [асобны плагін](https://github.com/it-beard/multitrack-switcher/blob/main/README.be.md) з тым самым рухавіком. Final Cut Pro і CapCut не падтрымліваюцца.
 
 ### Ці працуе Multitrack Switcher на Windows?
 

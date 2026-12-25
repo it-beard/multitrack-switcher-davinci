@@ -1,6 +1,11 @@
 <!-- Made from README.be.md by scripts/site-sync.ts. Edit that file, then run "npm run site:sync". -->
 <h1 align="center">Multitrack Switcher dla DaVinci Resolve<br><sub>Biaspłatny aŭtamatyčny šmatkamierny mantaž z adkrytym kodam, i ŭ biaspłatnym Resolve taksama</sub></h1>
 
+<p align="center">
+  <a href="https://github.com/it-beard/multitrack-switcher/blob/main/README.be-latn.md"><img src="docs/images/premiere.svg" alt="Multitrack Switcher · Premiere Pro ↗"></a>
+  <img src="docs/images/resolve.svg" alt="Biahučy redaktar — DaVinci Resolve">
+</p>
+
 <p align="center"><a href="README.md">English</a> · <a href="README.be.md">Беларуская</a> · <b>Łacinka</b> · <a href="README.pl.md">Polski</a></p>
 
 <p align="center">
@@ -25,7 +30,7 @@ Multitrack Switcher dla DaVinci Resolve — heta biaspłatny instrumient z adkry
 
 Jon isnuje ŭ dvuch varyjantach z adnym ruchavikom. Dla **biaspłatnaha DaVinci Resolve** heta [veb-staronka](https://it-beard.github.io/multitrack-switcher-davinci/app/?lang=be-Latn): vy ekspartujecie tajmłajn z Resolve, pieraciahvajecie jaho na staronku i impartujecie zmantavany tajmłajn nazad. Dla **DaVinci Resolve Studio** heta płahin, jaki robić toje samaje ŭnutry Resolve dźviuma knopkami. Abodva pracujuć na vašym kampjutary, ničoha nie kaštujuć, ich zychodny kod apublikavany pad licenzijaj Apache-2.0, i im nie patrebny ni ŭlikovy zapis, ni licenzijny kluč.
 
-Heta adpaviednik [Multitrack Switcher dla Adobe Premiere Pro](https://github.com/it-beard/multitrack-switcher) dla DaVinci Resolve, i mantaž jon robić taki samy.
+Heta adpaviednik [Multitrack Switcher dla Adobe Premiere Pro](https://github.com/it-beard/multitrack-switcher/blob/main/README.be-latn.md) dla DaVinci Resolve, i mantaž jon robić taki samy.
 
 **[Adkryć staronku dla biaspłatnaha Resolve](https://it-beard.github.io/multitrack-switcher-davinci/app/?lang=be-Latn)** · **[Spampavać płahin dla Studio](https://github.com/it-beard/multitrack-switcher-davinci/releases/latest)** · [Sajt](https://it-beard.github.io/multitrack-switcher-davinci/be-latn/) · [Jaki varyjant?](#jaki-varyjant-mnie-patrebny) · [Chutki start](#chutki-start-jak-zmantavać-vypusk) · [Nałady](#što-možna-naładzić-u-multitrack-switcher) · [Paraŭnańnie z AutoPod](#čym-multitrack-switcher-adroźnivajecca-ad-autopod) · [Chutkaść](#nakolki-chutki-multitrack-switcher) · [Pytańni](#častyja-pytańni)
 
@@ -226,7 +231,7 @@ Multitrack Switcher biaspłatny, maje adkryty zychodny kod i pracuje ź ciapiera
 | Jak robicca mantaž | Novy tajmłajn: darožki kamier razrezany, a kamiery pa-za kadram adklučany abo vydaleny; abo šmatkamierny klip, jaki pieraklučaje rakursy; abo tolki markiery | Na jaho staroncy pra Resolve nie apisana |
 | Chutkaść | Vypusk na 2 h 25 chv: 6 s na analiz ź mikrafonami ŭ WAV, mienš za 0,1 s na mantaž ([vymierana](#nakolki-chutki-multitrack-switcher)) | Apublikavanych ličbaŭ niama |
 | Kamiery | Lubaja kolkaść kamier i mikrafonaŭ; kožnaja kamiera — heta płan adnaho ŭdzielnika abo ahulny płan | Da 10 kamier i 10 mikrafonaŭ |
-| Inšyja redaktary | Adobe Premiere Pro, [asobnym płahinam](https://github.com/it-beard/multitrack-switcher) | Adobe Premiere Pro |
+| Inšyja redaktary | Adobe Premiere Pro, [asobnym płahinam](https://github.com/it-beard/multitrack-switcher/blob/main/README.be-latn.md) | Adobe Premiere Pro |
 | Inšyja instrumienty | Niama: tolki šmatkamierny mantaž i bolš ničoha | Na jaho staroncy cen nazvany taksama Social Clip Creator i Jump Cut Editor |
 
 Vybirajcie Multitrack Switcher, kali mancirujecie ŭ biaspłatnym DaVinci Resolve, kali vam patrebny šmatkamierny mantaž biez padpiski, kali chočacie bačyć i naładžvać, jak prymajucca rašeńni, abo mieć mahčymaść źmianić sam instrumient. AutoPod padydzie lepš, kali vam patrebny jaho instrumienty dla klipaŭ u sacsietki i vyrazańnia paŭz abo płahin dla Resolve Studio, užo vyprabavany ŭ realnaj pracy.
@@ -311,7 +316,7 @@ Multitrack Switcher napisany dla DaVinci Resolve 21 i pravierany ź biaspłatnym
 
 ### Ci pracuje Multitrack Switcher z Premiere Pro, Final Cut Pro abo CapCut?
 
-Dla Adobe Premiere Pro jość [asobny płahin](https://github.com/it-beard/multitrack-switcher) z tym samym ruchavikom. Final Cut Pro i CapCut nie padtrymlivajucca.
+Dla Adobe Premiere Pro jość [asobny płahin](https://github.com/it-beard/multitrack-switcher/blob/main/README.be-latn.md) z tym samym ruchavikom. Final Cut Pro i CapCut nie padtrymlivajucca.
 
 ### Ci pracuje Multitrack Switcher na Windows?
 

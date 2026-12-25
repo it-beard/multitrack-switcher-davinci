@@ -1,5 +1,10 @@
 <h1 align="center">Multitrack Switcher dla DaVinci Resolve<br><sub>Darmowy automatyczny montaż wielokamerowy z otwartym kodem, także w darmowym Resolve</sub></h1>
 
+<p align="center">
+  <a href="https://github.com/it-beard/multitrack-switcher/blob/main/README.pl.md"><img src="docs/images/premiere.svg" alt="Multitrack Switcher · Premiere Pro ↗"></a>
+  <img src="docs/images/resolve.svg" alt="Wybrany program — DaVinci Resolve">
+</p>
+
 <p align="center"><a href="README.md">English</a> · <a href="README.be.md">Беларуская</a> · <a href="README.be-latn.md">Łacinka</a> · <b>Polski</b></p>
 
 <p align="center">
@@ -24,7 +29,7 @@ Multitrack Switcher dla DaVinci Resolve to darmowe narzędzie open source, któr
 
 Występuje w dwóch edycjach ze wspólnym silnikiem. Dla **darmowego DaVinci Resolve** jest to [strona internetowa](https://it-beard.github.io/multitrack-switcher-davinci/app/?lang=pl): eksportujesz oś czasu z Resolve, przeciągasz ją na stronę i importujesz zmontowaną oś czasu z powrotem. Dla **DaVinci Resolve Studio** jest to wtyczka, która robi to samo wewnątrz Resolve dwoma przyciskami. Obie działają na twoim własnym komputerze, nic nie kosztują, ich kod źródłowy jest opublikowany na licencji Apache-2.0 i nie wymagają konta ani klucza licencji.
 
-To przeznaczony dla DaVinci Resolve odpowiednik [Multitrack Switcher dla Adobe Premiere Pro](https://github.com/it-beard/multitrack-switcher) i robi taki sam montaż.
+To przeznaczony dla DaVinci Resolve odpowiednik [Multitrack Switcher dla Adobe Premiere Pro](https://github.com/it-beard/multitrack-switcher/blob/main/README.pl.md) i robi taki sam montaż.
 
 **[Otwórz stronę dla darmowego Resolve](https://it-beard.github.io/multitrack-switcher-davinci/app/?lang=pl)** · **[Pobierz wtyczkę do Studio](https://github.com/it-beard/multitrack-switcher-davinci/releases/latest)** · [Witryna](https://it-beard.github.io/multitrack-switcher-davinci/pl/) · [Która edycja?](#której-edycji-potrzebuję) · [Szybki start](#szybki-start-jak-zmontować-odcinek) · [Ustawienia](#co-można-ustawić-w-multitrack-switcher) · [Porównanie z AutoPod](#czym-multitrack-switcher-różni-się-od-autopod) · [Szybkość](#jak-szybki-jest-multitrack-switcher) · [Pytania](#najczęstsze-pytania)
 
@@ -225,7 +230,7 @@ Multitrack Switcher jest darmowy, ma otwarty kod i działa z aktualnym darmowym 
 | Jak nakładany jest montaż | Nowa oś czasu: pocięte ścieżki kamer, z kamerami poza kadrem wyłączonymi lub usuniętymi; albo klip wielokamerowy przełączający kamery; albo tylko znaczniki | Nie opisano na jego stronie o Resolve |
 | Szybkość | Odcinek 2 godz. 25 min: 6 s na analizę z mikrofonami w plikach WAV, poniżej 0,1 s na montaż ([zmierzono](#jak-szybki-jest-multitrack-switcher)) | Brak opublikowanych danych |
 | Układy kamer | Dowolna liczba kamer i mikrofonów; każda kamera to ujęcie jednego rozmówcy albo plan ogólny | Do 10 kamer i 10 mikrofonów |
-| Inne programy montażowe | Adobe Premiere Pro, jako [osobna wtyczka](https://github.com/it-beard/multitrack-switcher) | Adobe Premiere Pro |
+| Inne programy montażowe | Adobe Premiere Pro, jako [osobna wtyczka](https://github.com/it-beard/multitrack-switcher/blob/main/README.pl.md) | Adobe Premiere Pro |
 | Inne narzędzia | Brak: robi montaż wielokamerowy i nic więcej | Jego strona z cennikiem wymienia też Social Clip Creator i Jump Cut Editor |
 
 Wybierz Multitrack Switcher, jeśli montujesz w darmowym DaVinci Resolve, chcesz montażu wielokamerowego bez subskrypcji, chcesz widzieć i regulować to, jak zapadają decyzje o cięciach, albo chcesz móc zmienić samo narzędzie. AutoPod pasuje lepiej, jeśli potrzebujesz jego narzędzi do klipów społecznościowych i jump cutów albo chcesz wtyczki do Resolve Studio sprawdzonej w produkcji.
@@ -310,7 +315,7 @@ Multitrack Switcher jest napisany dla DaVinci Resolve 21 i przetestowany z darmo
 
 ### Czy Multitrack Switcher działa z Premiere Pro, Final Cut Pro lub CapCut?
 
-Dla Adobe Premiere Pro jest [osobna wtyczka](https://github.com/it-beard/multitrack-switcher) z tym samym silnikiem. Final Cut Pro i CapCut nie są obsługiwane.
+Dla Adobe Premiere Pro jest [osobna wtyczka](https://github.com/it-beard/multitrack-switcher/blob/main/README.pl.md) z tym samym silnikiem. Final Cut Pro i CapCut nie są obsługiwane.
 
 ### Czy Multitrack Switcher działa na Windows?
 

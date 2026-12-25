@@ -1,5 +1,10 @@
 <h1 align="center">Multitrack Switcher for DaVinci Resolve<br><sub>Free, open-source automatic multicam editing, in the free Resolve too</sub></h1>
 
+<p align="center">
+  <a href="https://github.com/it-beard/multitrack-switcher"><img src="docs/images/premiere.svg" alt="Multitrack Switcher · Premiere Pro ↗"></a>
+  <img src="docs/images/resolve.svg" alt="Current editor — DaVinci Resolve">
+</p>
+
 <p align="center"><b>English</b> · <a href="README.be.md">Беларуская</a> · <a href="README.be-latn.md">Łacinka</a> · <a href="README.pl.md">Polski</a></p>
 
 <p align="center">

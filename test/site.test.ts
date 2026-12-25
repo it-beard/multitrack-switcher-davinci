@@ -104,6 +104,12 @@ for (const locale of LOCALES) {
     assert.ok(text(page).includes(EXPECTED[locale.lang].definition), "the page says what the product is");
   });
 
+  test(`${name}: switching editors keeps the page language`, () => {
+    const editors = /<nav class="editors"[\s\S]*?<\/nav>/.exec(files.html)?.[0] ?? "";
+    assert.ok(editors.includes('aria-current="page">DaVinci Resolve</span>'));
+    assert.ok(editors.includes(`href="https://it-beard.github.io/multitrack-switcher/${locale.dir}">Premiere Pro</a>`));
+  });
+
   test(`${name}: the language switcher offers every language and marks this one`, () => {
     const list = /<ul id="lang-list"[\s\S]*?<\/ul>/.exec(files.html)?.[0] ?? "";
     const items = [...list.matchAll(/<a href="([^"]+)" lang="([^"]+)" hreflang="[^"]+"( aria-current="true")?><span class="lang-code" aria-hidden="true">([^<]+)<\/span>([^<]+)<\/a>/g)];

@@ -281,7 +281,7 @@ function table(node: Element, out: string[]): void {
 }
 
 /** Things that are decoration or navigation, not content. */
-const SKIPPED = ["chips", "cta", "eyebrow", "lane", "dot", "n", "closing"];
+const SKIPPED = ["editors", "cta", "eyebrow", "lane", "dot", "n", "closing"];
 
 function block(node: Element | string, out: string[]): void {
   if (!isElement(node)) return;
@@ -487,6 +487,7 @@ export const README_LATIN_NOTE = '<!-- Made from README.be.md by scripts/site-sy
 /** README.be.md in łacinka. */
 export function latinReadme(readme: string): string {
   const made = latin(readme, [
+    ["/blob/main/README.be.md", "/blob/main/README.be-latn.md"],
     // The line that offers the other languages: this one is now the current one.
     ['<a href="README.md">English</a> · <b>Беларуская</b> · <a href="README.be-latn.md">Łacinka</a>', '<a href="README.md">English</a> · <a href="README.be.md">Беларуская</a> · <b>Łacinka</b>'],
     [PANEL_LANGUAGE_FIELD, PANEL_LANGUAGE_FIELD],
